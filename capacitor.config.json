@@ -1,5 +1,13 @@
 {
   "appId": "cat.hort.app",
   "appName": "El meu hort",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true
+  }
 }
