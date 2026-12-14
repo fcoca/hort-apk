@@ -496,13 +496,25 @@ let IDX={cur:"g1",list:[{id:"g1",name:"El meu hort"}],seen:true,tut:[]};
 const gkey=id=>"hort2g:"+id;
 function blank(){return{beds:[],rain:[],mm:{},loc:null,wx:null,garden:{w:9,h:10},tm:{},clim:null}}
 function save(){try{localStorage.setItem(gkey(IDX.cur),JSON.stringify(S))}catch(e){}}
-function saveIdx(){try{localStorage.setItem("hortidx",JSON.stringify(IDX))}catch(e){}}
-function loadG(id){try{const j=localStorage.getItem(gkey(id));return j?Object.assign(blank(),JSON.parse(j)):blank()}catch(e){return blank()}}
-function initStore(){let ix=null;try{ix=JSON.parse(localStorage.getItem("hortidx")||"null")}catch(e){}
- if(!ix||!Array.isArray(ix.list)||!ix.list.length){let old=null;try{old=localStorage.getItem("hort2")}catch(e){}
-  if(old){ix={cur:"g1",list:[{id:"g1",name:"El meu hort"}],seen:true,tut:[]};try{localStorage.setItem(gkey("g1"),old)}catch(e){}}
-  else{ix={cur:"demo",list:[{id:"demo",name:"Hort demo",demo:true}],seen:false,tut:[]};try{localStorage.setItem(gkey("demo"),JSON.stringify(makeDemo()))}catch(e){}}}
- IDX=ix;IDX.tut=IDX.tut||[];if(!IDX.list.find(g=>g.id==IDX.cur))IDX.cur=IDX.list[0].id;saveIdx();S=loadG(IDX.cur);mig();if(S.demo)refreshDemo()}
+function saveIdx(){try{localStorage.setItem("hortidx",JSON.stringify(IDX))}catch(e){console.error("saveIdx error",e)}}
+function loadG(id){try{const j=localStorage.getItem(gkey(id));return j?Object.assign(blank(),JSON.parse(j)):blank()}catch(e){console.error("loadG error",e);return blank()}}
+function initStore(){
+  let ix=null;
+  try{ix=JSON.parse(localStorage.getItem("hortidx")||"null")}catch(e){console.error("initStore parse error",e);ix=null}
+  if(!ix||!Array.isArray(ix.list)||!ix.list.length){
+    let old=null;
+    try{old=localStorage.getItem("hort2")}catch(e){console.error("old hort2 error",e)}
+    if(old){
+      ix={cur:"g1",list:[{id:"g1",name:"El meu hort"}],seen:true,tut:[]};
+      try{localStorage.setItem(gkey("g1"),old)}catch(e){console.error("migrate old error",e)}
+    }else{
+      ix={cur:"demo",list:[{id:"demo",name:"Hort demo",demo:true}],seen:false,tut:[]};
+      try{localStorage.setItem(gkey("demo"),JSON.stringify(makeDemo()))}catch(e){console.error("makeDemo error",e)}
+    }
+  }
+  try{IDX=ix;IDX.tut=IDX.tut||[];if(!IDX.list.find(g=>g.id==IDX.cur))IDX.cur=IDX.list[0].id;saveIdx();S=loadG(IDX.cur);mig();if(S.demo)refreshDemo()}
+  catch(e){console.error("initStore final error",e);S=blank();refreshDemo()}
+}
 function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}
 function switchTo(id,noSave){if(!IDX.list.find(g=>g.id==id))return;if(!noSave)save();IDX.cur=id;saveIdx();S=loadG(id);mig();if(S.demo)refreshDemo();resetView();closeOv();render();updHead();if(S.loc&&!S.demo&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx()}
 function newGarden(name,copyLoc){save();const id="g"+uid();IDX.list.push({id,name:name||"Hort nou"});const g=blank();if(copyLoc&&S.loc)g.loc=Object.assign({},S.loc);try{localStorage.setItem(gkey(id),JSON.stringify(g))}catch(e){}saveIdx();switchTo(id)}
@@ -1590,7 +1602,7 @@ function wireMap(){
  m.querySelectorAll("[data-rm]").forEach(e=>e.onclick=()=>{b.log=b.log.filter(x=>x.k!=e.dataset.rm);save();render()});
  $("#del").onclick=()=>{if(confirm("Eliminar "+b.name+"?")){fPurge(x=>x.g==IDX.cur&&x.b==b.id);S.beds=S.beds.filter(x=>x!=b);sel=null;save();render()}}}
 document.querySelectorAll("nav button").forEach(e=>e.onclick=()=>{tab=e.dataset.t;if(tab=="cat")copen=null;render()});
-load();render();$("#gsw").onclick=openGardens;$("#hcb").onclick=toggleHc;applyHc();updHead();if(!IDX.seen&&IDX.cur=="demo")setTimeout(()=>openTour(0),500);
+try{load();render()}catch(e){console.error("load/render error",e);document.body.innerHTML=`<pre style="padding:20px;color:red">Error init: ${e.message}</pre>`}$("#gsw").onclick=openGardens;$("#hcb").onclick=toggleHc;applyHc();updHead();if(!IDX.seen&&IDX.cur=="demo")setTimeout(()=>openTour(0),500);
 if(S.loc&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx();setTimeout(notify,1500);
-if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker"in navigator && !window.Capacitor)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
