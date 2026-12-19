@@ -1,13 +1,17 @@
 {
-  "appId": "cat.hort.app",
+  "appId": "cat.elmeuhort.app",
   "appName": "El meu hort",
   "webDir": "www",
   "server": {
+    "url": "https://elmeuhort.lovable.app",
     "androidScheme": "https",
-    "allowNavigation": ["*"]
+    "cleartext": false,
+    "allowNavigation": [
+      "elmeuhort.lovable.app"
+    ]
   },
   "android": {
-    "allowMixedContent": true,
+    "allowMixedContent": false,
     "captureInput": true
   }
 }
