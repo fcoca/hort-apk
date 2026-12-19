@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8e52d"/><stop offset="1" stop-color="#08752d"/></linearGradient>
+ <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9b4d16"/><stop offset="1" stop-color="#51250d"/></linearGradient>
+ <clipPath id="disc"><circle cx="256" cy="256" r="238"/></clipPath>
+</defs>
+<circle cx="256" cy="256" r="245" fill="#287b24"/>
+<circle cx="256" cy="256" r="229" fill="#fffbe7"/>
+<g clip-path="url(#disc)">
+ <circle cx="145" cy="130" r="49" fill="#ffbf00"/>
+ <g stroke="#ffbf00" stroke-width="13" stroke-linecap="round">
+  <path d="M145 58v-22 M145 202v-18 M73 130H52 M218 130h22 M94 79 79 64 M196 181l15 15 M196 79l15-15 M94 181l-15 15"/>
+ </g>
+ <path d="M0 333 Q100 285 220 335 Q345 275 512 326 V512 H0Z" fill="#a5d63d"/>
+ <path d="M0 359 Q135 302 256 360 Q380 302 512 350 V512 H0Z" fill="#3c982f"/>
+ <path d="M0 397 Q125 333 256 392 Q390 330 512 388 V512 H0Z" fill="#176d2d"/>
+ <path d="M0 428 Q135 369 256 426 Q385 368 512 421 V512 H0Z" fill="#79bd28"/>
+ <path d="M0 455 Q128 408 256 452 Q380 404 512 451 V512 H0Z" fill="#247d2b"/>
+ <path d="M83 418 Q125 373 171 396 Q205 350 253 391 Q300 354 345 394 Q394 371 433 416 L466 512 H44Z" fill="url(#soil)"/>
+ <g fill="#71330f"><ellipse cx="145" cy="438" rx="33" ry="17"/><ellipse cx="233" cy="421" rx="30" ry="16"/><ellipse cx="323" cy="439" rx="36" ry="18"/><ellipse cx="390" cy="452" rx="28" ry="15"/></g>
+ <path d="M256 421 Q251 315 254 246" fill="none" stroke="#258a19" stroke-width="18" stroke-linecap="round"/>
+ <path d="M254 275 C176 281 111 231 104 181 C171 161 239 180 266 235 C278 254 270 269 254 275Z" fill="url(#leaf)"/>
+ <path d="M258 258 C268 170 320 107 411 92 C433 178 395 253 318 278 C288 288 267 278 258 258Z" fill="url(#leaf)"/>
+ <g fill="none" stroke="#075b20" stroke-width="7" stroke-linecap="round">
+  <path d="M255 267 Q205 226 127 191 M210 235l-21-35 M226 246l-46 5 M265 264 Q316 183 393 119 M321 187l-3-45 M341 178l47-10 M297 219l68 0"/>
+ </g>
+</g>
+<circle cx="256" cy="256" r="245" fill="none" stroke="#176b24" stroke-width="8"/>
+</svg>
