@@ -36,17 +36,19 @@ jobs:
       - name: Build web assets
         run: mkdir -p www && cp *.html *.js *.json *.png *.css *.sql *.md www/ 2>/dev/null || true
 
-      - name: Generate El meu hort launcher icons
+      - name: Generate exact circular launcher icons from the supplied image
         run: |
           sudo apt-get update
-          sudo apt-get install -y librsvg2-bin
+          sudo apt-get install -y imagemagick
+          base64 -d assets/original-garden-icon.webp.b64 > /tmp/el-meu-hort-original.webp
           for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $spec
             density=$1
             size=$2
             dir="android/app/src/main/res/mipmap-$density"
             mkdir -p "$dir"
-            rsvg-convert -w "$size" -h "$size" assets/el-meu-hort-icon.svg -o "$dir/ic_launcher.png"
+            rm -f "$dir/ic_launcher.png" "$dir/ic_launcher_round.png" "$dir/ic_launcher_foreground.png"
+            convert /tmp/el-meu-hort-original.webp -resize "${size}x${size}" "$dir/ic_launcher.png"
             cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
             cp "$dir/ic_launcher.png" "$dir/ic_launcher_foreground.png"
           done
