@@ -1,7 +1,7 @@
 {
   "name": "hort-main",
   "version": "1.0.0",
-  "description": "App personal per al mòbil per gestionar l’hort: croquis dels bancals, cultius, regs, tractaments, pluja i collites. Funciona com una app instal·lable (PWA) i, un cop carregada, també **sense connexió**.",
+  "description": "El meu hort: aplicació web i Android per planificar bancals, gestionar cultius, tasques, collites i informació meteorològica.",
   "main": "sw.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
