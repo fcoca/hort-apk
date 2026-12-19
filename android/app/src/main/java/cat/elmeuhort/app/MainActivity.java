@@ -38,6 +38,13 @@ public class MainActivity extends BridgeActivity {
             settings.setBuiltInZoomControls(false);
             settings.setDisplayZoomControls(false);
             settings.setTextZoom(100);
+            settings.setUseWideViewPort(false);
+            settings.setLoadWithOverviewMode(false);
+            webView.setInitialScale(100);
+            webView.setLayoutParams(new android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT
+            ));
         }
         appHandler.postDelayed(enhanceApp, 500);
     }
