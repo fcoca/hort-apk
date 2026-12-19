@@ -17,7 +17,7 @@ public class MainActivity extends BridgeActivity {
                 getBridge().getWebView().evaluateJavascript(
                     "(function() {" +
                     "  const hide = () => {" +
-                    "    document.querySelectorAll('#lovable-badge, a[href*="utm_source=lovable-badge"]').forEach(el => {" +
+                    "    document.querySelectorAll('#lovable-badge').forEach(el => {" +
                     "      const target = el.closest('#lovable-badge') || el;" +
                     "      target.style.setProperty('display', 'none', 'important');" +
                     "      target.style.setProperty('visibility', 'hidden', 'important');" +
