@@ -3,12 +3,7 @@
   "appName": "El meu hort",
   "webDir": "www",
   "server": {
-    "url": "https://elmeuhort.lovable.app",
-    "androidScheme": "https",
-    "cleartext": false,
-    "allowNavigation": [
-      "elmeuhort.lovable.app"
-    ]
+    "androidScheme": "https"
   },
   "android": {
     "allowMixedContent": false,
