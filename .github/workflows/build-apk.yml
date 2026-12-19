@@ -23,6 +23,13 @@ jobs:
           java-version: '21'
 
 
+      # Keep the same debug signing certificate between builds so Android can update the installed app.
+      - name: Restore persistent Android debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: el-meu-hort-android-debug-signing-v1
+
       - name: Install dependencies
         run: npm ci
 
