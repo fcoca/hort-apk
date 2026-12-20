@@ -1,0 +1,1706 @@
+const F={S:"Solanàcies",C:"Cucurbitàcies",L:"Lleguminoses",B:"Crucíferes",U:"Umbel·líferes",A:"Al·liàcies",Q:"Amarantàcies",K:"Asteràcies",M:"Lamiàcies",R:"Rosàcies"};
+const RN={"Carbassó":"Carabassó","Carbassa":"Carabassa","Espinacs":"Espinac","Mongeta":"Mongeta tendra","Bok choy":"Pak choi"};
+const CROPS={};`Agrella|🌿|50|70|Poligonàcies|Rumex acetosa|Herba perenne de fulles verdes i àcides, de gust llimonós, per a amanides i salses.
+Albergínia|🍆|90|120|S|Solanum melongena|Fruit morat i carnós de forma allargada, que es menja sempre cuit.
+All|🧄|180|240|A|Allium sativum|Bulb dividit en grans, d’olor intensa, base de la cuina mediterrània.
+All elefant|🧄|240|300|A|Allium ampeloprasum|Bulb molt gran, de sabor suau, emparentat amb el porro.
+All tendre|🧄|90|120|A|Allium sativum|All collit jove, abans de formar els grans: tendre i de gust suau.
+Alvocat|🥑|1095|1460|Lauràcies|Persea americana|Arbre de fruit cremós i ric en greixos saludables; no dona collita fins als 3-5 anys.
+Amarant|🌾|60|90|Q|Amaranthus|Planta de fulles comestibles i llavors riques en proteïna.
+Api|🥬|100|130|U|Apium graveolens|Hortalissa de tiges cruixents i aromàtiques, bona crua o en sofregits.
+Api-rave|🌰|150|180|U|Apium graveolens var. rapaceum|Api cultivat per la seva arrel rodona, de sabor intens.
+Arrel de lotus|🌸|150|240|Nelumbonàcies|Nelumbo nucifera|Rizoma cruixent de la flor de lotus, de cultiu aquàtic, amb forats característics.
+Bardana|🌿|120|150|K|Arctium lappa|Planta d’arrel llarga i fosca, de gust terrós (gobo).
+Batata|🍠|120|150|Convolvulàcies|Ipomoea batatas|Tubercle dolç de pell rogenca i polpa taronja o blanca; també dit moniato.
+Bimi|🥦|70|90|B|Brassica oleracea|Híbrid de bròquil i bròquil xinès, de tiges llargues, tendres i dolces.
+Blat de moro dolç|🌽|80|100|Poàcies|Zea mays|Panotxa de grans tendres i dolços que es mengen bullits o a la brasa.
+Bleda|🥬|55|75|Q|Beta vulgaris|Hortalissa de fulles grosses i penca blanca, molt present a la cuina catalana.
+Borratja|🌿|50|70|Boraginàcies|Borago officinalis|Planta de fulles peludes i flors blaves comestibles, de gust fresc a cogombre.
+Bròquil|🥦|75|100|B|Brassica oleracea var. italica|Inflorescència verda i compacta, rica en vitamines, que es menja cuita.
+Bròquil xinès|🥦|50|70|B|Brassica oleracea var. alboglabra|Hortalissa de tiges i fulles verdes, lleugerament amargant (gai lan).
+Brots d’alfals|🌱|5|7|L|Medicago sativa|Germinats tendres i cruixents d’alfals, per a amanides i entrepans.
+Brots de bambú|🎍|365|1095|Poàcies|Bambusoideae|Brots tendres de bambú, cruixents, típics de la cuina asiàtica.
+Brots de bròquil|🌱|5|8|B|Brassica oleracea var. italica|Germinats de bròquil, rics en sulforafà, per menjar crus.
+Brots de ceba|🌱|20|30|A|Allium cepa|Fulles verdes i tendres de ceba collides joves, de sabor suau.
+Brots de falguera|🌿|365|730|Onocleàcies|Matteuccia struthiopteris|Brots enrotllats de falguera abans de desplegar-se, comestibles només cuits.
+Brots de rave|🌱|6|10|B|Raphanus sativus|Germinats picants de rave, que es mengen crus.
+Brots de soja|🌱|3|6|L|Glycine max|Germinats de soja, tendres i cruixents, molt usats en cuina asiàtica.
+Calçot|🧅|150|210|A|Allium cepa|Ceba tendra i allargada que es crema a la brasa i es menja amb salsa romesco.
+Canonges|🥬|40|60|Valerianàcies|Valerianella locusta|Fulles petites i tendres, de gust suau, pròpies de l’hivern.
+Caputxina|🌼|60|90|Tropeolàcies|Tropaeolum majus|Planta de flors i fulles comestibles, de gust picant semblant al dels créixens.
+Carabassa|🎃|100|130|C|Cucurbita maxima|Fruit gran de pell dura i polpa dolça i taronja, que es menja cuit.
+Carabassó|🥒|45|60|C|Cucurbita pepo|Fruit tendre, allargat i verd, de polpa suau.
+Card|🥬|120|150|K|Cynara cardunculus|Hortalissa de penques llargues i carnoses, que es mengen bullides.
+Carxofa|🌿|150|240|K|Cynara scolymus|Capoll floral comestible, tendre i lleugerament amarg.
+Ceba|🧅|130|180|A|Allium cepa|Bulb de capes carnoses, base de molts plats.
+Cebollí|🌱|60|90|A|Allium schoenoprasum|Herba aromàtica de fulles primes i buides, de gust suau de ceba.
+Chayote|🥒|150|210|C|Sechium edule|Fruit verd i arrugat de polpa tendra i suau, d’una enfiladissa tropical.
+Cogombre|🥒|55|70|C|Cucumis sativus|Fruit allargat i refrescant, que es menja cru.
+Col|🥦|90|130|B|Brassica oleracea|Hortalissa de fulles grosses, bona cuita o fermentada.
+Col arrissada|🥬|60|90|B|Brassica oleracea var. sabellica|Col de fulles rinxolades i rústiques, molt nutritiva (kale).
+Col de Brussel·les|🥬|120|150|B|Brassica oleracea var. gemmifera|Petits cabdells que creixen al llarg de la tija, de sabor intens.
+Col de cabdell|🥬|90|130|B|Brassica oleracea var. capitata|Col de fulles molt apretades que formen una bola compacta.
+Col gallega|🥬|70|100|B|Brassica oleracea var. viridis|Col de fulles verdes i grans, sense cabdell, típica de caldos.
+Col llombarda|🥬|90|130|B|Brassica oleracea var. capitata f. rubra|Col de cabdell de color morat, que es menja crua o cuita.
+Col milanesa|🥬|90|130|B|Brassica oleracea var. sabauda|Col de fulles arrugades i verdes, de cabdell fluix i sabor suau.
+Col verda|🥬|70|100|B|Brassica oleracea var. viridis|Col de fulles verdes, ideal per a estofats i brous.
+Col xinesa|🥬|60|80|B|Brassica rapa subsp. pekinensis|Col allargada de fulles clares i tendres, suau i cruixent.
+Coliflor|🥦|80|120|B|Brassica oleracea var. botrytis|Inflorescència blanca i compacta, suau, que es menja cuita.
+Col-rave|🥬|60|80|B|Brassica oleracea var. gongylodes|Tija engruixida en forma de bola, cruixent i dolça.
+Créixens|🌿|40|60|B|Nasturtium officinale|Planta aquàtica de fulles picants, per a amanides i sopes.
+Cúrcuma fresca|🟠|240|300|Zingiberàcies|Curcuma longa|Rizoma taronja i aromàtic, usat com a colorant i espècia.
+Daikon|⚪|50|70|B|Raphanus sativus var. longipinnatus|Rave llarg i blanc, suau i sucós, d’origen japonès.
+Dent de lleó|🌼|60|90|K|Taraxacum officinale|Planta de fulles dentades i lleugerament amargues, per a amanides.
+Endívia|🥬|90|120|K|Cichorium intybus var. foliosum|Cabdell allargat i pàl·lid de fulles cruixents i amargants.
+Enciam|🥬|40|60|K|Lactuca sativa|Hortalissa de fulles tendres, base de les amanides.
+Escalunya|🧅|90|120|A|Allium cepa var. aggregatum|Ceba petita i allargada, més dolça i fina que la ceba comuna.
+Escarola|🥬|70|90|K|Cichorium endivia|Fulles arrissades i lleugerament amargues, per a amanides.
+Escorçonera|🥕|120|150|K|Scorzonera hispanica|Arrel llarga i negra de polpa blanca i sabor delicat.
+Espàrrec|🌿|730|1095|Asparagàcies|Asparagus officinalis|Planta perenne de turions tendres comestibles; no se sol collir fins al 2n-3r any.
+Espinac|🥬|35|55|Q|Spinacia oleracea|Fulles verd fosc riques en ferro, que es mengen crues o cuites.
+Espinac de Malabar|🥬|50|70|Basel·làcies|Basella alba|Enfiladissa tropical de fulles carnoses i mucilaginoses.
+Espinac de Nova Zelanda|🥬|55|75|Aizoàcies|Tetragonia tetragonioides|Planta rastrera de fulles carnoses que resisteix bé la calor.
+Fava|🫛|140|180|L|Vicia faba|Llegum de gra gros, tendre quan és verd i sec quan madura.
+Fava tendra|🫛|120|150|L|Vicia faba|Faves collides verdes, amb la beina i el gra tendres.
+Fisalis|🟡|100|130|S|Physalis peruviana|Baia petita de gust dolç i àcid, dins d’un calze de paper.
+Flor de carabassa|🌼|50|70|C|Cucurbita maxima|Flor groga comestible, que es menja arrebossada o farcida.
+Flor de carabassó|🌼|45|60|C|Cucurbita pepo|Flor groga comestible del carabassó, delicada i de sabor suau.
+Fonoll|🌿|80|110|U|Foeniculum vulgare|Bulb carnós i aromàtic de sabor anisat.
+Fulles de mostassa|🥬|25|40|B|Brassica juncea|Fulles verdes de sabor picant, que s’usen crues o saltades.
+Gingebre|🟤|240|300|Zingiberàcies|Zingiber officinale|Rizoma picant i aromàtic, fresc o sec.
+Grelo|🥬|60|90|B|Brassica rapa subsp. rapa|Fulles i inflorescències tendres del nap, de sabor lleugerament amarg.
+Iuca|🥔|240|360|Euforbiàcies|Manihot esculenta|Arrel farinosa i rica en midó; s’ha de cuinar sempre.
+Jícama|🥔|150|180|L|Pachyrhizus erosus|Arrel cruixent i dolça, amb un sabor semblant al de la poma.
+Komatsuna|🥬|30|45|B|Brassica rapa var. perviridis|Verdura de fulles verdes d’origen japonès, suau i de creixement ràpid.
+Luffa|🥒|120|150|C|Luffa aegyptiaca|Fruit comestible quan és jove; madur, s’eixuga i es converteix en esponja vegetal.
+Maca|🥔|240|270|B|Lepidium meyenii|Arrel andina de gust terrós, consumida com a superaliment.
+Malanga|🥔|240|300|Aràcies|Xanthosoma sagittifolium|Tubercle tropical ric en midó, de polpa blanca o groga.
+Meló amarg|🥒|70|100|C|Momordica charantia|Fruit verd i arrugat de sabor molt amarg, típic de l’Àsia.
+Mizuna|🥬|30|45|B|Brassica rapa var. nipposinica|Fulles verdes en forma de ploma, de sabor lleugerament picant.
+Mongeta tendra|🫛|55|75|L|Phaseolus vulgaris|Llegum que es menja amb tota la beina, verd i tendre.
+Moniato|🍠|120|150|Convolvulàcies|Ipomoea batatas|Tubercle dolç de polpa taronja, blanca o morada, que es menja cuit.
+Nabiza|🥬|40|60|B|Brassica rapa subsp. rapa|Fulles tendres del nap, que es mengen bullides o saltades.
+Nap|⚪|50|70|B|Brassica rapa subsp. rapa|Arrel rodona, blanca i morada, de sabor lleugerament picant.
+Napicol|⚪|90|120|B|Brassica napus var. napobrassica|Arrel gran, semblant al nap però més dolça i carnosa.
+Nopal|🌵|365|730|Cactàcies|Opuntia ficus-indica|Penca tendra de figuera de moro, que es menja cuita.
+Nyàmera|🥔|240|300|Aràcies|Colocasia esculenta|Tubercle tropical ric en midó (taro), que s’ha de cuinar bé.
+Nyame|🥔|240|300|Dioscoreàcies|Dioscorea|Tubercle gros i farinós de les plantes del gènere Dioscorea.
+Oca|🥔|180|240|Oxalidàcies|Oxalis tuberosa|Petit tubercle andí de colors vius i gust lleugerament àcid.
+Ocra|🫛|60|90|Malvàcies|Abelmoschus esculentus|Beina verda i allargada, mucilaginosa, que espesseix els guisats.
+Ortiga|🌿|40|60|Urticàcies|Urtica dioica|Planta de fulles urticants que, un cop cuita, és tendra i nutritiva.
+Pak choi|🥬|40|55|B|Brassica rapa subsp. chinensis|Verdura xinesa (també dita bok choy) de penques blanques i fulles verd fosc, de creixement ràpid.
+Palmito|🌴|1095|1825|Arecàcies|Bactris gasipaes|Cor tendre i blanc de certes palmeres, cruixent i suau.
+Pastanaga|🥕|80|120|U|Daucus carota|Arrel taronja i dolça, rica en betacarotè.
+Patata|🥔|90|130|S|Solanum tuberosum|Tubercle farinós, base de l’alimentació a molts països.
+Pebrot|🫑|90|120|S|Capsicum annuum|Fruit buit i carnós, verd, vermell o groc, dolç o picant.
+Pèsol|🫛|80|100|L|Pisum sativum|Llegum de grans verds i dolços dins d’una beina.
+Porro|🧅|150|210|A|Allium ampeloprasum|Tija blanca i llarga de sabor suau, per a sopes i brous.
+Radicchio|🥬|90|110|K|Cichorium intybus|Xicoira vermella de fulles amargants i cruixents.
+Rave|🌰|22|35|B|Raphanus sativus|Arrel petita, vermella i picant, de creixement molt ràpid.
+Rave picant|🌰|240|365|B|Armoracia rusticana|Arrel blanca de sabor fort i picant, que es ratlla com a condiment.
+Ravenet|🌰|22|35|B|Raphanus sativus|Rave petit i rodó, cruixent i lleugerament picant.
+Remolatxa|🟣|55|80|Q|Beta vulgaris|Arrel dolça de color vermell intens, crua o cuita.
+Romanesco|🥦|80|100|B|Brassica oleracea var. botrytis|Inflorescència verda en espiral fractal, de sabor suau entre coliflor i bròquil.
+Ruca|🥬|30|45|B|Eruca vesicaria|Fulles verdes de sabor picant i lleugerament amarg.
+Ruibarbre|🌿|365|730|Poligonàcies|Rheum rhabarbarum|Penques vermelles d’àcid agradable, que es mengen cuites; les fulles són tòxiques.
+Salsifí|🥕|120|150|K|Tragopogon porrifolius|Arrel llarga i blanca de sabor delicat, semblant a l’ostra.
+Soja verda|🫛|80|100|L|Glycine max|Beines tendres de soja (edamame), que es mengen bullides.
+Tatsoi|🥬|35|50|B|Brassica rapa subsp. narinosa|Roseta de fulles fosques i tendres, de sabor suau.
+Tirabec|🫛|60|90|L|Pisum sativum var. saccharatum|Pèsol de beina tendra i dolça, que es menja sencera.
+Tomàquet|🍅|90|120|S|Solanum lycopersicum|Fruit sucós, vermell quan madura, imprescindible a la cuina.
+Verdolaga|🌿|40|60|Portulacàcies|Portulaca oleracea|Planta de fulles carnoses i lleugerament àcides, rica en omega-3.
+Xicoira|🥬|80|110|K|Cichorium intybus|Planta de fulles amargues i arrel torrada comestible.
+Xirivia|🥕|120|180|U|Pastinaca sativa|Arrel blanca i dolça, semblant a la pastanaga.
+Xufa|🌰|150|180|Ciperàcies|Cyperus esculentus|Tubercle petit i dolç, base de l’orxata.
+Enciam romà|🥬|55|75|K|Lactuca sativa var. longifolia|Enciam allargat de fulles dretes i cruixents, amb nervi central gruixut.
+Enciam iceberg|🥬|70|90|K|Lactuca sativa var. capitata|Enciam de cabdell rodó i compacte, de fulles cruixents i suaus.
+Enciam fulla de roure|🥬|45|65|K|Lactuca sativa var. crispa|Enciam de fulles lobulades com les del roure, tendres i de gust suau.
+Enciam cogollo|🥬|50|70|K|Lactuca sativa|Cabdell petit i compacte de fulles tendres i dolces, ideal per a amanides.
+Bleda de colors|🥬|60|80|Q|Beta vulgaris|Bleda de penques vermelles, grogues o rosades, tan ornamental com comestible.
+Menta|🌿|70|100|M|Mentha spicata|Herba perenne de fulles fresques i aromàtiques, per a infusions, postres i cuina.
+Romaní|🌿|90|120|M|Salvia rosmarinus|Arbust aromàtic de fulles com agulles, de la cuina i les infusions.
+Farigola|🌿|60|90|M|Thymus vulgaris|Mata baixa de fulles petites, imprescindible a la cuina mediterrània.
+Orenga|🌿|60|90|M|Origanum vulgare|Herba perenne de flor rosada i aroma intens, per a pizzes i guisats.
+Marduix|🌿|60|80|M|Origanum majorana|Herba aromàtica de fulles suaus i dolces, parenta de l’orenga.
+Sàlvia|🌿|70|100|M|Salvia officinalis|Mata perenne de fulles aterciopelades, aromàtica i tradicionalment medicinal.
+Espígol|💜|100|150|M|Lavandula angustifolia|Mata perenne de flors liles molt aromàtiques, bona per als pol·linitzadors.
+Melissa|🌿|70|100|M|Melissa officinalis|Herba de fulles amb aroma de llimona, per a infusions relaxants.
+Hisop|🌿|80|110|M|Hyssopus officinalis|Mata perenne de flors blaves i aroma intens, tradicional a la cuina i les infusions.
+Sajolida|🌿|70|100|M|Satureja montana|Mata aromàtica de gust picant, tradicional amb llegums i embotits.
+Herba gatera|🌿|80|110|M|Nepeta cataria|Herba perenne que atrau els gats i també els pol·linitzadors.
+Marialluïsa|🌿|100|150|Verbenàcies|Aloysia citrodora|Arbust de fulles amb aroma de llimona per a infusions; sensible a la gelada.
+Coriandre|🌿|35|55|U|Coriandrum sativum|Herba anual de fulles i llavors aromàtiques; espigola de pressa amb la calor.
+Anet|🌿|40|70|U|Anethum graveolens|Herba anual de fulles fines i aroma anisat, per a escabetxos i peix.
+Anís|🌿|100|120|U|Pimpinella anisum|Planta anual de la qual s’aprofiten les llavors aromàtiques d’anisat dolç.
+Cerfull|🌿|40|60|U|Anthriscus cerefolium|Herba delicada d’aroma lleugerament anisat, per a amanides i salses.
+Llevístic|🌿|90|130|U|Levisticum officinale|Planta perenne alta de fulles amb gust semblant a l’api.
+Angèlica|🌿|120|200|U|Angelica archangelica|Planta bianual alta i aromàtica, usada en confiteria i infusions.
+Camamilla|🌼|60|90|K|Matricaria chamomilla|Planta anual de flors blanques i grogues, per a infusions suaus.
+Calèndula|🌼|50|70|K|Calendula officinalis|Flor taronja comestible, tradicional en cremes i infusions.
+Estragó|🌿|60|90|K|Artemisia dracunculus|Herba perenne de fulles estretes d’aroma anisat, clàssica de la cuina francesa.
+Equinàcia|🌼|90|140|K|Echinacea purpurea|Planta perenne de flor rosada amb con central, tradicional en infusions.
+Estèvia|🌿|80|110|K|Stevia rebaudiana|Planta de fulles molt dolces, usada com a edulcorant natural.
+Milfulles|🌼|80|110|K|Achillea millefolium|Planta perenne de fulles fines i flors en corimbe, medicinal tradicional.
+Àloe|🌵|365|720|Asfodelàcies|Aloe vera|Suculenta de fulles carnoses amb gel per a cures de la pell; no suporta la gelada.
+Llorer|🌿|730|1095|Lauràcies|Laurus nobilis|Arbust de fulles aromàtiques i perennes, de la cuina mediterrània.
+Hipèric|🌼|90|130|Hipericàcies|Hypericum perforatum|Planta perenne de flors grogues (herba de Sant Joan); pot interactuar amb medicaments.
+Valeriana|🌿|365|540|Caprifoliàcies|Valeriana officinalis|Planta perenne d’arrel aromàtica, tradicional en infusions per dormir.
+Consolda|🌿|90|120|Boraginàcies|Symphytum officinale|Planta perenne de fulles amples, útil com a adob i només d’ús extern.
+Malva|🌸|70|100|Malvàcies|Malva sylvestris|Planta de flors liles i fulles mucilaginoses, tradicional en infusions.
+Altea|🌸|150|240|Malvàcies|Althaea officinalis|Planta perenne de fulles velloses i arrel mucilaginosa, medicinal tradicional.
+Citronella|🌿|90|120|Poàcies|Cymbopogon citratus|Herba alta amb aroma de llimona, per a cuina asiàtica i infusions; sensible a la gelada.
+Ruda|🌿|90|120|Rutàcies|Ruta graveolens|Mata de fulles blavoses i olor forta; irrita la pell i no s’ha d’ingerir.
+Julivert|🌿|70|90|U|Petroselinum crispum|Herba aromàtica de fulles verdes, molt usada com a condiment.
+Alfàbrega|🌿|50|70|M|Ocimum basilicum|Herba aromàtica de gust dolç i fresc, ideal amb tomàquet.
+Maduixa|🍓|90|150|R|Fragaria × ananassa|Fruit vermell i dolç d’una planta baixa i rastrera.
+Meló|🍈|90|120|C|Cucumis melo|Fruit dolç i aromàtic, de polpa sucosa.
+Síndria|🍉|90|115|C|Citrullus lanatus|Fruit gran, refrescant, de polpa vermella i aquosa.`.split("\n").forEach(l=>{const[n,e,a,b,f,sc,d]=l.split("|");CROPS[n]=[e,+a,+b,F[f]||f,d,sc]});
+CROPS.Altre=["🌱",60,90,"",""];
+const CN=Object.keys(CROPS).filter(k=>k!="Altre").sort((a,b)=>a.localeCompare(b,"ca")).concat("Altre");
+const SVGI={"Bleda":"bleda","Bleda de colors":"bledac","Enciam":"enc","Enciam romà":"romana","Enciam iceberg":"iceberg","Enciam fulla de roure":"roure","Enciam cogollo":"cogollo","Escarola":"escarola","Endívia":"endivia","Radicchio":"radicchio","Ruca":"ruca","Canonges":"canonges"};
+const ico=(n,z=18)=>SVGI[n]?`<svg class="ci" width="${z}" height="${z}" aria-hidden="true"><use href="#c-${SVGI[n]}"/></svg>`:(CROPS[n]||CROPS.Altre)[0];
+/* ---- Icones botàniques generades (una de diferent per a cada hortalissa sense emoji propi) ---- */
+const CL={g1:"#5f7d35",g2:"#7d9440",g3:"#a7b663",g4:"#4a7a4a",g5:"#c9d58c",lm:"#b7cf3d",w:"#efe9d0",wh:"#f8f4e6",y:"#e3b341",o:"#e0883a",r:"#b5473a",p:"#7d3b6a",pk:"#d98aa0",br:"#8a6a4a",tn:"#cdb083",bk:"#3a2f2a",bl:"#5a7fb8"};
+const K=x=>CL[x]||x,TX="var(--tx)";
+const E=(cx,cy,rx,ry,f,r)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${K(f)}"${r?` transform="rotate(${r} ${cx} ${cy})"`:""}/>`;
+const Pa=(d,f)=>`<path fill="${K(f)}" d="${d}"/>`;
+const Ln=(d,c,w)=>`<path d="${d}" style="stroke:${K(c)};stroke-width:${w||.9}"/>`;
+const GEN={
+ros:(n,rx,ry,a,b)=>{let o="";for(let i=0;i<n;i++)o+=`<ellipse cx="16" cy="${15-ry}" rx="${rx}" ry="${ry}" fill="${K(i%2?b:a)}" transform="rotate(${360/n*i} 16 16)"/>`;return o+E(16,16,2.6,2.6,b)},
+ball:(k,a,b)=>k==2?Pa("M16 3.6 C22 6 24 14 22.4 22 C21.6 26.4 19 28.4 16 28.4 C13 28.4 10.4 26.4 9.6 22 C8 14 10 6 16 3.6 Z",a)+Ln("M16 5 C14.6 12 14.6 22 16 28 M12.4 9 C11.6 15 12 21 13 25 M19.6 9 C20.4 15 20 21 19 25",b,.8)+Pa("M16 3.6 C19 4.4 21 6 22 8 C19.4 7.6 17.6 7.4 16 7.8 C14.4 7.4 12.6 7.6 10 8 C11 6 13 4.4 16 3.6 Z",b):E(16,16,11.4,11.4,a)+Ln("M16 5 C12.6 10 12.4 21 16 27 M16 5 C19.4 10 19.6 21 16 27 M6 12 C10 14.4 10 20 7 24 M26 12 C22 14.4 22 20 25 24",b,.8)+(k==1?Ln("M10 10 q2 1.4 4 0 M18 9 q2 1.4 4 0 M9 17 q2 1.4 4 0 M19 17 q2 1.4 4 0 M13 23 q2 1.4 4 0",b,.8):""),
+flo:(k,a,b)=>k==2?[[16,3.6,5,10],[9,11,4,9],[23,11,4,9],[11,19,4,8.4],[21,19,4,8.4],[16,12,4.4,9]].map(([x,y,w,h])=>Pa(`M${x} ${y} L${x+w} ${y+h} L${x-w} ${y+h} Z`,a)).join("")+Pa("M13.6 24 L18.4 24 L17.6 29.4 L14.4 29.4 Z",b):(k==1?E(9,23,5.6,3,b,-30)+E(23,23,5.6,3,b,30):Pa("M13 22 L19 22 L18.4 29 L13.6 29 Z",b))+[[10,16,5],[22,16,5],[16,11,5.4],[12.5,20,4.2],[19.5,20,4.2],[16,17,5]].map(([x,y,r])=>E(x,y,r,r,a)).join(""),
+rt:(k,a,b,x)=>{const D=["M16 28 C7 28 5.4 17 10.6 12.4 C13 10.4 19 10.4 21.4 12.4 C26.6 17 25 28 16 28 Z","M10.4 10 L21.6 10 L17.2 27.6 Q16 30.4 14.8 27.6 Z","M13 10 L19 10 L17.2 30 L14.8 30 Z","M9.6 10 L22.4 10 L18 28.4 Q16 31 14 28.4 Z","M16 29 C10 29 8.6 19 12 13 C13.4 10.6 18.6 10.6 20 13 C23.4 19 22 29 16 29 Z"][k];
+ return Pa(D,a)+(x=="T"?E(16,27.2,2.6,2,"wh"):"")+Ln("M16 10.4 C14 6 11 4.4 8.6 5.4 M16 10.4 V3.2 M16 10.4 C18 6 21 4.4 23.4 5.4",b,1.3)+(x=="L"?E(9,6,5.4,3.6,b,-25)+E(23,6,5.4,3.6,b,25):"")+(x&&x[0]=="f"?E(16,3,2.6,2.6,x.slice(2)):"")},
+bu:(k,a,b)=>{const L=Ln("M13.6 28.4 l-1 2.2 M16 28.4 v2.4 M18.4 28.4 l1 2.2",TX,.7),V=Ln("M16 7 C12.6 14 12.6 22 16 28 M16 7 C19.4 14 19.4 22 16 28",TX,.6);
+ if(k==0)return Pa("M16 6 C19 10 25.6 12 25.6 19 C25.6 25 21.4 28.4 16 28.4 C10.6 28.4 6.4 25 6.4 19 C6.4 12 13 10 16 6 Z",a)+V+L+Ln("M16 6 C16 3.4 15 2.4 13.6 1.6",b,1.4);
+ if(k==1)return Pa("M16 5 C18 9 24.6 11 24.6 18.6 C24.6 25 20.6 28.4 16 28.4 C11.4 28.4 7.4 25 7.4 18.6 C7.4 11 14 9 16 5 Z",a)+Ln("M16 8 C13 15 13 23 14.4 28 M16 8 C19 15 19 23 17.6 28 M16 8 C11 13 9.6 20 11 26 M16 8 C21 13 22.4 20 21 26",TX,.6)+L;
+ if(k==2)return Pa("M16 4 C18.6 9 22 11.6 22 19 C22 25.4 19.4 28.6 16 28.6 C12.6 28.6 10 25.4 10 19 C10 11.6 13.4 9 16 4 Z",a)+Ln("M16 6 C14 13 14 22 16 28 M16 6 C18 13 18 22 16 28",TX,.6)+L+Ln("M16 4 C16 2.4 15.4 1.6 14.6 1",b,1.4);
+ if(k==3)return Pa("M14.4 18 L15 3 L17 3 L17.6 18 Z",b)+Pa("M17.4 12 C21 10 24 6 26 3 C23.6 8 21.6 12 17.8 15 Z",b)+Pa("M12.6 23 C12.6 19 14.4 17.6 16 17.6 C17.6 17.6 19.4 19 19.4 23 C19.4 26.6 18 28.4 16 28.4 C14 28.4 12.6 26.6 12.6 23 Z",a)+L;
+ return E(16,19,9.4,9,a)+Ln("M11 11 L8 4 M16 10 V2.6 M21 11 L24 4",b,1.6)+E(8,4,3,2.2,b,-20)+E(24,4,3,2.2,b,20)+E(16,2.8,2.6,1.6,b)+Ln("M9 19 C12 22 20 22 23 19",TX,.6)},
+lk:(k,a,b)=>{const R=Ln("M14 28 l-1 2 M16 28 v2.2 M18 28 l1 2",TX,.7);
+ return k==1?Pa("M12 14 L20 14 L19 28 L13 28 Z",a)+Pa("M12 14 C8 11 6.6 7 7 3.6 C10.6 6 13 9.6 14 14 Z",b)+Pa("M20 14 C24 11 25.4 7 25 3.6 C21.4 6 19 9.6 18 14 Z",b)+Ln("M13.4 19 H18.6",TX,.6)+R:Pa("M13.2 16 L18.8 16 L18.4 28 L13.6 28 Z",a)+Pa("M13.2 16 C8 13 5.4 8 5 3 C10 6 13.6 10 15 16 Z",b)+Pa("M18.8 16 C24 13 26.6 8 27 3 C22 6 18.4 10 17 16 Z",b)+Pa("M14.4 16 C13.4 11 14.6 6 16 2.6 C17.4 6 18.6 11 17.6 16 Z",b)+R},
+pd:(k,a,b)=>{const O="M4 21 C8 11 20 7 28 9 C26 19 16 27 4 21 Z";
+ if(k==0)return Pa("M4 24 C10 24 22 14 28 5 C29 7 28.6 8.4 27.4 10 C22 19 12 27.4 4 27 Z",a)+Ln("M8 25 C14 22 21 15 26 8",TX,.6);
+ if(k==1)return Pa("M5 24 C6 12 18 6 27 8 C28 16 20 27 5 24 Z",a)+Ln("M8 22 C12 14 18 11 24 10",TX,.6)+Pa("M5 24 L3 27 L7 25 Z",b);
+ if(k==2)return Pa(O,a)+[[10.5,17,2.8],[15,14.6,2.8],[19.6,13,2.8],[23.6,11.8,2.3]].map(([x,y,r])=>E(x,y,r,r,b)).join("");
+ if(k==3)return Pa(O,a)+E(10,17.6,3.8,2.6,b,-30)+E(16,15,3.8,2.6,b,-30)+E(22,12.4,3.4,2.4,b,-30);
+ if(k==4)return Pa("M6 27 C4 25 4 23 6 21 L22 5 C24 3 27 4 28 6 C28 8 27 9 26 10 L10 26 C8.6 28 7.4 28.4 6 27 Z",a)+Ln("M9 22 L23 8",b,.8);
+ if(k==5)return Pa("M5 24 C6 12 18 6 27 8 C28 16 20 27 5 24 Z",a)+Ln("M8 20 l-1.4 -1.2 M12 17 l-1.4 -1.4 M16 14.4 l-1.2 -1.6 M20 12 l-1 -1.6 M24 10.4 l-.6 -1.8",TX,.6)+E(12,19,2.8,2.4,b)+E(19,15.4,2.8,2.4,b);
+ return Pa("M10 7 L22 7 L19.4 28 Q16 31 12.6 28 Z",a)+Pa("M9 7 L23 7 L21 4 L11 4 Z",b)+Ln("M13.6 8 L14.4 27 M16 8 V28.6 M18.4 8 L17.6 27",TX,.6)},
+fr:(k,a,b)=>Pa("M16 6 C20 6 21 10 22 14 C27 17 26 27 16 28 C6 27 5 17 10 14 C11 10 12 6 16 6 Z",a)+Ln("M16 8 V27 M12 15 C11 20 12 25 14 27 M20 15 C21 20 20 25 18 27",TX,.6)+Pa("M14 6 L18 6 L17 3 L15 3 Z",b),
+cu:(k,a,b)=>`<g transform="rotate(-38 16 16)"><rect x="2.5" y="11" width="27" height="10" rx="5" fill="${K(a)}"/>`+(k==0?Ln("M6 14.2 H26 M6 17.8 H26",b,.9):k==1?Ln("M5 13.2 H27 M4 16 H28 M5 18.8 H27",b,.8)+E(28,16,2,4.4,b):[[8,14],[12,18],[16,14],[20,18],[24,14],[10,15.6],[18,16.4]].map(([x,y])=>E(x,y,1.1,1.1,b)).join(""))+E(2.5,16,1.8,2.2,b)+`</g>`,
+tu:(k,a,b)=>{const D=[[11,14],[19,12],[14,20],[21,19],[17,24]].map(([x,y])=>E(x,y,.9,.9,b)).join("");
+ if(k==0)return Pa("M7 17 C6 11 12 8 18 9 C25 10 27 15 25 20 C23 26 15 27 10 24 C8 22 7 20 7 17 Z",a)+D;
+ if(k==1)return Pa("M3 22 C6 14 18 9 28 9 C29 14 20 24 8 26 C5 26.6 3 25 3 22 Z",a)+Ln("M8 22 C13 17 19 14 25 12",b,.8);
+ if(k==2)return E(11,18,6,5,a)+E(20,16,6.4,5.4,a)+E(15,22,6,4.6,a)+E(7,12,2.2,2.2,b)+E(25,11,2.2,2.2,b);
+ if(k==3)return Pa("M6 22 L22 6 L27 11 L11 27 Z",a)+E(24.4,8.4,3.6,2.4,b,-45)+Ln("M9 21 L21 9 M12 24 L24 12",b,.7);
+ if(k==4)return E(16,19,11,8,a)+Ln("M8 17 C12 14 20 14 24 17",TX,.6)+Ln("M11 11 l-1 -4 M16 11 V6 M21 11 l1 -4",b,1.2);
+ if(k==5)return E(16,19,9,8.6,a)+Ln("M8 17 H24 M8.6 21 H23.4 M10 25 H22",b,.8)+Pa("M16 11 C12 8 12 4 16 2 C20 4 20 8 16 11 Z",b);
+ if(k==6)return E(10,17,4,8,a,-20)+E(16,18,4,9,a)+E(22,17,4,8,a,20)+Ln("M9 12 L11 22 M16 11 V25 M23 12 L21 22",b,.7);
+ if(k==7)return E(16,16,10,9,a)+Ln("M10 24 l-2 5 M14 25 l-1 5 M18 25 l1 5 M22 24 l2 5",TX,.7)+Ln("M12 8 L11 3 M16 7 V2 M20 8 L21 3",b,1.4);
+ return[[9,12],[18,10],[23,17],[13,19],[19,24],[8,23]].map(([x,y])=>E(x,y,3.4,2.6,a,x*4)+E(x,y,.8,.8,b)).join("")},
+st:(k,a,b)=>{let o="";
+ if(k==0)for(let i=0;i<4;i++){const x=8+i*4.2;o+=Pa(`M${x} 28 L${x+1} 12 L${x+3} 12 L${x+3.4} 28 Z`,a)+E(x+2,9.4,3.2,3.6,b,(i-1.5)*8)}
+ else if(k==1)for(let i=0;i<3;i++){const x=7+i*6;o+=Pa(`M${x} 28 L${x+1} 10 L${x+5} 10 L${x+5.6} 28 Z`,a)+Ln(`M${x+3} 28 V12`,TX,.6)+E(x+3,7.6,4,3.4,b)}
+ else if(k==2)o+=Pa("M8 28 L11 10 L14 10 L11.4 28 Z",a)+Pa("M13 28 L14.4 10 L17.4 10 L15.8 28 Z",a)+Pa("M18 28 L18 10 L21 10 L21 28 Z",a)+E(16,7,11,5,b);
+ else if(k==5){[-16,0,16].forEach(g=>{o+=`<g transform="rotate(${g} 16 29)">`+Pa("M13.4 29 L13.8 9 L18.2 9 L18.6 29 Z",a)+Ln("M16 28 V11",TX,.6)+E(16,7,3.4,3,b)+`</g>`})}
+ else if(k==3){for(let i=0;i<5;i++){const x=9+i*3.4;o+=Ln(`M${x} 29 L${x+(i-2)*1.2} 6`,a,1.8)}o+=E(16,5,2.8,2.8,b)+E(11,7,2.4,2.4,b)}
+ else for(let i=0;i<3;i++){const x=10+i*6;o+=Pa(`M${x-2} 28 L${x-3} 13 L${x+3} 13 L${x+2} 28 Z`,a)+E(x,9,4.6,4.6,b,(i-1)*14)}
+ return o},
+sp:(k,a,b)=>{let o=Ln("M16 29 C16 20 16 10 16 3",b,1.2);
+ if(k==0){[25,19,13,8].forEach(y=>{o+=E(10.6,y,3.8,1.9,a,-32)+E(21.4,y,3.8,1.9,a,32)});o+=E(16,3.6,2.6,2.6,a)}
+ else if(k==1)o+=E(10,21,5.6,3.2,a,-30)+E(22,21,5.6,3.2,a,30)+E(10,13,5,3,a,-30)+E(22,13,5,3,a,30)+E(16,6,3.8,4.6,a);
+ else[[22,-1],[22,1],[14,-1],[14,1],[7,0]].forEach(([y,sg])=>{const x=16+sg*6;o+=Ln(`M16 ${y+4} L${x} ${y}`,b,1)+E(x,y-2,2.4,2.4,a)+E(x+sg*3,y+1,2.4,2.4,a)+E(x,y+2.4,2.4,2.4,a)});
+ return o},
+fl:(n,rx,ry,a,b,lf)=>{let o=Ln("M16 17 V30","g1",1.4)+(lf?E(9,25,5,4.4,"g2")+E(23,25,5,4.4,"g2"):E(10.6,26,4,2.4,"g2",-30)+E(21.4,26,4,2.4,"g2",30));
+ for(let i=0;i<n;i++)o+=`<ellipse cx="16" cy="${12-ry*1.1}" rx="${rx}" ry="${ry}" fill="${K(a)}" transform="rotate(${360/n*i} 16 12)"/>`;return o+E(16,12,2.8,2.8,b)},
+sr:(k)=>{let o="";
+ if(k==0){for(let i=0;i<7;i++){const x=8+i*2.7,y=7+i%3*3;o+=Ln(`M${x} 29 C${x-2} 22 ${x+2} 14 ${x} ${y}`,"tn",1)+E(x,y,1.5,1.5,"g3")}}
+ else if(k==1)o=Ln("M16 29 V15","tn",1.8)+E(10.4,13,5,3.4,"g4",-25)+E(21.6,13,5,3.4,"g4",25)+E(16,9,2,3,"g3");
+ else if(k==2)o=Ln("M16 29 V16","pk",2.2)+E(11,13,4.6,4,"g2",-20)+E(21,13,4.6,4,"g2",20);
+ else if(k==3)o=Ln("M20 29 C20 22 14 18 13 11","wh",3.6)+Pa("M8.6 11 C8 6 14 4 17 7 C18.6 10 15 14 11.6 14 C9.6 14 8.8 12.6 8.6 11 Z","y");
+ else for(let i=0;i<4;i++){const x=9+i*4.6;o+=Ln(`M${x} 29 L${x+(i-1.5)} 5`,"g2",2.2)}
+ return o},
+lf:(k,a,b)=>{const D=["M16 29 C7 25 6 13 16 3 C26 13 25 25 16 29 Z","M16 29 C7 25 6 13 16 3 C26 13 25 25 16 29 Z","M16 3 L28 25 C22 28 10 28 4 25 Z","M16 28 C4 21 3 9 9.6 6.4 C13 5 15.4 7 16 9.6 C16.6 7 19 5 22.4 6.4 C29 9 28 21 16 28 Z","M16 29 L11 26 L12 22 L7 20 L9.4 16 L5.4 12.6 L10 10.6 L10.4 6 L14.6 7.4 L16 3 L17.4 7.4 L21.6 6 L22 10.6 L26.6 12.6 L22.6 16 L25 20 L20 22 L21 26 Z","M16 29 L14 25 L7 25 L11 21 L4 18 L11 15.6 L6 11 L13 11 L10 5.6 L16 9.6 L22 5.6 L19 11 L26 11 L21 15.6 L28 18 L21 21 L25 25 L18 25 Z","M16 3 C22 8 22 16 20 21 L27 26 L20 25.6 L16 29 L12 25.6 L5 26 L12 21 C10 16 10 8 16 3 Z","M16 29 L16 3 Z","M16 29 C15 25 8 25 6 21 C9 20 10 18 8 15 C12 15 13 13 11 10 C14 10 15 8 16 3 C17 8 18 10 21 10 C19 13 20 15 24 15 C22 18 23 20 26 21 C24 25 17 25 16 29 Z"][k];
+ return Pa(D,a)+(k==1?Pa("M14.6 29 L15 8 L17 8 L17.4 29 Z","w"):Ln("M16 28 V6",b,.8))+Ln("M16 22 L11.6 17.6 M16 22 L20.4 17.6 M16 16 L12.4 12.6 M16 16 L19.6 12.6",b,.7)+(k==5?E(16,3,2.4,2.4,b):"")},
+fe:(a,b)=>Ln("M16 29 V19 C16 12 23 10 24 15 C25 20 19 22 18 18 C17 15 21 14 21.6 16.4",a,2.2)+Ln("M16 25 l-4 -2 M16 22 l4 -2",b,1.4),
+ar:(a,b)=>Pa("M16 5 C23 8 26 15 25 21 C24 26 20 29 16 29 C12 29 8 26 7 21 C6 15 9 8 16 5 Z",a)+Ln("M16 6 V28 M11 8 C9 14 10 22 13 28 M21 8 C23 14 22 22 19 28 M8 14 C12 17 20 17 24 14 M8.6 20 C12 23 20 23 23.4 20",TX,.6)+Pa("M14.6 29 L17.4 29 L17.4 31 L14.6 31 Z",b),
+sy:(a,b)=>[0,1,2].map(i=>{const x=9+i*5;return Pa(`M${x} 29 L${x+.4} 9 Q${x+1.4} 3.4 ${x+2.4} 9 L${x+2.8} 29 Z`,a)+Pa(`M${x+.2} 11 Q${x+1.4} 3.4 ${x+2.6} 11 Z`,b)+Ln(`M${x} 15 h2.8 M${x} 19 h2.8`,TX,.6)}).join(""),
+tr:(k,a,b)=>Pa("M16 4 L25 10 C26 14 22 18 18 20 L18 28 L14 28 L14 20 C10 18 6 14 7 10 Z",a)+Ln("M16 6 V19",TX,.6)+Pa("M13 28 L19 28 L18 31 L14 31 Z",b)+(k==1?E(8,29,5,1.8,b,-10)+E(24,29,5,1.8,b,10):""),
+br:(a,b)=>Ln("M16 29 V4",b,2.2)+E(11,10,4,4,a)+E(21,13,4,4,a)+E(11,18,4,4,a)+E(21,22,4,4,a)+E(11,26,3.6,3.6,a)+E(16,5,3,3,a),
+ra:(k,a,b)=>{let o="";[9,16,23].forEach(x=>{const t=k==0?10:k==2?8:12;o+=Ln(`M${x} 29 L${x} ${t+4}`,b,1.8);
+  if(k==1)o+=E(x+3.4,20,3.8,2,b,30)+E(x-3.4,24,3.8,2,b,-30);
+  if(k==2)o+=E(x+3.8,19,4.6,2.6,b,35)+E(x-3.8,23,4.6,2.6,b,-35);
+  const r=k==0?3.6:k==2?2.6:2.2;o+=E(x,t,r+1,r+1,a)+E(x-r,t+3,r,r,a)+E(x+r,t+3,r,r,a)});return o},
+fn:(a,b)=>E(16,21,8,7,"wh")+Ln("M10 20 C12 24 20 24 22 20 M16 14 V28",TX,.6)+Ln("M16 14 V5 M13 14 L9 6 M19 14 L23 6 M16 8 L12 4 M16 8 L20 4",a,1.2),
+fz:(a,b)=>Pa("M16 4.4 q2.4 -1.4 4 .6 q2.6 -.6 3.6 1.8 q2.8 .4 3 3 q2.4 1.2 1.6 3.8 q1.8 2 .2 4.4 q.6 2.6 -1.6 4 q-.4 2.6 -3 3.2 q-1.2 2.4 -3.8 2.2 q-2 1.8 -4 .4 q-2.6 .8 -4 -1.2 q-2.6 -.2 -3.2 -2.6 q-2.4 -1 -2 -3.6 q-2 -2 -.6 -4.2 q-.8 -2.6 1.4 -4 q.2 -2.6 2.8 -3 q1.2 -2.2 3.8 -1.8 q1.6 -1.4 3.4 -.4 Z",a)+E(16,16,5,5.4,b)+Ln("M12.6 13 q1.4 -1.4 2.4 0 M16.6 12 q1.6 -1.2 2.6 .4 M13.4 17 q1.6 1.2 2.8 -.2 M17 17.2 q1.6 .8 2.4 -.8",TX,.7),
+nd:(a,b)=>Ln("M16 29 C16 20 16 11 16 3",a,1.4)+[0,1,2,3,4,5,6].map(i=>{const y=26-i*3.3,l=5.2-i*.35;return Ln(`M16 ${y} l${-l} -2.4 M16 ${y} l${l} -2.4`,a,1.3)}).join("")+E(16,3,1.6,2.2,b),
+ty:(a,b)=>Ln("M16 29 V20 M16 22 C12 20 10 16 9 11 M16 22 C20 20 22 16 23 11 M16 20 C16 15 16 11 16 6",TX,.9)+[[9,11],[10,15],[12,19],[23,11],[22,15],[20,19],[16,6],[15.4,10],[16.6,14]].map(([x,y])=>E(x,y,2.4,1.8,a,x*7)).join("")+E(16,5,1.6,1.6,b),
+lv:(a,b)=>[8,16,24].map((x,i)=>{const h=i==1?4:7;return Ln(`M${x} 29 L${x} ${h+8}`,a,1.3)+[0,1,2,3,4].map(k=>E(x,h+k*2.6,1.5,2,b,k%2?20:-20)).join("")}).join(""),
+op:(n,rx,ry,ang,a,b,tip,sh,alt)=>{let o=Ln("M16 29 L16 4",b,1.3);const sp=21/n;
+ const lf=(x,y,k,side)=>{const L=2*rx*k,W=ry*k;
+  if(!sh)return E(x+side*(rx*k+.6),y,rx*k,ry*k,a,-side*ang);
+  if(sh==2)return E(x+side*(rx*k+.6),y,rx*k,rx*k,a);
+  const f=v=>v.toFixed(1),d=sh==1?`M0 0 C${f(L*.45)} ${f(-W*1.5)} ${f(L*.8)} ${f(-W*1.1)} ${f(L)} 0 C${f(L*.8)} ${f(W*1.1)} ${f(L*.45)} ${f(W*1.5)} 0 0 Z`:`M0 0 L${f(L)} ${f(-W)} L${f(L*.82)} 0 L${f(L)} ${f(W)} Z`;
+  return `<path fill="${K(a)}" transform="translate(${x} ${y}) rotate(${side>0?-ang:180+ang})" d="${d}"/>`};
+ for(let i=0;i<n;i++){const y=27-i*sp,k=1-i*.07;o+=lf(16,y,k,-1)+lf(16,y-(alt?sp/2:0),k,1)}
+ if(tip)o+=sh==2?E(16,4,1.4,1.4,tip)+E(14.2,6,1.2,1.2,tip)+E(17.8,6,1.2,1.2,tip):E(16,4,1.6,3,tip);return o},
+um:(n,a,b,lf)=>{let o=Ln("M16 29 V14",b,1.4);o+=lf?E(10,24,4.6,2.6,b,-25)+E(22,24,4.6,2.6,b,25)+E(11,19,3.6,2,b,-30)+E(21,19,3.6,2,b,30):Ln("M16 27 l-6 -3 M16 27 l6 -3 M16 23 l-5 -3 M16 23 l5 -3 M16 19 l-4 -2 M16 19 l4 -2",b,1);
+ for(let i=0;i<n;i++){const t=n==1?0:(i/(n-1)-.5),g=t*2.3,x=(16+Math.sin(g)*10).toFixed(1),y=(16-Math.cos(g)*8).toFixed(1);o+=Ln(`M16 14 L${x} ${y}`,b,.8)+E(x,y,1.5,1.5,a)}return o},
+al:(a,b)=>[-62,-38,-14,14,38,62].map(g=>`<path fill="${K(a)}" transform="rotate(${g} 16 28)" d="M16 28 L13.2 14 L16 3.5 L18.8 14 Z"/>`).join("")+Ln("M16 28 V8",b,.7)+E(16,28,3,2,a),
+lr:(a,b)=>Pa("M7 26 C5 18 10 8 18 5 C21 12 17 22 7 26 Z",a)+Pa("M25 26 C27 18 22 8 14 5 C11 12 15 22 25 26 Z",a)+Ln("M7 25 C11 18 14 11 18 6 M25 25 C21 18 18 11 14 6",b,.8),
+fb:(a,b)=>E(16,17,6,3.4,a)+Ln("M12 19 L8 29 M14 20 L12 30 M16 20 L16 30 M18 20 L20 30 M20 19 L24 29 M11 18 L6 26 M21 18 L26 26","tn",1.1)+E(11,12,4.6,2.4,"g2",-30)+E(21,12,4.6,2.4,"g2",30)+E(16,9,2.6,3.6,"g2")+E(16,5.4,1.5,1.5,b),
+bc:(a,b)=>Ln("M10 29 C10 18 14 8 22 8",a,1.5)+[[12,16],[14,12],[18,9.4],[22,9]].map(([x,y])=>E(x,y+2,1.6,2.6,b)).join("")+E(9,24,5,2.6,a,-35)+E(12,21,4,2,a,-35),
+mv:(a,b)=>Pa("M16 28 C6 27 3 18 8 12 C6 8 10 4 14 6 C15 4 17 4 18 6 C22 4 26 8 24 12 C29 18 26 27 16 28 Z",a)+Ln("M16 27 V8 M16 22 L9 15 M16 22 L23 15 M16 16 L11 10 M16 16 L21 10",TX,.6)+E(25,5,2.4,2.4,b),
+gr:(a,b)=>[0,1,2,3,4,5,6].map(i=>Ln(`M${12+i*1.6} 29 C${12+i*1.2} 18 ${8+i*3} 10 ${4+i*4.2} 4`,i%2?a:b,1.5)).join("")
+};
+const SPEC=`Agrella|lf|6,g3,g1
+All elefant|bu|1,wh,pk
+All tendre|bu|3,wh,g2
+Api|st|0,g3,g1
+Api-rave|tu|7,tn,g3
+Bardana|rt|2,br,g1,L
+Batata|tu|1,p,w
+Bimi|ra|0,g4,g1
+Borratja|fl|5,1.8,5,bl,bk,0
+Bròquil xinès|ra|2,wh,g4
+Brots d’alfals|sr|0
+Brots de bròquil|sr|1
+Brots de ceba|sr|4
+Brots de falguera|fe|g2,g1
+Brots de rave|sr|2
+Brots de soja|sr|3
+Calçot|lk|1,wh,g2
+Caputxina|fl|5,3.8,5,o,y,1
+Card|st|5,w,g1
+Carxofa|ar|g2,g1
+Carabassó|cu|0,g4,y
+Cebollí|st|3,g2,pk
+Chayote|fr|1,lm,g2
+Col|ball|0,g2,g4
+Col arrissada|fz|g4,g1
+Col de Brussel·les|br|g3,g1
+Col de cabdell|ball|0,g5,g3
+Col gallega|lf|1,g2,g1
+Col llombarda|ball|0,p,pk
+Col milanesa|ball|1,g2,g4
+Col verda|ros|7,5,8,g4,g2
+Col xinesa|ball|2,g5,g2
+Coliflor|flo|1,wh,g3
+Col-rave|bu|4,g5,g1
+Créixens|sp|0,g1,g2
+Daikon|rt|2,wh,g2
+Dent de lleó|lf|5,g3,y
+Escalunya|bu|2,#c78a5a,g2
+Escorçonera|rt|2,bk,g1,f:y
+Espàrrec|sy|g3,p
+Espinac|lf|0,g4,g1
+Espinac de Malabar|lf|3,g2,p
+Espinac de Nova Zelanda|lf|2,g3,g1
+Fava|pd|3,g2,w
+Fava tendra|pd|1,g3,g1
+Flor de carabassa|tr|0,o,g4
+Flor de carabassó|tr|1,y,g4
+Fonoll|fn|g2,wh
+Fulles de mostassa|ros|6,3.4,7,g2,y
+Grelo|ra|1,g3,g1
+Iuca|tu|3,br,wh
+Jícama|tu|4,tn,br
+Komatsuna|ros|5,4.4,7.4,g3,g1
+Luffa|cu|1,g2,br
+Maca|rt|4,tn,g1
+Malanga|tu|2,br,pk
+Meló amarg|cu|2,g1,lm
+Mizuna|ros|11,1.6,7.4,g3,g5
+Mongeta tendra|pd|0,g2,g1
+Nabiza|lf|8,g2,g1
+Nap|rt|0,wh,p
+Napicol|rt|0,y,p
+Nyàmera|tu|5,br,g2
+Nyame|tu|1,br,tn
+Oca|tu|6,y,r
+Ocra|pd|6,g2,g1
+Ortiga|lf|4,g1,g2
+Pak choi|st|4,w,g4
+Pèsol|pd|2,g3,lm
+Porro|lk|0,wh,g4
+Rave|rt|0,r,g2
+Rave picant|rt|3,tn,g1,L
+Ravenet|rt|4,pk,g2,T
+Romanesco|flo|2,lm,g2
+Ruibarbre|st|2,r,g1
+Salsifí|rt|2,tn,g1,f:p
+Soja verda|pd|5,g3,y
+Tatsoi|ros|9,3,6,g4,g2
+Tirabec|pd|4,g5,g3
+Verdolaga|ros|7,2.4,4.2,g2,r
+Xicoira|ros|8,2,7.6,g3,bl
+Xirivia|rt|3,wh,g3
+Xufa|tu|8,br,tn
+Julivert|sp|2,g2,g1
+Alfàbrega|sp|1,g3,g1
+Menta|op|5,4.2,1.9,38,g3,g1,pk,1,0
+Romaní|nd|g1,bl
+Farigola|ty|g2,pk
+Orenga|op|6,1.7,1.7,40,g2,g4,#c77fa8,2,0
+Marduix|op|5,2.4,2.4,45,g5,g2,,2,1
+Sàlvia|op|4,5.2,3.2,28,#9fb59a,g1,bl,0,1
+Espígol|lv|g1,#8a6bc2
+Melissa|op|5,3.6,2.6,50,lm,g1,wh,3,0
+Hisop|op|8,2.8,1,38,g2,g1,bl,0,0
+Sajolida|op|7,2.6,.9,56,g4,g1,pk,1,0
+Herba gatera|op|4,4.4,2.6,34,#a9b8a0,g1,#b79ad6,3,1
+Marialluïsa|op|5,5.6,1.2,22,g3,g1,wh,1,1
+Coriandre|um|6,wh,g3,1
+Anet|um|9,y,g2,0
+Anís|um|7,wh,g1,1
+Cerfull|um|5,wh,g5,0
+Llevístic|um|8,y,g4,1
+Angèlica|um|11,lm,g2,1
+Camamilla|fl|12,1.5,4.6,wh,y,0
+Calèndula|fl|14,1.8,4.8,o,br,0
+Estragó|op|6,3.6,.8,34,g4,g2,,0,1
+Equinàcia|fl|10,2.2,5,pk,br,0
+Estèvia|op|5,3.2,1.8,44,g2,g1,wh,1,1
+Milfulles|um|13,wh,g2,0
+Àloe|al|g4,y
+Llorer|lr|g1,g5
+Hipèric|fl|5,2.8,4.4,y,o,0
+Valeriana|fb|br,pk
+Consolda|bc|g1,p
+Malva|mv|g2,pk
+Altea|mv|#9fb59a,wh
+Citronella|gr|g3,g1
+Ruda|sp|2,#7aa597,g4`;
+(()=>{let sy="";SPEC.split("\n").forEach((l,i)=>{const[n,c,a]=l.split("|"),args=(a||"").split(",").map(v=>v!==""&&!isNaN(v)?+v:v);
+ sy+=`<symbol id="c-g${i}" viewBox="0 0 32 32"><g style="stroke:var(--tx);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round;fill:none">${GEN[c](...args)}</g></symbol>`;SVGI[n]="g"+i});
+ try{document.querySelector("svg defs").insertAdjacentHTML("beforeend",sy)}catch(e){}})();
+/* Associacions de cultius: 2 = molt bona, 1 = bona, -1 = convé evitar; la resta = neutra */
+const PAIRS=[["Tomàquet","Alfàbrega",2],["Pebrot","Alfàbrega",2],["Albergínia","Alfàbrega",1],["Tomàquet","Pastanaga",1],["Tomàquet","Julivert",1],["Tomàquet","Ceba",1],["Tomàquet","All",1],["Tomàquet","Enciam",1],["Tomàquet","Espinacs",1],
+["Tomàquet","Col",-1],["Tomàquet","Bròquil",-1],["Tomàquet","Patata",-1],["Tomàquet","Pèsol",-1],["Pebrot","Patata",-1],["Albergínia","Patata",-1],["Pebrot","Ceba",1],["Pebrot","Pastanaga",1],["Pebrot","Julivert",1],["Albergínia","Mongeta",2],
+["Pastanaga","Ceba",2],["Pastanaga","Porro",2],["Pastanaga","Pèsol",1],["Pastanaga","Enciam",1],["Pastanaga","Rave",1],["Pastanaga","All",1],["Pastanaga","Fava",1],["Pastanaga","Mongeta",1],
+["Enciam","Maduixa",1],["Enciam","Ceba",1],["Enciam","Rave",1],["Enciam","Cogombre",1],["Enciam","Col",1],["Enciam","Bròquil",1],["Enciam","Porro",1],["Enciam","Fava",1],["Enciam","Pèsol",1],
+["Mongeta","Patata",2],["Mongeta","Carbassó",2],["Mongeta","Carbassa",2],["Mongeta","Cogombre",1],["Mongeta","Rave",1],["Mongeta","Bleda",1],
+["Cogombre","Pèsol",1],["Cogombre","Rave",1],["Cogombre","Fava",1],["Cogombre","Patata",-1],["Carbassó","Patata",-1],["Carbassa","Patata",-1],["Meló","Patata",-1],["Síndria","Patata",-1],
+["Carbassó","Rave",1],["Carbassó","Ceba",1],["Meló","Rave",1],["Síndria","Rave",1],
+["Col","All",1],["Col","Remolatxa",1],["Col","Ceba",1],["Bròquil","Remolatxa",1],["Bròquil","Ceba",1],["Bròquil","All",1],["Col","Fava",1],["Col","Maduixa",-1],["Bròquil","Maduixa",-1],
+["Maduixa","All",2],["Maduixa","Ceba",1],["Maduixa","Espinacs",1],["Maduixa","Porro",1],
+["Bleda","Ceba",1],["Remolatxa","Ceba",1],["Remolatxa","All",1],["Remolatxa","Mongeta",-1],["Porro","Remolatxa",1],
+["All","Pèsol",-1],["All","Mongeta",-1],["All","Fava",-1],["Ceba","Pèsol",-1],["Ceba","Mongeta",-1],["Ceba","Fava",-1],["Ceba","All",-1],["Ceba","Porro",-1],["Porro","All",-1],["Porro","Pèsol",-1],["Porro","Mongeta",-1],["Porro","Fava",-1],
+["Patata","Fava",1],["Patata","Col",1],["Pèsol","Rave",1],["Pèsol","Fava",0],["Blat de moro dolç","Mongeta",2],["Blat de moro dolç","Carbassa",2],["Blat de moro dolç","Carbassó",1],["Blat de moro dolç","Cogombre",1],["Blat de moro dolç","Tomàquet",-1],["Romaní","Col",1],["Romaní","Pastanaga",1],["Romaní","Mongeta tendra",1],["Romaní","Sàlvia",1],["Farigola","Col",1],["Farigola","Tomàquet",1],["Menta","Col",1],["Calèndula","Tomàquet",1],["Calèndula","Mongeta tendra",1],["Calèndula","Col",1],["Anet","Col",1],["Anet","Enciam",1],["Anet","Pastanaga",-1],["Coriandre","Anet",-1],["Cerfull","Enciam",1],["Cerfull","Rave",1],["Hisop","Col",1],["Espígol","Col",1],["Borratja","Tomàquet",1],["Borratja","Maduixa",1],["Borratja","Carabassó",1],["Caputxina","Cogombre",1],["Caputxina","Col",1],["Caputxina","Carabassó",1]];
+const N=n=>RN[n]||n,CP={};PAIRS.forEach(([a,b,v])=>{CP[N(a)+"|"+N(b)]=v;CP[N(b)+"|"+N(a)]=v});
+const BASE={"Col arrissada":"Col","Col de Brussel·les":"Col","Col de cabdell":"Col","Col gallega":"Col","Col llombarda":"Col","Col milanesa":"Col","Col verda":"Col","Col xinesa":"Col","Coliflor":"Col","Col-rave":"Col","Romanesco":"Col","Bimi":"Bròquil","Bròquil xinès":"Bròquil","Brots de bròquil":"Bròquil","Calçot":"Ceba","Escalunya":"Ceba","Cebollí":"Ceba","Brots de ceba":"Ceba","All tendre":"All","All elefant":"All","Ravenet":"Rave","Daikon":"Rave","Brots de rave":"Rave","Fava tendra":"Fava","Tirabec":"Pèsol","Soja verda":"Mongeta tendra","Fisalis":"Tomàquet","Xirivia":"Pastanaga","Flor de carabassa":"Carabassa","Flor de carabassó":"Carabassó","Chayote":"Cogombre","Luffa":"Cogombre","Meló amarg":"Cogombre","Espinac de Nova Zelanda":"Espinac","Api-rave":"Api","Enciam romà":"Enciam","Enciam iceberg":"Enciam","Enciam fulla de roure":"Enciam","Enciam cogollo":"Enciam","Bleda de colors":"Bleda"};
+const FR=[["S","B",-1],["A","L",-1],["A","A",-1],["U","A",1],["U","S",1],["K","B",1],["K","U",1],["K","A",1],["K","C",1],["K","L",1],["L","B",1],["L","C",1],["A","B",1],["A","Q",1],["A","S",1],["A","R",1],["A","C",1],["M","S",1],["B","R",-1]].map(([x,y,v])=>[F[x],F[y],v]);
+const ic=(n,z=18)=>`<svg class="ic" width="${z}" height="${z}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const RT={2:[`<b class="dt d2">●●</b>`,"Molt bona"],1:[`<b class="dt d1">●</b>`,"Bona"],0:[`<b class="dt d0">○</b>`,"Neutra"],"-1":[`<b class="dt dx">✕</b>`,"Convé evitar"]};
+const LV=["Gens","Poca","Molta"],LI=[wxi("sol",22),wxi("plug",22),wxi("pluja",22)];
+let S={beds:[],rain:[],mm:{},loc:null,wx:null,garden:null,tm:{},clim:null},sel=null,tab="har",tm=null,wxMsg="",geo=[],agendaMode="14";
+const WX_PREF_KEY="hort_weather_source_v1";
+function wxPreference(){const v=localStorage.getItem(WX_PREF_KEY);return ["openmeteo","combined","xema"].includes(v)?v:"openmeteo";}
+function setWxPreference(v){if(["openmeteo","combined","xema"].includes(v))localStorage.setItem(WX_PREF_KEY,v);}
+const $=s=>document.querySelector(s),m=$("#m");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+const P=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const fmt=s=>s?s.split("-").reverse().join("/"):"";
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((P(b)-P(a))/864e5);
+const ago=s=>{const n=diff(s,today());return n<=0?"avui":n==1?"ahir":"fa "+n+" dies"};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const nm=x=>(Math.round(x*10)/10).toString().replace(".",",");
+const lvOf=mm=>mm<0.5?0:mm<5?1:2;
+/* ---- Diversos horts ---- */
+let IDX={cur:"g1",list:[{id:"g1",name:"El meu hort"}],seen:true,tut:[]};
+const gkey=id=>"hort2g:"+id;
+function blank(){return{beds:[],rain:[],mm:{},loc:null,wx:null,garden:{w:9,h:10},tm:{},clim:null}}
+/* Desar. Coll d'ampolla anterior: cada canvi rellegia i reescrivia les 8 versions senceres de
+   l'historial, i si la memòria del navegador s'omplia el canvi es perdia sense avisar.
+   Ara: primer es desa l'hort; la versió anterior només s'arxiva com a molt cada 10 minuts i mai
+   per canvis que només són del temps (quiet); si no hi cap, s'alliberen versions antigues. */
+const HIST_GAP=6e5,HAT={};let saveWarn=0;
+function histGet(hk){try{const h=JSON.parse(localStorage.getItem(hk)||"[]");return Array.isArray(h)?h:[]}catch(e){return[]}}
+function histPut(hk,h){let q=h.slice(0,8);for(;;){try{if(q.length)localStorage.setItem(hk,JSON.stringify(q));else localStorage.removeItem(hk);return q.length}catch(e){if(!q.length)return 0;q=q.slice(0,-1)}}}
+function saveFail(){if(Date.now()-saveWarn<6e4)return;saveWarn=Date.now();try{toast("No s’ha pogut desar: la memòria del navegador és plena. Fes una còpia de seguretat i esborra fotos o horts antics.")}catch(e){}}
+function save(quiet){FPV=null;const key=gkey(IDX.cur),hk="hortundo:"+IDX.cur;let next,prev=null;
+ try{next=JSON.stringify(S);prev=localStorage.getItem(key)}catch(e){return false}
+ if(prev===next)return true;
+ let ok=false;try{localStorage.setItem(key,next);ok=true}catch(e){
+  let h=histGet(hk);while(!ok&&h.length){h.pop();histPut(hk,h);try{localStorage.setItem(key,next);ok=true}catch(x){}}}
+ if(!ok){saveFail();return false}
+ if(prev&&!quiet){const now=Date.now();if(HAT[IDX.cur]===undefined){const h0=histGet(hk)[0];HAT[IDX.cur]=h0?h0.at:0}
+  if(now-HAT[IDX.cur]>=HIST_GAP){const h=histGet(hk);if(!h[0]||h[0].data!==prev){h.unshift({at:now,data:prev});histPut(hk,h)}HAT[IDX.cur]=now}}
+ return true}
+function saveIdx(){try{localStorage.setItem("hortidx",JSON.stringify(IDX))}catch(e){}}
+function loadG(id){try{const j=localStorage.getItem(gkey(id));return j?Object.assign(blank(),JSON.parse(j)):blank()}catch(e){return blank()}}
+function initStore(){let ix=null;try{ix=JSON.parse(localStorage.getItem("hortidx")||"null")}catch(e){}
+ if(!ix||!Array.isArray(ix.list)||!ix.list.length){let old=null;try{old=localStorage.getItem("hort2")}catch(e){}
+  if(old){ix={cur:"g1",list:[{id:"g1",name:"El meu hort"}],seen:true,tut:[]};try{localStorage.setItem(gkey("g1"),old)}catch(e){}}
+  else{ix={cur:"demo",list:[{id:"demo",name:"Hort demo",demo:true}],seen:false,tut:[]};try{localStorage.setItem(gkey("demo"),JSON.stringify(makeDemo()))}catch(e){}}}
+ IDX=ix;IDX.tut=IDX.tut||[];if(!IDX.list.find(g=>g.id==IDX.cur))IDX.cur=IDX.list[0].id;saveIdx();S=loadG(IDX.cur);mig();if(S.demo)refreshDemo()}
+function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}
+function switchTo(id,noSave){if(!IDX.list.find(g=>g.id==id))return;if(!noSave)save();IDX.cur=id;saveIdx();S=loadG(id);mig();if(S.demo)refreshDemo();resetView();closeOv();render();updHead();if(S.loc&&!S.demo&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx()}
+function newGarden(name,copyLoc){save();const id="g"+uid();IDX.list.push({id,name:name||"Hort nou"});const g=blank();if(copyLoc&&S.loc)g.loc=Object.assign({},S.loc);try{localStorage.setItem(gkey(id),JSON.stringify(g))}catch(e){}saveIdx();switchTo(id)}
+function createFirst(){const n=prompt("Com es diu el teu hort?","El meu hort");if(n===null)return;newGarden(n.trim()||"El meu hort",false);toast("Hort creat. Segueix els «Primers passos»")}
+function renameG(id,name){const g=IDX.list.find(x=>x.id==id);if(g&&name){g.name=name;saveIdx();updHead()}}
+function deleteG(id){fPurge(x=>x.g==id);IDX.list=IDX.list.filter(x=>x.id!=id);try{localStorage.removeItem(gkey(id));localStorage.removeItem("hortundo:"+id);delete HAT[id]}catch(e){}
+ if(!IDX.list.length){const nid="g"+uid();IDX.list.push({id:nid,name:"El meu hort"});try{localStorage.setItem(gkey(nid),JSON.stringify(blank()))}catch(e){}}
+ const nx=IDX.list.find(x=>x.id==IDX.cur)?IDX.cur:IDX.list[0].id;IDX.cur=nx;saveIdx();S=loadG(nx);mig();if(S.demo)refreshDemo();resetView();closeOv();render();updHead()}
+function addDemo(){const had=IDX.list.find(g=>g.id=="demo");if(!had)IDX.list.push({id:"demo",name:"Hort demo",demo:true});if(!had||true){try{localStorage.setItem(gkey("demo"),JSON.stringify(makeDemo()))}catch(e){}}IDX.tut=[];saveIdx();switchTo("demo",IDX.cur=="demo")}
+function makeDemo(){const t=today(),g=blank();g.demo=true;g.loc={name:"Girona (demo)",lat:41.98,lon:2.82};g.garden={w:9,h:10};
+ g.clim={k:"41.98,2.82",y:[2023,2025],tn:[3,3.5,6,8.5,12.5,16.5,19.5,19.5,16,12,7,4],tx:[12,13.5,16.5,19,23,27,30,30,26,21,15.5,12.5],fr:[.25,.2,.08,.01,0,0,0,0,0,.01,.1,.2],hot:[0,0,0,0,0,.05,.35,.4,.05,0,0,0],lf:75,ff:325};
+ const mk=(id,n,x,y,w,h)=>({id,name:n,x,y,w,h,log:[],crops:[],cells:{},gv:2});
+ const A=mk("da","Bancal A",.6,.8,1.2,3),B=mk("db","Bancal B",2.4,.8,1.2,3),C=mk("dc","Bancal C",4.2,.8,1.2,3);
+ const cr=(b,crop,m,sown,n)=>{const c={id:uid(),crop,m,sown};b.crops.push(c);if(n)allocate(b,c,n);return c};
+ cr(A,"Tomàquet","p",add(t,-35),15);cr(A,"Alfàbrega","p",add(t,-35),6);
+ cr(B,"Enciam","s",add(t,-48),12);cr(B,"Pastanaga","s",add(t,-20),9);
+ cr(C,"Ceba","p",add(t,-12),12);cr(C,"Mongeta tendra","s","",0);
+ A.log.push({k:uid(),t:"w",d:add(t,-3)},{k:uid(),t:"f",d:add(t,-22),n:"compost madur"},{k:uid(),t:"t",d:add(t,-9),n:"sabó potàssic",p:"Pugó (àfids)",i:1});
+ B.log.push({k:uid(),t:"w",d:add(t,-4)});C.log.push({k:uid(),t:"h",d:add(t,-70),n:"Patata",s:add(t,-170),m:"s"});
+ g.beds=[A,B,C];g.rain=[{k:uid(),d:add(t,-6),lv:2},{k:uid(),d:add(t,-2),lv:1}];return g}
+function refreshDemo(){const t=today(),cl=S.clim;if(!cl)return;S.demo=true;S.tm={};S.mm=S.mm||{};const cyc=[2,0,61,3,80,0,1],days=[],H=new Date().getHours();
+ for(let i=-31;i<=6;i++){const d=add(t,i),mo=P(d).getMonth(),w=Math.sin(i*.7)*2.2,tx=Math.round((cl.tx[mo]+w)*10)/10,tn=Math.round((cl.tn[mo]+w*.6)*10)/10,mm=i>=0?(i==2?6.4:i==4?2.2:0):(i==-6?9.5:i==-2?1.6:0);
+  if(i<=0){S.tm[d]=[tn,tx];if(mm>0)S.mm[d]=mm}days.push({d,mm,pp:mm>0?70:10,tx,tn,wc:i<0?null:cyc[i]})}
+ const f0=days.find(x=>x.d==t);S.wx={t:Date.now(),days,cur:{tp:Math.round((f0.tx-2.5)*10)/10,wc:2,day:(H>=7&&H<20)?1:0,wd:11}}}
+function updHead(){const g=IDX.list.find(x=>x.id==IDX.cur),e=document.getElementById("gname"),d=document.getElementById("gdm");if(e)e.textContent=g?g.name:"El meu hort";if(d)d.hidden=!(g&&g.demo)}
+/* ---- Finestres (selector d'horts, guia inicial) ---- */
+function closeOv(){const o=document.getElementById("ov");if(o)o.remove()}
+function ov(html){closeOv();const o=document.createElement("div");o.id="ov";o.className="ov";o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Diàleg de l’aplicació" tabindex="-1">${html}</div>`;o.onclick=e=>{if(e.target===o)closeOv()};o.addEventListener("keydown",e=>{if(e.key==="Escape")closeOv()});document.body.appendChild(o);return o}
+function openGardens(){const cur=IDX.list.find(g=>g.id==IDX.cur),info=g=>{const d=g.id==IDX.cur?S:loadG(g.id);return(d.beds||[]).length+" bancals"+(d.loc?" · "+d.loc.name:"")};
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Els meus horts</b><button class="b" id="ovx" aria-label="Tanca">${ic("x",16)}</button></div><div class="mu" style="margin-bottom:6px">Toca un hort per canviar-hi.</div>
+ ${IDX.list.map(g=>`<button class="gi${g.id==IDX.cur?" on":""}" data-gid="${g.id}"><span class="g1"><b>${esc(g.name)}</b>${g.demo?' <span class="dmb">demo</span>':""}<div class="mu">${esc(info(g))}</div></span>${g.id==IDX.cur?ic("check",20):""}</button>`).join("")}
+ <div class="row"><button class="b p g1" id="gnew" style="justify-content:center">${ic("plus",16)} Afegeix un hort</button></div>
+ <div class="row"><button class="b g1" id="gren" style="justify-content:center">Canvia el nom</button><button class="b d g1" id="gdel" style="justify-content:center">Elimina</button></div>
+ <div class="row"><button class="b g1" id="gdemo" style="justify-content:center">${IDX.list.find(g=>g.id=="demo")?"Reinicia l’hort demo":"Veure l’hort demo"}</button><button class="b g1" id="gtour" style="justify-content:center">Com funciona</button></div>`);
+ o.querySelector("#ovx").onclick=closeOv;
+ o.querySelectorAll("[data-gid]").forEach(e=>e.onclick=()=>{if(e.dataset.gid==IDX.cur)closeOv();else switchTo(e.dataset.gid)});
+ o.querySelector("#gnew").onclick=()=>{const n=prompt("Com es diu el nou hort?","Hort "+(IDX.list.length+1));if(n===null)return;let cp=false;if(S.loc&&!S.demo)cp=confirm("Vols fer servir la mateixa ubicació ("+S.loc.name+")?\nAccepta per copiar-la; cancel·la per triar-ne una altra més tard.");newGarden(n.trim()||"Hort nou",cp);toast("Hort creat. Segueix els «Primers passos»")};
+ o.querySelector("#gren").onclick=()=>{const n=prompt("Nou nom de l’hort",cur.name);if(n&&n.trim()){renameG(cur.id,n.trim());openGardens()}};
+ o.querySelector("#gdel").onclick=()=>{if(!confirm("Eliminar «"+cur.name+"»? Es perdran tots els seus bancals i cultius. Això no es pot desfer."))return;deleteG(cur.id)};
+ o.querySelector("#gdemo").onclick=()=>{addDemo()};
+ o.querySelector("#gtour").onclick=()=>{closeOv();openTour(0)}}
+const TOUR=[["logo","Benvingut a El meu hort","Planifica el teu hort, apunta regs i adobs i rep avisos del temps. Tot en un sol lloc, i també funciona sense connexió."],
+ ["beds","1. Dibuixa el teu hort","A la pestanya «Hort» col·loques els bancals amb les mides reals. Els pots moure amb el dit (activa «Mou bancals i icones»)."],
+ ["grid","2. Reparteix els cultius","Toca un bancal per afegir-hi cultius, de llavor o de plàntula. A «Quadrícula» el veus des de dalt i hi reparteixes les plantes."],
+ ["agenda","3. Deixa que l’app t’avisi","A «Avui» veus què toca fer: regar, adobar o collir. Quan ho has fet, toques «Fet» (i ho pots desfer)."],
+ ["wx:poc","4. Mira el cel","El temps, la previsió, la pluja i la lluna. L’app t’avisa de calor, gelada o del punt de collita."],
+ ["ajust","5. Guarda una còpia","Les dades només són al teu mòbil. A «Configuració» pots desar una còpia per no perdre res."]];
+function endTour(){IDX.seen=true;saveIdx();closeOv()}
+function openTour(i){i=i||0;const last=i>=TOUR.length;let h;
+ if(!last){const[k,t,tx]=TOUR[i],icon=k.startsWith("wx:")?wxi(k.slice(3),66):k=="logo"?'<svg class="ic" width="76" height="76"><use href="#i-logo"/></svg>':ic(k,66);
+  h=`<div style="text-align:center;padding:8px 0 2px;color:var(--ac)">${icon}</div><div style="font:600 25px/1.2 var(--ser);text-align:center;margin:12px 0 8px">${t}</div><div style="text-align:center;color:var(--mu);font-size:16px">${tx}</div><div class="dots">${TOUR.concat([0]).map((_,j)=>`<i${j==i?' class="on"':""}></i>`).join("")}</div><div class="row"><button class="b" id="tb"${i?"":" disabled"}>Enrere</button><button class="b p g1" id="tn" style="justify-content:center">Següent</button></div><div class="row" style="justify-content:center"><button class="lk" id="ts">Salta la introducció</button></div>`}
+ else h=`<div style="text-align:center;padding:8px 0 2px"><svg class="ic" width="76" height="76"><use href="#i-logo"/></svg></div><div style="font:600 25px/1.2 var(--ser);text-align:center;margin:12px 0 8px">Tot a punt</div><div style="text-align:center;color:var(--mu);font-size:16px">Et recomano començar per l’hort demo: hi trobaràs un exemple ple de dades i una guia pas a pas. Quan vulguis, crea el teu propi hort.</div><div class="dots">${TOUR.concat([0]).map((_,j)=>`<i${j==i?' class="on"':""}></i>`).join("")}</div><div class="row"><button class="b p g1" id="td" style="justify-content:center">Veure l’hort demo</button></div><div class="row"><button class="b g1" id="tc" style="justify-content:center">Crear el meu hort</button></div><div class="row" style="justify-content:center"><button class="lk" id="ts">Ara no</button></div>`;
+ const o=ov(h),q=x=>o.querySelector(x);
+ if(q("#tn"))q("#tn").onclick=()=>openTour(i+1);if(q("#tb"))q("#tb").onclick=()=>openTour(i-1);if(q("#ts"))q("#ts").onclick=endTour;
+ if(q("#td"))q("#td").onclick=()=>{endTour();if(IDX.cur!="demo"){if(IDX.list.find(g=>g.id=="demo"))switchTo("demo");else addDemo()}};
+ if(q("#tc"))q("#tc").onclick=()=>{endTour();createFirst()}}
+const GUIDE=[["Mira el croquis","A «Hort» veus els bancals dibuixats a escala.",()=>{tab="map";hv="c";render()}],
+ ["Obre un bancal","Toca el Bancal A: hi veuràs els cultius, les cures i l’historial.",()=>{tab="map";hv="c";sel=S.beds[0].id;sec="cu";goSheet=true;render()}],
+ ["Mira la quadrícula","El bancal des de dalt, amb els cultius repartits per quadres.",()=>{tab="map";hv="g";gsel=S.beds[0].id;gact=null;gz="t";render()}],
+ ["Apunta un reg","Toca «Regat avui» a la fitxa del bancal. Si t’equivoques, toca «Desfés».",()=>{tab="map";hv="c";sel=S.beds[1].id;sec="cu";goSheet=true;render()}],
+ ["Consulta el calendari de plantació","Cada cultiu té el seu calendari segons el clima de la zona.",()=>{tab="cat";cq="";copen="Tomàquet";render()}],
+ ["Mira el cel i la lluna","Temps, previsió, pluja i fases de la lluna.",()=>{tab="rain";render()}],
+ ["Fes una còpia de seguretat","Així no perdràs mai les dades.",()=>{tab="cfg";render()}],
+ ["Crea el teu propi hort","Quan estiguis a punt, afegeix el teu hort.",()=>{createFirst()}]];
+function guideCard(){const done=IDX.tut||[],n=done.length;
+ return `<div class="card"><div class="row" style="margin:0"><b class="g1">Guia pas a pas</b><span class="dmb">demo</span></div><div class="mu" style="margin:4px 0 8px">Aquest és un hort d’exemple. Segueix els passos per aprendre com funciona (${n} de ${GUIDE.length}).</div><div class="bar"><i style="width:${Math.round(n/GUIDE.length*100)}%"></i></div>${GUIDE.map((g,i)=>`<div class="hist" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0"><span class="num${done.includes(i)?" ok":""}">${done.includes(i)?ic("check",14):i+1}</span><span><b style="font-size:15px">${g[0]}</b><div class="mu">${g[1]}</div></span></span><button class="b${i==GUIDE.length-1?" p":""}" data-gs="${i}">${i==GUIDE.length-1?"Crea’l":"Fes-ho"}</button></div>`).join("")}</div>`}
+function applyHc(){document.documentElement.classList.toggle("hc",!!IDX.hc)}
+function toggleHc(){IDX.hc=!IDX.hc;saveIdx();applyHc();toast(IDX.hc?"Alt contrast activat":"Alt contrast desactivat")}
+function bkDue(){const t=today();if(S.demo||!(S.beds.length||IDX.list.length>1))return false;if(IDX.bkSnz&&IDX.bkSnz>t)return false;return!IDX.bk||diff(IDX.bk,t)>=30}
+const blobData=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+const dataBlob=data=>fetch(data).then(r=>r.blob());
+async function buildBackup(){save();const gs={};IDX.list.forEach(g=>{gs[g.id]=g.id==IDX.cur?S:loadG(g.id)});let photos=[];try{photos=await fAll();photos=await Promise.all(photos.filter(x=>gs[x.g]).map(async x=>({id:x.id,g:x.g,b:x.b,c:x.c,d:x.d,n:x.n,p:x.p,blob:await blobData(x.blob)})))}catch(e){}return{app:"hort",v:4,idx:IDX,gardens:gs,photos}}
+async function doBackup(){try{const data=await buildBackup();IDX.bk=today();IDX.bkSnz=null;saveIdx();const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.href=u;a.download="copia-hort-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);toast("Còpia completa desada, amb fotos incloses")}catch(e){toast("No s’ha pogut preparar la còpia completa")};updBk();if(tab=="cfg")rCfg()}
+async function restoreBackupPhotos(j){if(!Array.isArray(j.photos))return;const ids=new Set(Object.keys(j.gardens||{}));try{const all=await fAll();for(const x of all)if(ids.has(x.g))await fDel(x.id);for(const x of j.photos){if(!x.blob||!ids.has(x.g))continue;await fAdd({...x,blob:await dataBlob(x.blob)})}}catch(e){toast("Les dades s’han recuperat, però no s’han pogut restaurar totes les fotos")}}
+function openVersionHistory(){const hk="hortundo:"+IDX.cur;let h=[];try{h=JSON.parse(localStorage.getItem(hk)||"[]")}catch(e){};const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">Historial de versions</b><button class="b" id="uhx" aria-label="Tanca">${ic("x",16)}</button></div><div class="mu">Es conserven fins a 8 versions anteriors d’aquest hort en aquest dispositiu. Recuperar-ne una substituirà les dades actuals d’aquest hort.</div>${h.length?h.map((x,i)=>`<div class="hist"><span><b>${new Date(x.at).toLocaleString("ca")}</b><span class="mu"> · versió ${i+1}</span></span><button class="b" data-restore-v="${i}">Recupera</button></div>`).join(""):'<div class="mu">Encara no hi ha versions anteriors desades. Es crearan automàticament quan facis canvis.</div>'}`);o.querySelector("#uhx").onclick=closeOv;o.querySelectorAll("[data-restore-v]").forEach(b=>b.onclick=()=>{const v=h[+b.dataset.restoreV];if(!v||!confirm("Recuperar aquesta versió? Les dades actuals se substituiran."))return;try{const current=JSON.stringify(S);let q=h.slice(+b.dataset.restoreV);q.unshift({at:Date.now(),data:current});localStorage.setItem(hk,JSON.stringify(q.slice(0,8)));S=Object.assign(blank(),JSON.parse(v.data));localStorage.setItem(gkey(IDX.cur),JSON.stringify(S));closeOv();render();toast("Versió recuperada") }catch(e){toast("No s’ha pogut recuperar la versió")}})}
+function updBk(){const e=document.getElementById("bkb");if(!e)return;if(!bkDue()){e.hidden=true;return}
+ e.hidden=false;e.innerHTML=`<span class="g1">${IDX.bk?"Fa "+diff(IDX.bk,today())+" dies que no fas cap còpia de seguretat.":"Encara no has fet cap còpia de seguretat."} Les dades només són en aquest mòbil.</span><button class="b p" id="bk1">Desa una còpia</button><button class="b" id="bk2">Més tard</button>`;
+ e.querySelector("#bk1").onclick=doBackup;e.querySelector("#bk2").onclick=()=>{IDX.bkSnz=add(today(),7);saveIdx();updBk()}}
+function backupOk(j){return!!(j&&((j.gardens&&j.idx&&Array.isArray(j.idx.list)&&j.idx.list.length)||(Array.isArray(j.beds)&&(!j.garden||(+j.garden.w>0&&+j.garden.h>0)))))}
+function applyBackup(j){if(j.gardens){IDX.list.forEach(g=>{try{localStorage.removeItem(gkey(g.id))}catch(e){}});IDX={cur:j.idx.cur,list:j.idx.list,seen:true,bk:j.idx.bk,tut:j.idx.tut||[]};
+  for(const id in j.gardens){try{localStorage.setItem(gkey(id),JSON.stringify(j.gardens[id]))}catch(e){}}
+  if(!IDX.list.find(g=>g.id==IDX.cur))IDX.cur=IDX.list[0].id;saveIdx();S=loadG(IDX.cur);mig();if(S.demo)refreshDemo()}
+ else{S=Object.assign(blank(),j);mig();save()}
+ resetView();render();updHead()}
+function mn(){S.beds.forEach(b=>{(b.crops||[]).forEach(c=>c.crop=RN[c.crop]||c.crop);(b.log||[]).forEach(x=>{if(x.t=="h"&&x.n)x.n=RN[x.n]||x.n})})}
+function mig(){mn();S.tm=S.tm||{};if(!S.garden){S.garden={w:9,h:10};S.beds.forEach(b=>["x","y","w","h"].forEach(k=>b[k]=Math.round(b[k]/40*10)/10))}}
+function load(){initStore()}
+const G=()=>S.garden,SC=()=>360/G().w,sn=v=>Math.round(v*10)/10;
+
+/* ---- Pluja ---- */
+function dayRain(d){const r=S.rain.find(x=>x.d==d);if(r)return{lv:r.lv,mm:[0,2,10][r.lv],man:1};
+ if(S.mm[d]!=null)return{lv:lvOf(S.mm[d]),mm:S.mm[d]};return null}
+function lastRain(){const t=today();let best=null;
+ const ds=new Set([...Object.keys(S.mm),...S.rain.map(x=>x.d)]);
+ for(const d of ds){if(d>t)continue;const r=dayRain(d);if(r&&r.lv>0&&(!best||d>best.d))best={d,...r}}return best}
+function mmSince(d){let s=0;const t=today();for(let x=add(d,1);x<=t;x=add(x,1)){const r=dayRain(x);if(r)s+=r.mm}return s}
+/* Temps. Coll d'ampolla anterior: quatre consultes encadenades (previsió, XEMA, temperatures
+   antigues i clima de 3 anys) i la pantalla no s'actualitzava fins a l'última; sense límit de temps,
+   una connexió penjada deixava «Actualitzant…» per sempre. Ara van alhora, la previsió es mostra
+   tan bon punt arriba, cada consulta té límit de temps i no se'n llancen de repetides. */
+const tfetch=(u,o,ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...(o||{}),signal:c.signal}).finally(()=>clearTimeout(t))};
+let WXJOB=null;
+function fetchWx(){if(!S.loc||S.demo)return Promise.resolve();const key=IDX.cur+"|"+S.loc.lat+"|"+S.loc.lon;if(WXJOB&&WXJOB.key==key)return WXJOB.p;
+ const job={key};job.p=fetchWx0().finally(()=>{if(WXJOB===job)WXJOB=null});WXJOB=job;return job.p}
+async function fetchXema(lat,lon){const sess=await syncEnsure();
+ const xr=await tfetch(rurl(RSERV,"/functions/v1/meteocat-xema"),{method:"POST",headers:{...rhead(RSERV),Authorization:"Bearer "+sess.access_token,"Content-Type":"application/json"},body:JSON.stringify({lat,lon})});
+ const xj=await xr.json().catch(()=>({}));if(!xr.ok)throw new Error(xj.error||"No s’ha pogut consultar la XEMA");return xj}
+async function fetchWx0(){
+ const gid=IDX.cur,lat=S.loc.lat,lon=S.loc.lon,wxMode=wxPreference(),same=()=>IDX.cur==gid&&S.loc&&S.loc.lat==lat&&S.loc.lon==lon;
+ wxMsg="Actualitzant…";if(tab=="rain")render();
+ const xp=wxMode!=="openmeteo"?fetchXema(lat,lon).then(x=>({x}),e=>({e})):null,extra=fetchExtra().catch(()=>{});
+ try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code&current=temperature_2m,weather_code,is_day,wind_speed_10m&past_days=31&forecast_days=7&timezone=auto`;
+  const j=await(await tfetch(u)).json(),t=today();if(!same())return;
+  const days=j.daily.time.map((d,i)=>({d,mm:j.daily.precipitation_sum[i]||0,pp:j.daily.precipitation_probability_max[i],tx:j.daily.temperature_2m_max[i],tn:j.daily.temperature_2m_min[i],wc:j.daily.weather_code?j.daily.weather_code[i]:null}));
+  days.forEach(x=>{if(x.d<=t){S.mm[x.d]=x.mm;if(x.tn!=null&&x.tx!=null)S.tm[x.d]=[x.tn,x.tx]}});
+  let cur=j.current?{tp:j.current.temperature_2m,wc:j.current.weather_code,day:j.current.is_day,wd:j.current.wind_speed_10m}:null,xema=null,source="Open-Meteo",note="";
+  S.wx={t:Date.now(),days,cur,xema,source};calcReset();save(true);
+  if(xp){render();const r=await xp;if(!same())return;
+   if(r.e)note="XEMA no disponible: "+(r.e.name=="AbortError"?"ha trigat massa":(r.e.message||"error de connexió"))+". Es manté Open-Meteo.";
+   else if(r.x.available){xema=r.x;source=wxMode==="combined"?"Meteocat XEMA + Open-Meteo":"Meteocat XEMA (observacions) + Open-Meteo (previsió)";
+    if(r.x.observations?.temperature)cur={...cur,tp:r.x.observations.temperature.value};
+    if(r.x.observations?.wind){const w=r.x.observations.wind;cur={...cur,wd:w.unit=="m/s"?w.value*3.6:w.value}}/* la XEMA dona m/s i la pantalla mostra km/h */
+    if(!r.x.observations?.temperature)note="L’estació XEMA de "+(r.x.station?.name||"la zona")+" no ha donat la temperatura ara mateix; es mostra la d’Open-Meteo.";
+    S.wx={...S.wx,cur,xema,source};calcReset();save(true)}
+   else note=(r.x.reason||"No hi ha observacions XEMA disponibles a prop.")+" Es manté Open-Meteo."}
+  wxMsg=note;render()}
+ catch(e){if(!same())return;wxMsg="No s’ha pogut connectar. Es mostren les últimes dades guardades.";render()}
+ await extra;if(!same())return;notify();render()}
+
+/* ---- Cultius i combinacions ---- */
+function rate(a,b){const ba=BASE[a]||a,bb=BASE[b]||b;if(ba==bb)return 0;
+ for(const[x,y]of[[a,b],[ba,b],[a,bb],[ba,bb]]){const v=CP[x+"|"+y];if(v!==undefined)return v}
+ const fa=(CROPS[a]||[])[3],fb=(CROPS[b]||[])[3];if(!fa||!fb)return 0;
+ const r=FR.find(([x,y])=>(x==fa&&y==fb)||(x==fb&&y==fa));return r?r[2]:0}
+const OFFF={"Solanàcies":45,"Crucíferes":35,"Cucurbitàcies":20,"Al·liàcies":50,"Asteràcies":25,"Umbel·líferes":40,"Amarantàcies":20,"Lleguminoses":14,"Lamiàcies":30,"Rosàcies":0,"Poàcies":14};
+const OFFC={"Menta":30,"Melissa":30,"Herba gatera":30,"Coriandre":14,"Anet":14,"Anís":20,"Cerfull":14,"Llevístic":50,"Angèlica":40,"Camamilla":21,"Calèndula":21,"Malva":21,"Valeriana":60,"Pastanaga":14,"Rave":10,"Ravenet":10,"Daikon":14,"Xirivia":14,"Salsifí":14,"Escorçonera":14,"Remolatxa":25,"Julivert":40,"Alfàbrega":30,"Cebollí":30,"Ceba":50,"Porro":60,"Api":55,"Api-rave":60,"Pebrot":55,"Albergínia":55,"Bleda":28,"Bleda de colors":28,"Espinac":15,"Carxofa":60,"Card":45,"Canonges":20,"Ruca":15,"Fulles de mostassa":15,"Mizuna":15,"Komatsuna":15,"Pak choi":20,"Tatsoi":20,"Créixens":20,"Col de Brussel·les":45,"Coliflor":40,"Romanesco":40,"Col-rave":30,"Napicol":30,"Nap":14,"Grelo":10,"Nabiza":10,"Maca":30,"Rave picant":30,"Carabassa":25,"Meló":25,"Síndria":25,"Chayote":30,"Luffa":30,"Pèsol":21,"Fava":21,"Fava tendra":21,"Tirabec":21,"Soja verda":14,"Ocra":35,"Agrella":35,"Borratja":20,"Dent de lleó":21,"Ortiga":30,"Verdolaga":20,"Espinac de Malabar":21,"Espàrrec":365,"Ruibarbre":180,"Palmito":365,"Gingebre":30,"Cúrcuma fresca":30,"Iuca":30,"Malanga":30,"Nyàmera":30,"Nyame":30,"Oca":20,"Xufa":20,"Jícama":25,"Brots d’alfals":0,"Brots de bròquil":0,"Brots de ceba":0,"Brots de rave":0,"Brots de soja":0,"Brots de bambú":0,"Brots de falguera":0};
+/* Cultius que normalment es planten amb planter, bulb, tubercle o arpa: els dies base són des de la plantació; amb llavor s’hi afegeix aquest temps */
+const SEEDX={"Romaní":120,"Farigola":60,"Orenga":45,"Marduix":40,"Sàlvia":60,"Espígol":90,"Hisop":50,"Sajolida":45,"Estragó":60,"Equinàcia":100,"Estèvia":40,"Milfulles":45,"Hipèric":60,"Consolda":60,"Altea":60,"Citronella":90,"Ruda":60,"Llorer":365,"Marialluïsa":60,"Patata":60,"All":150,"All elefant":180,"All tendre":90,"Calçot":150,"Escalunya":40,"Maduixa":120,"Moniato":45,"Batata":45,"Alvocat":1095,"Nopal":365};
+function off(n){const o=OFFC[n];if(o!==undefined)return o;const f=(CROPS[n]||[])[3];return OFFF[f]!==undefined?OFFF[f]:21}
+function days(c){const e=CROPS[c.crop]||CROPS.Altre;
+ if(c.crop=="Altre"&&c.days)return[+c.days,+c.days+20];
+ if(SEEDX[c.crop]!==undefined){const x=c.m=="p"?0:SEEDX[c.crop];return[e[1]+x,e[2]+x]}
+ if(c.m!="p")return[e[1],e[2]];
+ const o=off(c.crop);if(!o)return[e[1],e[2]];const a=Math.max(10,e[1]-o);return[a,Math.max(a+10,e[2]-o)]}
+function span(c){if(!c.sown)return null;const d=days(c);return[add(c.sown,d[0]),add(c.sown,d[1])]}
+function dline(n){if(n=="Altre"||!CROPS[n])return"";const a=days({crop:n}),p=days({crop:n,m:"p"});
+ return `<div class="mu">Collita: ${a[0]}–${a[1]} dies des de la sembra · ${p[0]}–${p[1]} des del trasplantament</div>`+nowTag(n)}
+function status(b){const t=today();let st="empty";for(const c of b.crops||[]){const s=span(c);if(!s)continue;if(t>=s[0])return"ready";st="grow"}return st}
+function pairs(names,only){const u=[...new Set(names)].filter(n=>n!="Altre"),o=[];
+ for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){if(only&&u[i]!=only&&u[j]!=only)continue;o.push([u[i],u[j],rate(u[i],u[j])])}return o}
+function verdict(ps){if(!ps.length)return null;const v=ps.map(p=>p[2]);return v.includes(-1)?-1:v.includes(2)?2:v.includes(1)?1:0}
+function compat(ps,title){const v=verdict(ps);if(v===null)return"";
+ const V={2:"Molt bona combinació",1:"Bona combinació",0:"Combinació neutra","-1":"Convé evitar alguna parella"};
+ return `<div class="v v${v}">${RT[v][0]} ${title||""}${V[v]}</div>`+ps.map(p=>`<div class="hist"><span>${ico(p[0],16)} ${p[0]} + ${ico(p[1],16)} ${p[1]}</span><span>${RT[p[2]][0]} ${RT[p[2]][1]}</span></div>`).join("")}
+function last(b,t){const l=(b.log||[]).filter(x=>x.t==t).map(x=>x.d).sort();return l.length?l[l.length-1]:null}
+const FAM={};for(const k in CROPS)if(CROPS[k][3])FAM[k]=CROPS[k][3];
+function needsWater(b){
+ const sw=(b.crops||[]).filter(c=>c.sown).map(c=>c.sown).sort();if(!sw.length)return null;
+ const t=today(),w=last(b,"w"),ref=w||sw[0],n=diff(ref,t),nx=add(t,1),near=(S.wx?.days||[]).filter(x=>x.d==t||x.d==nx);
+ const hot=near.some(x=>x.tx>25),lim=hot?3:4,mm=mmSince(ref);
+ return n>lim&&mm<5&&!near.some(x=>x.mm>5)?{n,mm,hot,ref:w?"l’últim reg":"la sembra"}:null}
+const ret=b=>(b.log||[]).map((x,i)=>[x,i]).filter(p=>p[0].t=="h").sort((p,q)=>p[0].d<q[0].d?1:p[0].d>q[0].d?-1:q[1]-p[1]).map(p=>p[0]);
+let HALL=null,edit=false,goSheet=false,lastTab=null,hg="d",csort="a",sec="cu",DO={},hv="c",gsel=null,gact=null,gpanel=null,gz="t",gscr=null,gfocus=null,hy=new Date().getFullYear();
+const ALS={"Menta": "menta hierbabuena mint", "Romaní": "romero rosemary", "Farigola": "tomillo thyme", "Orenga": "oregano", "Marduix": "mejorana marjoram", "Sàlvia": "salvia sage", "Espígol": "lavanda lavender", "Melissa": "toronjil melisa lemon balm", "Hisop": "hisopo hyssop", "Sajolida": "ajedrea savory", "Herba gatera": "menta de gato catnip", "Marialluïsa": "hierbaluisa lemon verbena", "Coriandre": "cilantro coriander", "Anet": "eneldo dill", "Anís": "anis anise", "Cerfull": "perifollo chervil", "Llevístic": "apio de monte lovage", "Angèlica": "angelica", "Camamilla": "manzanilla chamomile", "Calèndula": "caléndula marigold", "Estragó": "estragon tarragon", "Equinàcia": "echinacea", "Estèvia": "stevia", "Milfulles": "milenrama yarrow", "Àloe": "aloe vera sàvila", "Llorer": "laurel bay", "Hipèric": "hipérico herba de sant joan st johns wort", "Valeriana": "valeriana", "Consolda": "consuelda comfrey", "Malva": "malva mallow", "Altea": "malvavisco marshmallow", "Citronella": "hierba limón lemongrass", "Ruda": "ruda rue", "Julivert": "perejil parsley", "Alfàbrega": "albahaca basil", "Cebollí": "cebollino chives", "Fonoll": "hinojo fennel", "Borratja": "borraja borage", "Caputxina": "capuchina nasturtium", "Ortiga": "ortiga nettle", "Dent de lleó": "diente de león dandelion", "Gingebre": "jengibre ginger", "Cúrcuma fresca": "cúrcuma turmeric", "Pak choi": "bok choy"};
+const LVI=["lleu","mitjana","forta"],DL=["Millorant (fixa nitrogen)","Lleuger","Moderat","Molt exigent"];
+/* --- Lluna --- */
+function moonAge(d){const dt=P(d);dt.setHours(12);const jd=dt.getTime()/864e5+2440587.5,a=(jd-2451550.1)%29.530588853;return a<0?a+29.530588853:a}
+function moonName(a){return a<1.85?"Lluna nova":a<5.54?"Creixent":a<9.22?"Quart creixent":a<12.91?"Gibosa creixent":a<16.61?"Lluna plena":a<20.3?"Gibosa minvant":a<23.99?"Quart minvant":a<27.68?"Minvant":"Lluna nova"}
+function moonSvg(d,z=16){const a=moonAge(d),pp=a/29.530588853,R=8.4,c=Math.cos(2*Math.PI*pp),rx=R*Math.abs(c);
+ const path=pp<.5?`M12 ${12-R} A${R} ${R} 0 0 1 12 ${12+R} A${rx} ${R} 0 0 ${c>0?0:1} 12 ${12-R} Z`:`M12 ${12-R} A${R} ${R} 0 0 0 12 ${12+R} A${rx} ${R} 0 0 ${c>0?1:0} 12 ${12-R} Z`;
+ return `<svg class="ic" width="${z}" height="${z}" aria-hidden="true"><circle cx="12" cy="12" r="${R}"/><path d="${path}" style="fill:currentColor;stroke:none"/></svg>`}
+function moonCard(t){const a=moonAge(t);let nf="",nn="";
+ for(let i=1;i<=31&&(!nf||!nn);i++){const q=moonAge(add(t,i-1)),c=moonAge(add(t,i));if(!nn&&c<q)nn=add(t,i);if(!nf&&q<14.7653&&c>=14.7653)nf=add(t,i)}
+ return `<div class="card"><b>Lluna</b><div class="row" style="flex-wrap:nowrap">${moonSvg(t,34)}<div><div>${moonName(a)}</div><div class="mu">Pròxima plena: ${fmt(nf)} · Pròxima nova: ${fmt(nn)}</div></div></div><div class="mu">Criteri tradicional: lluna creixent per sembrar hortalisses de fulla i fruit; minvant per a arrels, tubercles i podes. És una pràctica tradicional, sense confirmació científica sòlida.</div></div>`}
+/* --- Plagues i tractaments ecologics --- */
+const PESTS=[
+{n:"Pugó (àfids)",f:"*",s:"Colònies a brots tendres, fulles arrissades, melassa i formigues.",pre:"Afavoreix marietes i crisopes, evita l’excés de nitrogen i planta flors aromàtiques al costat.",a:[["Raig d’aigua a pressió","Eliminar a mà els brots afectats","Afavorir marietes i crisopes"],["Sabó potàssic","Oli de neem (azadiractina)"],["Sabó potàssic repetit cada 5–7 dies","Piretrines naturals, només com a últim recurs (tòxiques per a les abelles: al vespre i sense flors)"]]},
+{n:"Mosca blanca",f:["Solanàcies","Cucurbitàcies","Crucíferes","Lleguminoses"],s:"Insectes blancs a l’anvers de les fulles, melassa i fumagina.",pre:"Plaques cromotròpiques grogues i evitar el monocultiu.",a:[["Plaques grogues","Sabó potàssic"],["Sabó potàssic","Beauveria bassiana"],["Beauveria bassiana repetida","Control biològic (Encarsia formosa / Eretmocerus)","Piretrines només com a últim recurs"]]},
+{n:"Aranya vermella (àcars)",f:["Solanàcies","Cucurbitàcies","Lleguminoses","Rosàcies"],s:"Punteig groguenc, teranyines fines; més greu amb calor i sequedat.",pre:"Mantén humitat ambiental i evita l’estrès hídric.",a:[["Ruixar aigua a l’anvers de les fulles","Retirar fulles molt afectades"],["Sofre mullable (no per sobre de ~30 °C)","Sabó potàssic"],["Oli de neem","Àcars depredadors (Phytoseiulus persimilis)"]]},
+{n:"Cuc de la col (erugues)",f:["Crucíferes"],s:"Erugues verdes que foraden les fulles.",pre:"Malla antiinsectes des de la plantació.",a:[["Recollida manual d’erugues i ous","Malla antiinsectes"],["Bacillus thuringiensis var. kurstaki (Bt)"],["Bt repetit cada 7 dies","Spinosad (tòxic per a abelles: al vespre i sense flors)"]]},
+{n:"Cuc del tomàquet i pebrot (Tuta, heliotis)",f:["Solanàcies"],s:"Fruits foradats i mines a les fulles.",pre:"Trampes de feromones i eliminar restes de collita.",a:[["Trampes de feromones","Retirar fruits i fulles afectats"],["Bacillus thuringiensis var. kurstaki (Bt)","Mirids depredadors (Nesidiocoris / Macrolophus)"],["Bt repetit","Spinosad (tòxic per a abelles: al vespre i sense flors)"]]},
+{n:"Llimacs i cargols",f:"*",s:"Forats irregulars i rastre brillant, sobretot de nit i amb humitat.",pre:"Reg al matí i evitar refugis humits.",a:[["Recollida manual al vespre","Barreres de coure"],["Trampes de cervesa","Fosfat fèrric"],["Fosfat fèrric repetit després de pluges"]]},
+{n:"Míldiu",f:["Solanàcies","Cucurbitàcies","Amarantàcies","Al·liàcies","Lleguminoses","Asteràcies"],s:"Taques grogues amb borrissol grisenc a l’anvers, amb humitat i temperatures suaus.",pre:"Reg a peu, marc de plantació ample, varietats resistents i rotació.",a:[["Retirar fulles afectades","Millorar la ventilació"],["Bicarbonat potàssic (preventiu)","Bacillus subtilis"],["Compostos de coure: només a l’inici o preventius (límit de 28 kg Cu/ha en 7 anys)"]]},
+{n:"Oïdi (cendra)",f:["Cucurbitàcies","Solanàcies","Lleguminoses","Rosàcies","Asteràcies"],s:"Pols blanca a les fulles.",pre:"Ventilació i no abusar del nitrogen.",a:[["Retirar fulles afectades","Millorar la ventilació"],["Bicarbonat potàssic","Sofre mullable (no per sobre de ~30 °C)"],["Sofre mullable repetit","Bacillus amyloliquefaciens o subtilis"]]},
+{n:"Botritis (podridura grisa)",f:"*",s:"Floridura grisa en fruits, flors o tiges, amb humitat.",pre:"Ventilació, reg al matí i retirar restes.",a:[["Retirar les parts afectades","Ventilar"],["Bacillus subtilis","Trichoderma"],["Bacillus subtilis repetit","Arrencar les plantes molt afectades"]]},
+{n:"Mosca de la ceba i de la pastanaga",f:["Al·liàcies","Umbel·líferes"],s:"Larves que foraden bulbs i arrels; fulles que es marceixen.",pre:"Malla fina, rotació i associació ceba-pastanaga.",a:[["Malla antiinsectes","Arrencar i destruir les plantes afectades"],["Nematodes entomopatògens","Rotació estricta"],["Nematodes entomopatògens (Steinernema feltiae)","Arrencar i destruir les plantes afectades"]]},
+{n:"Escarabat de la patata",f:["Solanàcies"],s:"Larves i adults que devoren les fulles.",pre:"Rotació i cobertura amb malla en plantes joves.",a:[["Recollida manual d’adults, larves i ous"],["Oli de neem","Bacillus thuringiensis (soca per a coleòpters, si hi ha producte autoritzat)"],["Spinosad (tòxic per a abelles: al vespre i sense flors)"]]},
+{n:"Altises",f:["Crucíferes"],s:"Petits forats rodons a les fulles, sobretot en plantes joves.",pre:"Malla antiinsectes i reg freqüent en sembres.",a:[["Malla antiinsectes","Reg freqüent"],["Terra de diatomees","Oli de neem"],["Piretrines només com a últim recurs (tòxiques per a les abelles)"]]},
+{n:"Trips",f:"*",s:"Puntets platejats i taques, sobretot en pebrot i ceba.",pre:"Plaques blaves i evitar l’estrès hídric.",a:[["Plaques blaves","Aspersió d’aigua"],["Sabó potàssic","Oli de neem"],["Spinosad (tòxic per a abelles: al vespre i sense flors)","Àcars depredadors (Amblyseius cucumeris)"]]},
+{n:"Cotxinilla (cotonosa)",f:"*",s:"Borres blanques cotonoses a tiges i axil·les.",pre:"Revisar plantes noves i afavorir fauna auxiliar.",a:[["Netejar amb un pinzell i aigua amb sabó","Aigua a pressió"],["Sabó potàssic","Oli de neem"],["Oli de parafina en repòs vegetatiu","Cryptolaemus montrouzieri"]]},
+{n:"Nematodes de les arrels",f:["Solanàcies","Cucurbitàcies","Umbel·líferes","Asteràcies"],s:"Nòduls a les arrels i plantes que no creixen.",pre:"Rotació, tagetes i adobs verds biofumigants.",a:[["Rotació amb cereals o alls","Tagetes"],["Biofumigació amb crucíferes i solarització"],["Solarització de 6–8 setmanes a l’estiu","Rotació de 2–3 anys"]]}];
+const relP=(p,b)=>p.f=="*"||(b.crops||[]).some(c=>p.f.includes(FAM[c.crop]));
+const pestOpts=b=>{const r=[],o=[];PESTS.forEach((p,i)=>(relP(p,b)?r:o).push(`<option value="${i}">${esc(p.n)}</option>`));return(r.length?`<optgroup label="Habituals en aquest bancal">${r.join("")}</optgroup>`:"")+`<optgroup label="Altres">${o.join("")}</optgroup>`};
+function pestRec(i,lv){if(i===""||i==null)return"";const p=PESTS[+i];
+ return `<div class="cr"><b>${esc(p.n)}</b><div class="mu">${esc(p.s)}</div><div style="margin-top:6px"><b style="font-size:14px">Actuació ${LVI[lv]}</b>${p.a[lv].map((x,k)=>`<div class="hist" style="justify-content:flex-start;gap:8px;align-items:flex-start"><span class="dt ${k?"d1":"d2"}">${k?"●":"●●"}</span><span>${esc(x)}${k?"":' <span class="tag">recomanat</span>'}</span></div>`).join("")}</div><div class="mu" style="margin-top:6px">Prevenció: ${esc(p.pre)}</div><div class="mu" style="margin-top:6px">Només es proposen mesures i productes admesos en agricultura ecològica (Reg. UE 2018/848). Comprova que el producte estigui autoritzat per al cultiu a Espanya i segueix l’etiqueta (dosi i termini de seguretat).</div></div>`}
+/* --- Rotacio (agricultura regenerativa) --- */
+function dem(n){const f=(CROPS[n]||[])[3];if(!f||/^Brots/.test(n))return null;
+ const o={"Rave":1,"Ravenet":1,"Daikon":1,"Ruca":1,"Créixens":1,"Fulles de mostassa":1,"Mizuna":1,"Komatsuna":2,"Pak choi":2,"Tatsoi":2,"Pastanaga":1,"Xirivia":2,"Salsifí":1,"Escorçonera":1,"Carxofa":3,"Card":3,"Api":3,"Api-rave":3,"Patata":3,"Blat de moro dolç":3,"Moniato":2,"Batata":2,"Remolatxa":2,"Fonoll":2,"Maduixa":2};
+ if(o[n]!==undefined)return o[n];
+ if(HX[n]&&f!="Lleguminoses")return 1;
+ const g={"Lleguminoses":0,"Solanàcies":3,"Cucurbitàcies":3,"Crucíferes":3,"Poàcies":3,"Al·liàcies":1,"Lamiàcies":1,"Boraginàcies":1,"Asteràcies":1}[f];return g===undefined?2:g}
+function rotAnalyze(b,cand){
+ const R=ret(b),t=today(),cur=cand?[cand]:(b.crops||[]).map(c=>c.crop),it=[],prev=R[0];
+ cur.forEach(n=>{const f=FAM[n],d=dem(n);if(d===null)return;
+  const rep=R.find(r=>FAM[r.n]&&FAM[r.n]==f&&diff(r.d,t)<=1095);
+  if(rep)it.push(["e",`${n}: mateixa família (${f}) que ${rep.n} (${fmt(rep.d)}). Espera 3 anys per evitar plagues i esgotament.`]);
+  if(prev&&dem(prev.n)!==null){const pd=dem(prev.n);
+   if(d==3&&pd==3)it.push(["w",`${prev.n} → ${n}: dos cultius molt exigents seguits. Intercala una lleguminosa o un cultiu lleuger.`]);
+   else if(d==0&&pd>=2)it.push(["g",`${n} després de ${prev.n}: la lleguminosa repara el sòl.`]);
+   else if(d==3&&pd==0)it.push(["g",`${n} aprofita el nitrogen que va deixar ${prev.n}.`]);
+   else if(d<pd&&pd>=2)it.push(["g",`${prev.n} → ${n}: baixes l’exigència, bé per al sòl.`])}});
+ if(!cand){const fams=new Set(R.slice(0,4).map(r=>FAM[r.n]).concat(cur.map(n=>FAM[n])).filter(Boolean));
+  if(R.length>=2&&fams.size<3)it.push(["w","Poca diversitat de famílies: amplia-la (mínim 4 en rotació) per a un sòl més viu."]);
+  if(!cur.length)it.push(["i","Terra sense cultiu: cobreix-la amb un adob verd (faves, veça, mostassa o fenigrec) perquè no quedi nua."]);
+  if(!R.length&&cur.length)it.push(["i","Encara no hi ha historial: la rotació es valorarà quan retiris cultius."]);
+  if(cur.length&&R.length&&!it.some(x=>x[0]=="e"||x[0]=="w"||x[0]=="g"))it.push(["g","Cap problema detectat amb l’historial actual."])}
+ return{it,v:(!cand&&!cur.length)?"n":it.some(x=>x[0]=="e")?"e":it.some(x=>x[0]=="w")?"w":it.some(x=>x[0]=="g")?"g":"i"}}
+const COMMON=["Mongeta tendra","Pèsol","Fava","Pastanaga","Enciam","Ceba","Porro","All","Bleda","Espinac","Remolatxa","Col","Bròquil","Coliflor","Tomàquet","Pebrot","Albergínia","Carabassó","Cogombre","Patata","Julivert","Rave","Api","Meló","Fonoll","Alfàbrega"];
+function nextCrops(b){const R=ret(b),cur=(b.crops||[]).map(c=>c.crop).filter(n=>dem(n)!==null),base=cur.length?cur[cur.length-1]:(R[0]&&R[0].n);if(!base)return[];
+ const bd=dem(base),tg=bd==3?[2,0]:bd==2?[1,0]:bd==1?[0,3]:[3,2],t=today(),used=new Set(R.filter(r=>diff(r.d,t)<=1095).map(r=>FAM[r.n]).concat(cur.map(n=>FAM[n])));
+ const pick=pool=>{const out=[],seen=new Set();for(const k of pool){if(k=="Altre"||!CROPS[k]||CROPS[k][1]>=365||/^Brots/.test(k))continue;const d=dem(k),f=FAM[k];
+  if(d===null||!tg.includes(d)||used.has(f)||seen.has(f))continue;seen.add(f);out.push(k);if(out.length>=5)break}return out};
+ const o=pick(COMMON);return o.length>=2?o:pick(COMMON.concat(CN))}
+function rotPrev(b,c){return rotAnalyze(b,c).it.filter(x=>x[0]!="i").map(x=>`<div class="v ${{e:"v-1",w:"vw",g:"v2"}[x[0]]}">${esc(x[1])}</div>`).join("")}
+function rotBlock(b,rt){const ra=rotAnalyze(b),nc=nextCrops(b),T={e:["v v-1","Convé corregir la rotació"],w:["v vw","Rotació millorable"],g:["v v2","Bona rotació"],i:["v v0","Sense dades suficients"],n:["v vw","Terra sense cobertura"]}[ra.v],K={e:["dx","✕"],w:["d1","!"],g:["d2","●"],i:["d0","○"]};
+ return `<b>Rotació (agricultura regenerativa)</b><div class="${T[0]}">${T[1]}</div>`+ra.it.map(x=>`<div class="hist" style="justify-content:flex-start;gap:8px;align-items:flex-start"><span class="dt ${K[x[0]][0]}">${K[x[0]][1]}</span><span>${esc(x[1])}</span></div>`).join("")
+ +(nc.length?`<div class="mu" style="margin-top:6px">Proper cultiu recomanat: ${nc.map(n=>ico(n,14)+" "+esc(n)).join(" · ")}</div>`:"")
+ +(rt.length?`<div class="mu" style="margin-top:6px">${ic("rot",16)} Anteriors: ${rt.slice(0,4).map(x=>ico(x.n,14)+" "+esc(x.n)+(FAM[x.n]?" ("+FAM[x.n]+")":"")).join(" · ")}</div>`:"")
+ +`<div class="mu" style="margin-top:6px">Criteris: no repetir família en 3 anys, alternar cultius exigents amb lleguminoses i lleugers, i no deixar el sòl nu.</div>`}
+/* ---- Icones i escena animada del temps ---- */
+const WXL={sol:"Serè",nit:"Nit serena",poc:"Poc ennuvolat",nuv:"Ennuvolat",plug:"Plugim",pluja:"Pluja",ruix:"Ruixats",torm:"Tempesta",neu:"Neu",boira:"Boira"};
+function wxKey(wc,mm,night){
+ if(wc==null)return mm>=10?"pluja":mm>=1?"plug":night?"nit":"sol";
+ if(wc<=1)return night?"nit":"sol";if(wc==2)return"poc";if(wc==3)return"nuv";if(wc==45||wc==48)return"boira";
+ if(wc>=51&&wc<=57)return"plug";if(wc>=61&&wc<=67)return"pluja";if(wc>=71&&wc<=77)return"neu";
+ if(wc==80||wc==81)return"ruix";if(wc==82)return"pluja";if(wc==85||wc==86)return"neu";if(wc>=95)return"torm";return"nuv"}
+function wxi(k,z){z=z||24;return `<svg class="wi" width="${z}" height="${z}" aria-hidden="true"><use href="#wx-${k}"/></svg>`}
+const CPATH="M9 24 C5 24 3.4 19.6 6 17.4 C5.6 13.4 10.4 11 13.4 14 C14.6 10 21 9.6 22.6 14.4 C26.6 14 28.4 19.2 24.8 21.4 C25.6 23 24.6 24 23 24 Z";
+(()=>{const CLD=(x,y,sc,f)=>`<path fill="${f}" transform="translate(${x} ${y}) scale(${sc})" d="${CPATH}"/>`,
+ sunS=(cx,cy,r)=>{let o="";for(let i=0;i<8;i++){const a=i*Math.PI/4,r1=r+2,r2=r+(i%2?3.6:5);o+=`M${(cx+r1*Math.cos(a)).toFixed(1)} ${(cy+r1*Math.sin(a)).toFixed(1)} L${(cx+r2*Math.cos(a)).toFixed(1)} ${(cy+r2*Math.sin(a)).toFixed(1)} `}return Ln(o,"#d08a2a",1.8)+E(cx,cy,r,r,"#f2c447")},
+ dr=(pts,c)=>pts.map(([x,y,l])=>Ln(`M${x} ${y} l-1.6 ${l}`,c,1.9)).join(""),
+ fk=(x,y)=>Ln(`M${x-2.2} ${y} h4.4 M${x} ${y-2.2} v4.4 M${x-1.5} ${y-1.5} l3 3 M${x+1.5} ${y-1.5} l-3 3`,"#7fa3c4",1.1),
+ W={sol:sunS(16,16,6.2),
+ nit:Pa("M21.4 5.4 C15 6 10.4 11.6 11.4 18 C12.4 24 18.4 28 24.6 26 C19.6 25 16.6 20.6 17 15.6 C17.4 11 19.4 7.4 21.4 5.4 Z","#efe3b0")+Ln("M6 8 v3 M4.5 9.5 h3","#e3b341",1.2)+Ln("M26 11 v2.6 M24.7 12.3 h2.6","#e3b341",1.1)+Ln("M5 22 v2.4 M3.8 23.2 h2.4","#e3b341",1)}
+ W.poc=sunS(11.5,11,5)+CLD(4,6,.88,"#f4eedb");
+ W.nuv=CLD(-1.5,-1,.72,"#cfc8b4")+CLD(3,4,.88,"#f4eedb");
+ W.plug=CLD(2,-3.5,.95,"#f4eedb")+dr([[11,22.6,3],[16,24.4,3],[21,22.6,3]],"#7fa3cf");
+ W.pluja=CLD(2,-4.5,.95,"#e3dcc6")+dr([[10,20.6,6],[15,22,6],[20,20.6,6],[12.6,27,4]],"#4f76ad");
+ W.ruix=sunS(10.5,10,3.8)+CLD(4,0,.9,"#f4eedb")+dr([[12,22,5],[17,23.2,5],[22,22,5]],"#5a7fb8");
+ W.torm=CLD(2,-4.5,.95,"#bdb7a5")+Pa("M17.6 17 L12.6 25 L16.4 25 L14.6 31 L21.4 21.8 L17.4 21.8 L19.6 17 Z","#f2c447")+dr([[8,22,4],[25,22,4]],"#6d8cb6");
+ W.neu=CLD(2,-4.5,.95,"#eef2f4")+fk(10,24)+fk(16.5,27)+fk(23,24);
+ W.boira=CLD(2,-5.5,.95,"#e3dfd0")+Ln("M5 21.6 H24 M8 25.6 H28 M4 29.4 H21","#b9ad94",1.9);
+ let sy="";for(const k in W)sy+=`<symbol id="wx-${k}" viewBox="0 0 32 32"><g style="stroke:var(--tx);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round;fill:none">${W[k]}</g></symbol>`;
+ try{document.querySelector("svg defs").insertAdjacentHTML("beforeend",sy)}catch(e){}})();
+function wxScene(k){
+ const dk=["pluja","torm","plug","ruix"].includes(k),cs=k=="nit"?"#8fa0b4":"#5b5444";
+ const cl=(x,y,sc,f,cls)=>`<g class="${cls}"><path transform="translate(${x} ${y}) scale(${sc})" fill="${f}" stroke="${cs}" stroke-width="${(.9/sc).toFixed(2)}" stroke-linejoin="round" d="${CPATH}"/></g>`;
+ const sun=(cx,cy,r)=>`<g class="a-glow"><circle cx="${cx}" cy="${cy}" r="${(r*1.55).toFixed(1)}" fill="#f6d86e" opacity=".35"/></g><g class="a-rot">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,r2=r+(i%2?r*.5:r*.8);return `<path d="M${(cx+r*1.25*Math.cos(a)).toFixed(1)} ${(cy+r*1.25*Math.sin(a)).toFixed(1)} L${(cx+r2*Math.cos(a)).toFixed(1)} ${(cy+r2*Math.sin(a)).toFixed(1)}" stroke="#e0a42c" stroke-width="3.4" stroke-linecap="round"/>`}).join("")}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4c94c" stroke="#d58f26" stroke-width="2"/>`;
+ const rain=(n,c,len,x0,sp,y0)=>Array.from({length:n},(_,i)=>{const x=x0+((i*37)%sp),d=((i*.19)%1.1).toFixed(2);return `<g class="a-fall" style="animation-delay:-${d}s"><path d="M${x} ${y0+(i*13)%10} l-2.4 ${len}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/></g>`}).join("");
+ const snow=n=>Array.from({length:n},(_,i)=>`<g class="a-snow" style="animation-delay:-${((i*.53)%5).toFixed(2)}s"><circle cx="${66+((i*29)%84)}" cy="${86+(i*11)%8}" r="${(2+(i%3)*.6).toFixed(1)}" fill="#fff" stroke="#9db9d1" stroke-width=".8"/></g>`).join("");
+ const star=(x,y,i)=>`<g class="a-twk" style="animation-delay:-${(i*.7).toFixed(1)}s"><path d="M${x} ${y-4} V${y+4} M${x-4} ${y} H${x+4}" stroke="#f1e6b8" stroke-width="1.6" stroke-linecap="round"/></g>`;
+ let o="";
+ if(k=="sol")o=sun(150,56,24)+cl(40,66,2.6,"#fffaf0","a-drift2");
+ else if(k=="nit")o=`<g class="a-glow"><circle cx="150" cy="54" r="40" fill="#f1e6b8" opacity=".15"/></g><path d="M158 24 C132 28 116 52 122 74 C128 98 156 108 178 96 C158 96 144 78 146 60 C148 44 152 32 158 24 Z" fill="#f1e6b8" stroke="#cdbf86" stroke-width="2"/>`+[[60,34],[96,22],[188,30],[40,70],[176,104],[110,96]].map((q,i)=>star(q[0],q[1],i)).join("");
+ else if(k=="poc")o=sun(140,50,20)+cl(70,60,3.2,"#fffaf0","a-drift")+cl(10,84,2.2,"#f3eedb","a-drift2");
+ else if(k=="nuv")o=cl(80,40,3,"#e3dfcf","a-drift2")+cl(20,56,3.4,"#fffaf0","a-drift")+cl(110,78,2.4,"#f3eedb","a-drift2");
+ else if(k=="plug")o=rain(8,"#7fa3cf",7,72,80,90)+cl(60,18,3.2,"#e5e8e4","a-drift");
+ else if(k=="pluja")o=rain(16,"#4f76ad",10,62,92,82)+cl(50,8,3.4,"#c7cfcc","a-drift")+cl(110,26,2.4,"#d5dad8","a-drift2");
+ else if(k=="ruix")o=sun(160,36,15)+rain(10,"#5a7fb8",9,72,80,94)+cl(60,22,3.1,"#e0e4e0","a-drift");
+ else if(k=="torm")o=rain(10,"#9fb4d0",9,62,92,84)+cl(50,6,3.5,"#8c929c","a-drift")+cl(112,24,2.4,"#a3a8b0","a-drift2")+`<g class="a-flash"><path d="M112 56 L96 88 L110 88 L100 118 L130 78 L114 78 L124 56 Z" fill="#f6d65a" stroke="#d9a62c" stroke-width="2" stroke-linejoin="round"/></g>`;
+ else if(k=="neu")o=snow(16)+cl(56,10,3.3,"#eef2f4","a-drift");
+ else o=cl(70,18,3,"#e9e5d6","a-drift")+[[40,70,150],[20,88,170],[50,106,140]].map((b,i)=>`<g class="a-fogm" style="animation-delay:-${i*2.5}s"><rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="9" rx="4.5" fill="#cfc8b4" opacity=".75"/></g>`).join("");
+ return `<svg class="sc" viewBox="0 0 220 140" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">${o}</svg>`}
+function hero(){const t=today(),Hh=new Date().getHours(),gr=Hh<6?"Bona nit":Hh<13?"Bon dia":Hh<20?"Bona tarda":"Bona nit";
+ let dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});dt=dt.charAt(0).toUpperCase()+dt.slice(1);
+ const f0=fcDays().find(x=>x.d==t),cur=S.wx&&S.wx.cur;
+ if(!S.loc||!S.wx||!f0)return `<div class="hero sky-sol"><div class="hbg"></div><div class="hsc">${wxScene("sol")}</div><div class="hct"><div class="hd">${gr} · ${esc(dt)}</div><div class="ht" style="font-size:36px;margin-top:16px">El teu hort</div><div class="hl">${S.loc?"Carregant el temps…":"Tria la ubicació per veure el temps"}</div>${S.loc?"":'<div class="row"><button class="b" data-go="cfg">Tria la ubicació</button></div>'}</div></div>`;
+ const night=!!cur&&cur.day===0,k=cur&&cur.wc!=null?wxKey(cur.wc,f0.mm,night):wxKey(f0.wc,f0.mm,false),tp=cur&&cur.tp!=null?cur.tp:(f0.tx+f0.tn)/2;
+ return `<div class="hero sky-${k}"><div class="hbg"></div><div class="hsc">${wxScene(k)}</div><div class="hct"><div class="hd">${gr} · ${esc(dt)}<br>${esc(S.loc.name)}</div><div class="ht">${Math.round(tp)}°</div><div class="hl">${WXL[k]}</div><div class="hm">Màx ${Math.round(f0.tx)}° · Mín ${Math.round(f0.tn)}°${f0.mm>=.5?" · Pluja "+nm(f0.mm)+" mm":""}${cur&&cur.wd!=null?" · Vent "+Math.round(cur.wd)+" km/h":""}</div></div></div>`}
+function strip(){const t=today(),l=fcDays().filter(x=>x.d>=t).slice(0,7);if(!l.length)return"";
+ return `<div class="strip">${l.map((x,i)=>{const k=wxKey(x.wc,x.mm,false),wd=i==0?"Avui":new Date(P(x.d)).toLocaleDateString("ca",{weekday:"short"}).replace(".","");
+  return `<div class="sd"><div class="mu">${wd}</div>${wxi(k,34)}<b>${Math.round(x.tx)}°</b><span class="mu">${Math.round(x.tn)}°</span><span class="mu" style="color:var(--ac);min-height:17px">${x.mm>=.5?nm(x.mm)+" mm":""}</span></div>`}).join("")}</div>`}
+/* Marc de plantació orientatiu: cm entre plantes | cm entre fileres (0 = no aplica) */
+const MAR={};`Agrella|30|30
+Albergínia|50|80
+All|10|25
+All elefant|20|30
+All tendre|8|20
+Alvocat|500|500
+Amarant|20|40
+Api|30|40
+Api-rave|30|40
+Arrel de lotus|100|100
+Bardana|15|40
+Batata|30|90
+Bimi|30|40
+Blat de moro dolç|25|60
+Bleda|30|40
+Bleda de colors|30|40
+Borratja|30|40
+Bròquil|40|50
+Bròquil xinès|25|30
+Brots d’alfals|0|0
+Brots de bambú|0|0
+Brots de bròquil|0|0
+Brots de ceba|0|0
+Brots de falguera|0|0
+Brots de rave|0|0
+Brots de soja|0|0
+Calçot|10|30
+Canonges|10|15
+Caputxina|30|40
+Carabassa|100|150
+Carabassó|80|100
+Card|50|80
+Carxofa|80|100
+Ceba|10|25
+Cebollí|10|20
+Chayote|200|300
+Cogombre|40|100
+Col|50|60
+Col arrissada|40|50
+Col de Brussel·les|60|70
+Col de cabdell|50|60
+Col gallega|50|60
+Col llombarda|50|60
+Col milanesa|50|60
+Col verda|40|50
+Col xinesa|35|40
+Coliflor|50|60
+Col-rave|25|30
+Créixens|15|20
+Cúrcuma fresca|25|40
+Daikon|15|30
+Dent de lleó|20|25
+Enciam|25|30
+Enciam romà|25|30
+Enciam iceberg|30|35
+Enciam fulla de roure|25|30
+Enciam cogollo|20|25
+Endívia|20|30
+Escalunya|15|25
+Escarola|25|30
+Escorçonera|10|30
+Espàrrec|40|150
+Espinac|10|25
+Espinac de Malabar|30|60
+Espinac de Nova Zelanda|40|60
+Fava|20|60
+Fava tendra|20|60
+Fisalis|60|100
+Flor de carabassa|100|150
+Flor de carabassó|80|100
+Fonoll|25|40
+Fulles de mostassa|10|25
+Gingebre|25|40
+Grelo|15|30
+Iuca|100|100
+Jícama|30|90
+Komatsuna|15|25
+Luffa|50|150
+Maca|15|25
+Maduixa|30|40
+Malanga|60|90
+Meló|70|150
+Meló amarg|50|150
+Mizuna|15|25
+Mongeta tendra|10|50
+Moniato|30|90
+Nabiza|10|25
+Nap|10|30
+Napicol|25|40
+Nopal|60|100
+Nyàmera|60|90
+Nyame|40|100
+Oca|30|60
+Ocra|40|70
+Ortiga|30|40
+Pak choi|20|30
+Palmito|200|300
+Pastanaga|5|25
+Patata|30|70
+Pebrot|40|60
+Pèsol|5|50
+Porro|10|30
+Radicchio|25|30
+Rave|5|20
+Rave picant|40|60
+Ravenet|5|15
+Remolatxa|10|30
+Romanesco|50|60
+Ruca|5|20
+Ruibarbre|100|100
+Salsifí|10|30
+Síndria|100|200
+Soja verda|10|40
+Tatsoi|20|25
+Tirabec|5|50
+Tomàquet|50|80
+Verdolaga|10|20
+Xicoira|25|30
+Xirivia|10|40
+Xufa|15|30
+Julivert|15|25
+Alfàbrega|25|30
+Menta|40|50
+Romaní|80|100
+Farigola|30|40
+Orenga|30|40
+Marduix|25|30
+Sàlvia|50|60
+Espígol|60|80
+Melissa|40|50
+Hisop|40|50
+Sajolida|30|40
+Herba gatera|40|50
+Marialluïsa|80|100
+Coriandre|10|25
+Anet|20|30
+Anís|20|30
+Cerfull|10|25
+Llevístic|80|100
+Angèlica|80|100
+Camamilla|15|25
+Calèndula|25|30
+Estragó|40|50
+Equinàcia|40|50
+Estèvia|30|40
+Milfulles|40|50
+Àloe|60|60
+Llorer|200|200
+Hipèric|40|50
+Valeriana|50|60
+Consolda|60|80
+Malva|40|50
+Altea|50|60
+Citronella|50|60
+Ruda|50|60`.split("\n").forEach(l=>{const[n,a,b]=l.split("|");MAR[n]=[+a,+b]});
+function marc(n){const q=MAR[n];if(!q)return"";
+ if(!q[0])return'<div class="mu">Marc de plantació: no aplica (germinats en safata o pot).</div>';
+ const d=10000/(q[0]*q[1]),f=d>=10?Math.round(d):d>=1?(Math.round(d*10)/10):0;
+ return `<div class="mu">Marc de plantació: <b>${q[0]} × ${q[1]} cm</b> (entre plantes × entre fileres)${f?" · ≈ "+String(f).replace(".",",")+" plantes/m²":" · una planta cada "+(q[0]*q[1]/10000).toString().replace(".",",")+" m²"}</div>`}
+/* ---- Planificador per quadres (vista des de dalt): màxim 3 quadres d'amplada ---- */
+const PAL=["#a7b663","#e3b341","#d98a6a","#8fb8a0","#c9a0b8","#9fb0d4","#e0c08a","#b8c48a"];
+const hvSeg=()=>`<div class="sg" style="margin-top:0"><button data-hv="c" class="${hv=="c"?"on":""}">Croquis</button><button data-hv="g" class="${hv=="g"?"on":""}">Quadrícula</button></div>`;
+function gEnsure(b){if(b.gv!==2){b.cells={};b.gv=2;delete b.cs}b.cells=b.cells||{};b.crops=b.crops||[]}
+function gDims(b){const sh=Math.min(b.w,b.h),lg=Math.max(b.w,b.h),cols=b.gc?Math.max(1,Math.min(3,+b.gc)):Math.max(1,Math.min(3,Math.round(sh/.3))),cm=sh/cols,rows=Math.max(1,Math.round(lg/cm));return{cols,rows,cm:Math.round(cm*100),area:b.w*b.h/(cols*rows),sh,lg}}
+function allocate(b,c,n){gEnsure(b);const d=gDims(b);let k=0;for(let r=0;r<d.rows&&k<n;r++)for(let q=0;q<d.cols&&k<n;q++){const key=r+","+q;if(!b.cells[key]){b.cells[key]=c.id;k++}}return k}
+function cropGridCount(b,c){if(!c||!c.id||!b.cells)return 0;return Object.values(b.cells).filter(v=>v==c.id).length}
+function confirmCropRemoval(b,c,reason){const n=cropGridCount(b,c);const msg=n?`
+
+Al croquis hi ha ${n} ${n==1?"quadre assignat":"quadres assignats"} a aquest cultiu. Si continues, s'alliberaran automàticament perquè el croquis no mantingui plantes que ja no hi són.`:`
+
+El croquis no té cap quadre assignat a aquest cultiu.`;return confirm(`${reason||"Vols retirar aquest cultiu?"}${msg}`)}
+function dropCells(b,id){for(const k in(b.cells||{}))if(b.cells[k]==id)delete b.cells[k]}
+function rmCrop(b,i){const c=b.crops.splice(i,1)[0];if(!c)return null;dropCells(b,c.id);if(c.sown)(b.log=b.log||[]).push({k:uid(),t:"h",d:today(),n:c.crop,s:c.sown,m:c.m||"s"});return c}
+function gAdd(b,name,mode,sown,n){gEnsure(b);const c={id:uid(),crop:name,m:mode=="p"?"p":"s",sown:sown||""};b.crops.push(c);allocate(b,c,n);return c}
+function gToggle(b,key,act){if(!act)return;gEnsure(b);if(b.cells[key]==act)delete b.cells[key];else b.cells[key]=act}
+function gSize(b,w,h,gc){const g=G();b.w=Math.max(.2,Math.min(g.w,sn(w||b.w)));b.h=Math.max(.2,Math.min(g.h,sn(h||b.h)));b.x=sn(Math.max(0,Math.min(b.x,g.w-b.w)));b.y=sn(Math.max(0,Math.min(b.y,g.h-b.h)));gEnsure(b);
+ if((+gc||0)!=(b.gc||0)){if(+gc)b.gc=+gc;else delete b.gc;b.cells={}}else{const d=gDims(b);for(const k in b.cells){const[r,q]=k.split(",").map(Number);if(r>=d.rows||q>=d.cols)delete b.cells[k]}}}
+function plantsFor(b,c,n){const q=MAR[c.crop],a=n*gDims(b).area;return{area:a,q,pl:q&&q[0]?Math.floor(a*10000/(q[0]*q[1])):null}}
+function cinfo(b,c){if(b.gv!==2||!c.id||!b.cells)return"";let n=0;for(const k in b.cells)if(b.cells[k]==c.id)n++;if(!n)return"";const f=plantsFor(b,c,n);
+ return `<div class="mu">Quadrícula: ${n} quadres · ${nm(f.area)} m²${f.pl!=null?" · ≈ "+f.pl+" plantes":""}</div>`}
+function rGrid(){const g=G(),t=today(),seg=hvSeg();
+ const wh=()=>m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;render()});
+ if(!S.beds.length){m.innerHTML=seg+`<div class="card"><b>Encara no tens bancals</b><div class="mu">Afegeix el primer bancal des del croquis i després hi distribuiràs els cultius quadre a quadre.</div><div class="row"><button class="b p" data-hv="c">Ves al croquis</button></div></div>`;wh();return}
+ const b=S.beds.find(x=>x.id==gsel)||S.beds[0];gsel=b.id;gEnsure(b);b.crops.forEach(c=>{c.id=c.id||uid()});
+ const d=gDims(b),cols=d.cols,rows=d.rows,ids={};b.crops.forEach((c,i)=>ids[c.id]=i);
+ const used={};for(const k in b.cells){const v=b.cells[k],[r,q]=k.split(",").map(Number);if(ids[v]===undefined||r>=rows||q>=cols)delete b.cells[k];else used[v]=(used[v]||0)+1}
+ const free=cols*rows-Object.values(used).reduce((a,v)=>a+v,0);
+ if(!(gact in ids))gact=b.crops.length?b.crops[b.crops.length-1].id:null;
+ const fit=gz!="d",cell=fit?Math.max(10,Math.min(86,Math.floor(Math.min(300/cols,440/rows)))):76,Lm=30,Tm=30,W=Lm+cols*cell+12,H=Tm+rows*cell+12;
+ let sv=`<svg id="gsv" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="${fit?"max-width:100%;max-height:62vh;width:auto;height:auto;":""}display:block;margin:0 auto"><g style="stroke:var(--mu);stroke-width:1"><line x1="${Lm}" y1="13" x2="${Math.max(Lm,Lm+cols*cell/2-26)}" y2="13"/><line x1="${Math.min(W-12,Lm+cols*cell/2+26)}" y1="13" x2="${W-12}" y2="13"/></g><text x="${Lm+cols*cell/2}" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mu)">${nm(d.sh)} m</text><text transform="translate(11 ${Tm+rows*cell/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mu)">${nm(d.lg)} m</text>`;
+ for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const k=r+","+q,v=b.cells[k],x=Lm+q*cell+1,y=Tm+r*cell+1,sz=cell-2,cx=x+sz/2,cy=y+sz/2;
+  if(v!==undefined){const i=ids[v],c=b.crops[i],a=v==gact;
+   sv+=`<g data-cell="${k}"><rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="7" fill="${PAL[i%PAL.length]}" stroke="${a?"var(--ac)":"rgba(0,0,0,.22)"}" stroke-width="${a?2.6:1}"/>`+(cell>=26?(SVGI[c.crop]?`<use href="#c-${SVGI[c.crop]}" x="${cx-sz*.32}" y="${cy-sz*.32}" width="${sz*.64}" height="${sz*.64}"/>`:`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="${sz*.5}">${CROPS[c.crop][0]}</text>`):"")+`</g>`}
+  else sv+=`<g data-cell="${k}"><rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="7" fill="var(--gsoil)" stroke="#f4ecdc" stroke-width="1.3" stroke-dasharray="3 3"/>${cell>=24?`<path d="M${cx-4} ${cy}H${cx+4}M${cx} ${cy-4}V${cy+4}" style="stroke:#f4ecdc;stroke-width:1.6;stroke-linecap:round"/>`:""}</g>`}
+ sv+="</svg>";
+ const chips=S.beds.map(x=>`<button class="chip${x.id==b.id?" on":""}" data-gb="${x.id}">${esc(x.name)} · ${nm(x.w)} × ${nm(x.h)} m</button>`).join("");
+ const lgd=`<span class="chip" style="cursor:default"><i class="sw"></i>Lliure <span class="mu">${free} quadres</span></span>`+b.crops.map((c,i)=>`<button class="chip${c.id==gact?" on2":""}" data-ga="${c.id}"><i class="sw" style="background:${PAL[i%PAL.length]};border:0"></i>${ico(c.crop,16)} ${esc(c.crop)} <span class="mu">${used[c.id]||0}</span></button>`).join("");
+ const ac=gact&&b.crops[ids[gact]];let det="";
+ if(ac){const n=used[ac.id]||0,f=plantsFor(b,ac,n);det=`<div class="cr"><div class="row" style="margin-top:0"><b class="g1">${ico(ac.crop,20)} ${esc(ac.crop)}</b><button class="b" data-ci="${esc(ac.crop)}" aria-label="Fitxa del cultiu">${ic("info",16)}</button></div><div class="mu">${n} quadres · ${nm(f.area)} m²${f.pl!=null?" · ≈ "+f.pl+" plantes (marc "+f.q[0]+" × "+f.q[1]+" cm)":""}</div><div class="mu">Toca els quadres per assignar-los o alliberar-los.</div><div class="row"><button class="b" id="gfree">Allibera els quadres</button><button class="b d" id="grem">Treu el cultiu</button></div></div>`}
+ const pa=gpanel=="a"?`<div class="card"><b>Afegir planta</b><div class="row"><select id="gc" class="g1"><option value="">Tria un cultiu…</option>${cropOpts()}</select></div><div class="row"><select id="gm"><option value="s">Llavor</option><option value="p">Plàntula</option></select><input type="date" id="gd" value="${t}"></div><div class="row"><label>Quadres</label><input type="number" id="gn" min="1" max="${Math.max(1,free)}" value="${Math.max(1,free)}" style="width:90px"><span class="mu g1" id="gi"></span></div><div class="row"><button class="b p" data-gad="1">${ic("llavor",16)} Plantat</button><button class="b" data-gad="0">Vull plantar</button><button class="b" id="gcx">Cancel·la</button></div></div>`
+  :gpanel=="s"?`<div class="card"><b>Canviar mida</b><div class="row"><label>Amplada (m)</label><input type="number" id="gw" step="0.1" min="0.2" value="${b.w}" style="width:80px"><label>Llargada (m)</label><input type="number" id="gh" step="0.1" min="0.2" value="${b.h}" style="width:80px"></div><div class="row"><label>Quadres d’amplada</label><select id="gq"><option value="0"${!b.gc?" selected":""}>Automàtic (màx. 3)</option>${[1,2,3].map(v=>`<option value="${v}"${b.gc==v?" selected":""}>${v}</option>`).join("")}</select></div><div class="row"><button class="b p" id="gap">Aplica</button><button class="b" id="gcx">Cancel·la</button></div></div>`:"";
+ const zs=[["t","Tot el bancal"],["d","Detall"]].reduce((a,[k,l])=>a+`<button data-gz="${k}" class="${(gz=="d")==(k=="d")?"on":""}">${l}</button>`,'<div class="sg" style="margin:0 0 10px">')+'</div>';
+ const hint=fit?(cell<22?'<div class="mu" style="text-align:center;margin-top:6px">Vista general: toca «Detall» per veure els quadres més grans.</div>':""):'<div class="mu" style="text-align:center;margin-top:6px">Desplaça el bancal amb el dit per veure’n la resta.</div>';
+ m.innerHTML=seg+`<div class="chips">${chips}</div>${zs}<div class="card" style="padding:10px"><div class="${fit?"":"gscroll"}">${sv}</div>${hint}</div><div class="card"><b>En aquest bancal</b><div class="mu" style="margin-bottom:8px">${cols} ${cols==1?"quadre":"quadres"} d’amplada · un quadre ≈ ${d.cm} × ${d.cm} cm</div><div class="lgd">${lgd}</div>${det}</div><div class="row"><button class="b p g1" id="gad" style="justify-content:center">Afegir planta</button><button class="b g1" id="gsz" style="justify-content:center">Canviar mida</button></div>${pa}`;
+ wh();
+ const gsc=document.querySelector(".gscroll");if(gsc){if(gfocus!=null){gsc.scrollTop=Math.max(0,gfocus*cell-gsc.clientHeight/3);gfocus=null}else if(gscr&&gscr.id==b.id){gsc.scrollTop=gscr.t;gsc.scrollLeft=gscr.l}gsc.onscroll=()=>{gscr={id:b.id,t:gsc.scrollTop,l:gsc.scrollLeft}}}
+ m.querySelectorAll("[data-gz]").forEach(e=>e.onclick=()=>{gz=e.dataset.gz;render()});
+ m.querySelectorAll("[data-gb]").forEach(e=>e.onclick=()=>{gsel=e.dataset.gb;gact=null;gpanel=null;gscr=null;render()});
+ m.querySelectorAll("[data-ga]").forEach(e=>e.onclick=()=>{gact=e.dataset.ga;render()});
+ m.querySelectorAll("[data-ci]").forEach(e=>e.onclick=()=>{cq="";copen=e.dataset.ci;tab="cat";render()});
+ $("#gsv").onclick=e=>{const el=e.target.closest&&e.target.closest("[data-cell]");if(!el)return;if(!b.crops.length){toast("Afegeix primer una planta");return}gToggle(b,el.dataset.cell,gact);save();render()};
+ $("#gad").onclick=()=>{gpanel=gpanel=="a"?null:"a";render()};
+ $("#gsz").onclick=()=>{gpanel=gpanel=="s"?null:"s";render()};
+ const cx=$("#gcx");if(cx)cx.onclick=()=>{gpanel=null;render()};
+ const gf=$("#gfree");if(gf)gf.onclick=()=>{dropCells(b,gact);save();render()};
+ const gr=$("#grem");if(gr)gr.onclick=()=>{if(!confirmCropRemoval(b,ac,"Vols treure "+ac.crop+" del bancal?"))return;const n=cropGridCount(b,ac);rmCrop(b,ids[gact]);gact=null;save();render();if(n)toast(n+" quadres alliberats al croquis")};
+ const gc=$("#gc");if(gc){const upd=()=>{const n=gc.value,q=n&&MAR[n],cnt=Math.max(1,+$("#gn").value||1),a=cnt*d.area;$("#gi").textContent=n?(q&&q[0]?"≈ "+Math.floor(a*10000/(q[0]*q[1]))+" plantes · marc "+q[0]+" × "+q[1]+" cm":nm(a)+" m²"):""};gc.onchange=upd;$("#gn").oninput=upd}
+ m.querySelectorAll("[data-gad]").forEach(e=>e.onclick=()=>{const n=$("#gc").value;if(!n){toast("Tria un cultiu");return}if(!free){toast("No queden quadres lliures");return}
+  const cnt=Math.max(1,Math.min(free,+$("#gn").value||1)),c=gAdd(b,n,$("#gm").value,e.dataset.gad=="1"?($("#gd").value||today()):"",cnt);gact=c.id;gpanel=null;{let r0=1e9;for(const k in b.cells)if(b.cells[k]==c.id)r0=Math.min(r0,+k.split(",")[0]);gfocus=r0<1e9?r0:null}save();render();toast(n+": "+cnt+" quadres")});
+ const ap=$("#gap");if(ap)ap.onclick=()=>{const ng=+$("#gq").value;if((ng||0)!=(b.gc||0)&&Object.keys(b.cells).length&&!confirm("Canviar els quadres d’amplada esborrarà la distribució actual. Vols continuar?"))return;gSize(b,+$("#gw").value,+$("#gh").value,ng);gpanel=null;save();render()}}
+/* ---- Diari fotogràfic (IndexedDB, només en aquest mòbil) ---- */
+const FDB={db:null};let FURL=[],FSEL=[];
+function idb(){return new Promise((res,rej)=>{if(FDB.db)return res(FDB.db);if(typeof indexedDB=="undefined")return rej(new Error("no idb"));const r=indexedDB.open("hortfotos",1);
+ r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("fotos")){const st=d.createObjectStore("fotos",{keyPath:"id"});st.createIndex("g","g")}};
+ r.onsuccess=()=>{FDB.db=r.result;res(FDB.db)};r.onerror=()=>rej(r.error)})}
+function fx(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction("fotos",mode),rq=fn(tx.objectStore("fotos"));tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)}))}
+let FC=null,FREV=0;
+const fAdd=r=>{FREV++;return fx("readwrite",st=>st.put(r))},fDel=id=>{FREV++;return fx("readwrite",st=>st.delete(id))},fAll=()=>fx("readonly",st=>st.getAll()),fByG=g=>fx("readonly",st=>st.index("g").getAll(g));
+function fPurge(pred){fAll().then(L=>L.filter(pred).forEach(x=>fDel(x.id))).catch(()=>{})}
+function compress(file,max,q){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{let w=im.width,h=im.height;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);
+  c.toBlob(b=>{URL.revokeObjectURL(url);b?res(b):rej(new Error("blob"))},"image/jpeg",q)};
+ im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("img"))};im.src=url})}
+async function fotoDialog(b,file,pre){let blob;try{blob=await compress(file,1280,.72)}catch(e){alert("No s’ha pogut llegir la foto.");return}
+ const url=URL.createObjectURL(blob),cs=[...new Set((b.crops||[]).map(c=>c.crop))];
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">Desa la foto</b><button class="b" id="fx0" aria-label="Tanca">${ic("x",16)}</button></div><img src="${url}" alt="" style="width:100%;max-height:42vh;object-fit:contain;border-radius:12px;background:var(--card)"><div class="row"><select id="fcr" class="g1"><option value="">Tot el bancal</option>${cs.map(n=>`<option${pre&&pre.crop==n?" selected":""}>${esc(n)}</option>`).join("")}</select></div><div class="row"><input id="fno" class="g1" placeholder="Nota (opcional)"></div><label class="row" style="gap:10px"><input type="checkbox" id="fpl" style="min-height:0;width:22px;height:22px"${pre&&pre.pest?" checked":""}> És una plaga o malaltia</label><div class="row"><button class="b p g1" id="fok" style="justify-content:center">Desa la foto</button></div>`);
+ o.querySelector("#fx0").onclick=()=>{URL.revokeObjectURL(url);closeOv()};
+ o.querySelector("#fok").onclick=async()=>{try{await fAdd({id:uid(),g:IDX.cur,b:b.id,c:o.querySelector("#fcr").value,d:today(),n:o.querySelector("#fno").value.trim(),p:o.querySelector("#fpl").checked?1:0,blob});toast("Foto desada")}catch(e){alert("No s’ha pogut desar la foto en aquest navegador.")}URL.revokeObjectURL(url);closeOv();loadFotos(b)}}
+function fotoView(x,urls){ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 20px var(--ser)">${fmt(x.d)}${x.c?" · "+esc(x.c):""}</b><button class="b" id="fv0" aria-label="Tanca">${ic("x",16)}</button></div><img src="${urls[x.id]}" alt="" style="width:100%;border-radius:12px">${x.p?'<div class="mu" style="margin-top:6px">Marcada com a plaga o malaltia</div>':""}${x.n?`<div style="margin-top:6px">${esc(x.n)}</div>`:""}`).querySelector("#fv0").onclick=closeOv}
+function fotoCmp(a,urls){a=a.slice().sort((p,q)=>p.d<q.d?-1:1);const dd=diff(a[0].d,a[1].d);
+ ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 20px var(--ser)">Comparació</b><button class="b" id="fv0" aria-label="Tanca">${ic("x",16)}</button></div><div class="cmp">${a.map(x=>`<div><img src="${urls[x.id]}" alt=""><div class="mu" style="text-align:center">${fmt(x.d)}${x.c?"<br>"+esc(x.c):""}</div></div>`).join("")}</div><div class="mu" style="text-align:center;margin-top:8px">${dd} ${dd==1?"dia":"dies"} entre les dues fotos</div>`).querySelector("#fv0").onclick=closeOv}
+/* Coll d'ampolla anterior: cada toc a la fitxa d'un bancal rellegia de disc totes les fotos de tots
+   els horts. Ara només es llegeixen les de l'hort actual i es reutilitzen mentre no canviïn. */
+async function loadFotos(b){let box=document.getElementById("fg");if(!box)return;const key=IDX.cur+"|"+b.id;let L,urls;
+ if(FC&&FC.key==key&&FC.rev==FREV){L=FC.L;urls=FC.urls}
+ else{const rev=FREV;try{L=(await fByG(IDX.cur)).filter(x=>x.b==b.id)}catch(e){box.innerHTML='<div class="mu">Aquest navegador no permet desar fotos.</div>';return}
+  L.sort((a,c)=>a.d<c.d?1:a.d>c.d?-1:(c.id>a.id?1:-1));FURL.forEach(u=>URL.revokeObjectURL(u));FURL=[];urls={};
+  L.forEach(x=>{urls[x.id]=URL.createObjectURL(x.blob);FURL.push(urls[x.id])});FC={key,L,urls,rev};box=document.getElementById("fg");if(!box)return}
+ FSEL=FSEL.filter(id=>L.some(x=>x.id==id));
+ box.innerHTML=L.length?L.map(x=>`<button class="fth" data-fid="${x.id}" style="background-image:url(${urls[x.id]})"><span>${fmt(x.d)}${x.p?" · plaga":""}</span></button>`).join(""):'<div class="mu" style="grid-column:1/-1">Encara no hi ha cap foto d’aquest bancal.</div>';
+ const bar=document.getElementById("fbar");
+ const upd=()=>{if(!bar)return;box.querySelectorAll(".fth").forEach(e=>e.classList.toggle("on",FSEL.includes(e.dataset.fid)));bar.hidden=!FSEL.length;
+  bar.innerHTML=(FSEL.length==1?'<button class="b p" id="fo1">Obre</button>':"")+(FSEL.length==2?'<button class="b p" id="fo2">Compara</button>':"")+`<button class="b d" id="fo3">Esborra (${FSEL.length})</button>`;
+  const q=i=>bar.querySelector(i);
+  if(q("#fo1"))q("#fo1").onclick=()=>fotoView(L.find(x=>x.id==FSEL[0]),urls);
+  if(q("#fo2"))q("#fo2").onclick=()=>fotoCmp(FSEL.map(id=>L.find(x=>x.id==id)),urls);
+  q("#fo3").onclick=async()=>{if(!confirm("Esborrar "+FSEL.length+" foto(s)?"))return;for(const id of FSEL)await fDel(id);FSEL=[];loadFotos(b)}};
+ box.querySelectorAll(".fth").forEach(e=>e.onclick=()=>{const id=e.dataset.fid;FSEL=FSEL.includes(id)?FSEL.filter(x=>x!=id):FSEL.concat(id).slice(-2);upd()});upd()}
+/* ---- Diagnòstic guiat de plagues (a partir del que veus) ---- */
+const DSIGN=[["i","Insectes petits (verds, negres o blancs) als brots o a l’anvers de les fulles",["Pugó (àfids)","Mosca blanca","Trips"]],
+ ["m","Melassa enganxosa, pols negra (fumagina) o formigues",["Pugó (àfids)","Mosca blanca","Cotxinilla (cotonosa)"]],
+ ["a","Fulles arrissades o deformades als brots",["Pugó (àfids)"]],
+ ["t","Teranyines fines i punteig groguenc",["Aranya vermella (àcars)"]],
+ ["p","Puntets platejats o taques blanquinoses",["Trips","Aranya vermella (àcars)"]],
+ ["e","Erugues o larves visibles",["Cuc de la col (erugues)","Cuc del tomàquet i pebrot (Tuta, heliotis)","Escarabat de la patata"]],
+ ["f","Forats a les fulles",["Cuc de la col (erugues)","Altises","Llimacs i cargols","Escarabat de la patata"]],
+ ["r","Rastre brillant i forats irregulars, sobretot de nit",["Llimacs i cargols"]],
+ ["u","Fruits foradats o amb galeries",["Cuc del tomàquet i pebrot (Tuta, heliotis)"]],
+ ["n","Mines (galeries) dins de les fulles",["Cuc del tomàquet i pebrot (Tuta, heliotis)"]],
+ ["g","Taques grogues amb borrissol grisenc a l’anvers de la fulla",["Míldiu"]],
+ ["w","Pols blanca sobre les fulles",["Oïdi (cendra)"]],
+ ["b","Floridura grisa o podridura humida",["Botritis (podridura grisa)"]],
+ ["c","Fulles que es marceixen i larves dins de bulbs o arrels",["Mosca de la ceba i de la pastanaga"]],
+ ["d","Fulles devorades per adults grocs i negres o larves vermelloses",["Escarabat de la patata"]],
+ ["j","Petits forats rodons en plantes joves",["Altises"]],
+ ["l","Borres blanques cotonoses a tiges i axil·les",["Cotxinilla (cotonosa)"]],
+ ["o","Nòduls a les arrels i plantes que no creixen",["Nematodes de les arrels"]]];
+function diagScore(sel,crop){if(!sel.length)return[];const out=[];
+ PESTS.forEach((p,i)=>{const sg=DSIGN.filter(x=>x[2].includes(p.n)).map(x=>x[0]),mt=sel.filter(id=>sg.includes(id));if(!mt.length)return;
+  const rel=!crop||p.f=="*"||p.f.includes(FAM[crop]);let sc=mt.length/sg.length*.6+mt.length/sel.length*.3+(rel?.1:-.15);
+  out.push({i,pct:Math.max(5,Math.min(90,Math.round(sc*100))),mt,rel})});
+ return out.sort((a,b)=>b.pct-a.pct).slice(0,3)}
+function openDiag(b){const cs=[...new Set((b.crops||[]).map(c=>c.crop))];
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Diagnòstic guiat</b><button class="b" id="dx0" aria-label="Tanca">${ic("x",16)}</button></div>
+ <div class="mu">Marca el que veus a la planta i l’app et suggerirà les causes més probables. És una ajuda orientativa, no un diagnòstic professional.</div>
+ <div class="row"><select id="dcr" class="g1"><option value="">Quin cultiu està afectat?</option>${cs.map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+ ${DSIGN.map(x=>`<label class="row" style="gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-ds="${x[0]}" style="min-height:0;width:22px;height:22px;flex:none;margin-top:2px"><span>${x[1]}</span></label>`).join("")}
+ <div class="row"><button class="b p g1" id="dgo" style="justify-content:center">Veure possibles causes</button></div>`);
+ o.querySelector("#dx0").onclick=closeOv;
+ o.querySelector("#dgo").onclick=()=>{const sel=[...o.querySelectorAll("[data-ds]")].filter(e=>e.checked).map(e=>e.dataset.ds),crop=o.querySelector("#dcr").value;
+  if(!sel.length){toast("Marca almenys un símptoma");return}
+  const R=diagScore(sel,crop),lab=id=>DSIGN.find(x=>x[0]==id)[1];
+  const r=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Possibles causes</b><button class="b" id="dx1" aria-label="Tanca">${ic("x",16)}</button></div>
+  ${R.length?R.map(x=>{const p=PESTS[x.i];return `<div class="cr"><div class="row" style="margin-top:0"><b class="g1">${esc(p.n)}</b><span class="tag">${x.pct>=75?"Molt probable":x.pct>=50?"Probable":"Possible"}</span></div><div class="mu">Coincideix amb: ${x.mt.map(lab).map(esc).join("; ")}</div>${x.rel?"":'<div class="mu">Aquesta plaga és poc habitual en aquest cultiu.</div>'}<div class="mu" style="margin-top:4px">Prevenció: ${esc(p.pre)}</div><div class="row"><button class="b p" data-pp="${x.i}">Veure el tractament ecològic</button></div></div>`}).join(""):'<div class="mu">Cap plaga coincideix amb el que has marcat. Prova amb altres símptomes o consulta un tècnic.</div>'}
+  <div class="mu" style="margin-top:8px">Per confirmar-ho, fes una foto i compara-la amb fotos anteriors al diari del bancal, o consulta el servei tècnic de la teva zona.</div>
+  <div class="row"><button class="b g1" id="dph" style="justify-content:center">${ic("foto",18)} Fes una foto d’aquesta plaga</button><input type="file" id="dfi" accept="image/*" capture="environment" hidden></div>`);
+  r.querySelector("#dx1").onclick=closeOv;
+  r.querySelectorAll("[data-pp]").forEach(e=>e.onclick=()=>{closeOv();const sb=document.querySelector('[data-sg="ce"]');if(sb)sb.click();const pp=document.getElementById("pp");if(pp){pp.value=e.dataset.pp;if(pp.onchange)pp.onchange();if(pp.scrollIntoView)pp.scrollIntoView({block:"center"})}});
+  r.querySelector("#dph").onclick=()=>r.querySelector("#dfi").click();
+  r.querySelector("#dfi").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)fotoDialog(b,f,{pest:true,crop})}}}
+/* ---- Varietats tradicionals catalanes i banc de llavors ---- */
+const VARS=[{n:"Mongeta del ganxet",c:"Mongeta tendra",z:"Vallès Oriental i Maresme",t:"DOP",o:"Mongeta de gra gros i pell fina, molt cremosa."},
+ {n:"Fesol de Santa Pau",c:"Mongeta tendra",z:"Garrotxa",t:"IGP",o:"Fesol de gra petit i pell fina, cultivat a la Garrotxa."},
+ {n:"Pèsol de Llavaneres",c:"Pèsol",z:"Maresme",t:"Tradicional",o:"Pèsol tendre i dolç del Maresme."},
+ {n:"Calçot de Valls",c:"Calçot",z:"Alt Camp",t:"IGP",o:"Ceba tendra que es cou a la brasa."},
+ {n:"Ceba de Figueres",c:"Ceba",z:"Alt Empordà",t:"Tradicional",o:"Ceba dolça de l’Empordà."},
+ {n:"Tomàquet de penjar",c:"Tomàquet",z:"Catalunya",t:"Tradicional",o:"Es conserva penjat durant mesos."},
+ {n:"Tomàquet de Montserrat",c:"Tomàquet",z:"Catalunya",t:"Tradicional",o:"Varietat tradicional de fruit gran."},
+ {n:"Tomàquet pera de Girona",c:"Tomàquet",z:"Gironès",t:"Tradicional",o:"Varietat tradicional de fruit allargat."},
+ {n:"Patata de Prades",c:"Patata",z:"Muntanyes de Prades",t:"IGP",o:"Patata de muntanya del Baix Camp."},
+ {n:"Carxofa del Prat",c:"Carxofa",z:"Baix Llobregat",t:"Tradicional",o:"Carxofa de cultiu tradicional del delta del Llobregat."}];
+function varsHtml(){const q=nz(cq),L=VARS.filter(v=>nz(v.n+" "+v.c+" "+v.z).includes(q)),sd=S.seeds||{};
+ const own=Object.values(sd).filter(v=>v.own),gs=own.filter(v=>v.germ!=null&&v.germ!==""),avg=gs.length?Math.round(gs.reduce((a,v)=>a+(+v.germ),0)/gs.length):null;
+ return `<div class="card" style="margin:0 0 10px"><b>Banc de llavors</b><div class="mu">Llavor pròpia: ${own.length} ${own.length==1?"varietat":"varietats"}${avg!=null?" · germinació mitjana "+avg+"%":""}</div><div class="mu" style="margin-top:4px">Llista inicial de varietats tradicionals catalanes, pensada per revisar-la amb productors i bancs de llavors locals.</div></div>`
+ +(L.map(v=>{const d=sd[v.n]||{};return `<div class="cr"><div class="row" style="margin-top:0"><b class="g1">${ico(v.c,20)} ${esc(v.n)}</b><span class="tag">${esc(v.t)}</span></div><div class="mu">${esc(v.c)} · ${esc(v.z)}</div><div class="mu">${esc(v.o)}</div><label class="row" style="gap:10px"><input type="checkbox" data-vo="${esc(v.n)}" style="min-height:0;width:22px;height:22px"${d.own?" checked":""}> Guardo llavor pròpia</label>${d.own?`<div class="row"><label>Germinació (%)</label><input type="number" min="0" max="100" data-vg="${esc(v.n)}" value="${d.germ!=null?d.germ:""}" style="width:90px"><label>Any</label><input type="number" data-vy="${esc(v.n)}" value="${d.y||new Date().getFullYear()}" style="width:90px"></div><div class="row"><button class="b" data-vt="${esc(v.n)}">Prova de germinació</button></div>`:""}</div>`}).join("")||'<div class="mu">Cap varietat coincideix amb la cerca.</div>')}
+function bindVars(cl){S.seeds=S.seeds||{};const redraw=()=>{cl.innerHTML=varsHtml();bindVars(cl)},upd=(n,o)=>{S.seeds[n]=Object.assign(S.seeds[n]||{},o);save()};
+ cl.querySelectorAll("[data-vo]").forEach(e=>e.onchange=()=>{upd(e.dataset.vo,{own:e.checked,y:(S.seeds[e.dataset.vo]||{}).y||new Date().getFullYear()});redraw()});
+ cl.querySelectorAll("[data-vg]").forEach(e=>e.onchange=()=>{const v=e.value===""?null:Math.max(0,Math.min(100,+e.value));upd(e.dataset.vg,{germ:v});redraw()});
+ cl.querySelectorAll("[data-vy]").forEach(e=>e.onchange=()=>upd(e.dataset.vy,{y:+e.value||new Date().getFullYear()}));
+ cl.querySelectorAll("[data-vt]").forEach(e=>e.onclick=()=>{const n=e.dataset.vt;
+  const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">Prova de germinació</b><button class="b" id="gx" aria-label="Tanca">${ic("x",16)}</button></div><div class="mu">Posa 10 llavors sobre paper de cuina humit, dins d’un plat o una bossa tapats i en un lloc càlid. Al cap d’uns 7–10 dies compta quantes han germinat.</div><div class="row"><label>Llavors provades</label><input type="number" id="gt" min="1" value="10" style="width:90px"></div><div class="row"><label>Han germinat</label><input type="number" id="gn" min="0" value="8" style="width:90px"></div><div class="mu" id="gp"></div><div class="row"><button class="b p g1" id="gok" style="justify-content:center">Desa el resultat</button></div>`);
+  const calc=()=>{const t=Math.max(1,+o.querySelector("#gt").value||1),g=Math.max(0,Math.min(t,+o.querySelector("#gn").value||0));return Math.round(g/t*100)};
+  const show=()=>{o.querySelector("#gp").textContent="Germinació: "+calc()+"%"};o.querySelector("#gt").oninput=show;o.querySelector("#gn").oninput=show;show();
+  o.querySelector("#gx").onclick=closeOv;o.querySelector("#gok").onclick=()=>{upd(n,{germ:calc(),y:new Date().getFullYear()});closeOv();redraw();toast("Germinació desada: "+calc()+"%")}})}
+/* ---- Radar comunitari (opcional i anònim) ---- */
+const COMARQUES=["Alt Camp", "Alt Empordà", "Alt Penedès", "Alt Urgell", "Alta Ribagorça", "Anoia", "Aran", "Bages", "Baix Camp", "Baix Ebre", "Baix Empordà", "Baix Llobregat", "Baix Penedès", "Barcelonès", "Berguedà", "Cerdanya", "Conca de Barberà", "Garraf", "Garrigues", "Garrotxa", "Gironès", "Maresme", "Moianès", "Montsià", "Noguera", "Osona", "Pallars Jussà", "Pallars Sobirà", "Pla d’Urgell", "Pla de l’Estany", "Priorat", "Ribera d’Ebre", "Ripollès", "Segarra", "Segrià", "Selva", "Solsonès", "Tarragonès", "Terra Alta", "Urgell", "Vallès Occidental", "Vallès Oriental"];
+const RSERV={url:"https://jeilqroyamxjtvmbrjlo.supabase.co",key:"sb_publishable_3owjA16YNLqGIBfQjhZ6PA_Bc8hzfWx"};
+const rcfg=()=>IDX.radar&&IDX.radar.url&&IDX.radar.key?IDX.radar:RSERV;
+const rhead=c=>Object.assign({apikey:c.key,"Content-Type":"application/json"},/^eyJ/.test(c.key)?{Authorization:"Bearer "+c.key}:{});
+const rurl=(c,p)=>c.url.replace(/\/+$/,"")+p;
+async function radarSend(rec){const c=rcfg();if(!c)throw new Error("sense servidor");const r=await fetch(rurl(c,"/rest/v1/reports"),{method:"POST",headers:Object.assign(rhead(c),{Prefer:"return=minimal"}),body:JSON.stringify(rec)});if(!r.ok)throw new Error("HTTP "+r.status)}
+async function radarRpc(days,comarca){const c=rcfg();if(!c)throw new Error("sense servidor");const r=await fetch(rurl(c,"/rest/v1/rpc/radar"),{method:"POST",headers:rhead(c),body:JSON.stringify({p_comarca:comarca||null,p_days:days})});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+function radarCache(){try{return JSON.parse(localStorage.getItem("hortradar")||"null")}catch(e){return null}}
+async function radarRefresh(){if(!rcfg())return false;const t=today(),d0=diff(t.slice(0,4)+"-01-01",t)+1;
+ try{const[pl,co]=await Promise.all([radarRpc(14),radarRpc(d0)]);try{localStorage.setItem("hortradar",JSON.stringify({t:Date.now(),pl:pl.filter(x=>x.kind=="plaga"),co:co.filter(x=>x.kind=="collita")}))}catch(e){}return true}catch(e){return false}}
+function radarCropFor(b,pest){const p=PESTS.find(x=>x.n==pest),m=(b.crops||[]).filter(c=>c.sown).find(c=>p&&(p.f=="*"||p.f.includes(FAM[c.crop])));return m?m.crop:null}
+function radarConfirm(rec){const lab=rec.kind=="plaga"?"Plaga":"Primera collita";
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Avisar el radar?</b><button class="b" id="rx" aria-label="Tanca">${ic("x",16)}</button></div>
+ <div class="mu">Això és exactament el que s’enviarà, de manera anònima:</div>
+ <div class="cr"><div class="hist"><span>Tipus</span><b>${lab}</b></div>${rec.pest?`<div class="hist"><span>Plaga</span><b>${esc(rec.pest)}</b></div>`:""}${rec.crop?`<div class="hist"><span>Cultiu</span><b>${esc(rec.crop)}</b></div>`:""}${rec.sev!=null?`<div class="hist"><span>Intensitat</span><b>${LVI[rec.sev].charAt(0).toUpperCase()+LVI[rec.sev].slice(1)}</b></div>`:""}<div class="hist"><span>Comarca</span><b>${esc(rec.comarca)}</b></div><div class="hist"><span>Data</span><b>${fmt(rec.obs_date)}</b></div></div>
+ <div class="mu">No s’envia res més: ni el teu nom, ni la ubicació exacta, ni fotos. Un cop enviat, l’avís no es pot esborrar perquè és anònim.</div>
+ <label class="row" style="gap:10px"><input type="checkbox" id="rno" style="min-height:0;width:22px;height:22px"> No m’ho tornis a preguntar</label>
+ <div class="row"><button class="b p g1" id="rok" style="justify-content:center">Envia l’avís</button></div><div class="row"><button class="b g1" id="rcx" style="justify-content:center">No, gràcies</button></div>`);
+ const key=rec.kind+"|"+(rec.pest||rec.crop)+"|"+rec.comarca,mark=()=>{S.rsent=S.rsent||{};S.rsent[key]=today();save()};
+ o.querySelector("#rx").onclick=closeOv;
+ o.querySelector("#rcx").onclick=()=>{if(o.querySelector("#rno").checked){IDX.radarAsk=false;saveIdx()}mark();closeOv()};
+ o.querySelector("#rok").onclick=()=>{if(o.querySelector("#rno").checked){IDX.radarAsk=false;saveIdx()}closeOv();
+  return radarSend(rec).then(()=>{mark();toast("Avís enviat. Gràcies!");return radarRefresh().then(()=>{if(tab=="rain")render()})}).catch(()=>toast("No s’ha pogut enviar (sense connexió?)"))}}
+function radarOffer(kind,d){if(S.demo||!IDX.radarOn||!rcfg()||IDX.radarAsk===false)return false;
+ if(!S.comarca){toast("Tria la comarca a Configuració per participar al radar");return false}
+ S.rsent=S.rsent||{};const key=kind+"|"+(d.pest||d.crop)+"|"+S.comarca;if(S.rsent[key]&&diff(S.rsent[key],today())<7)return false;
+ const rec={kind,comarca:S.comarca,obs_date:today()};if(kind=="plaga"){rec.pest=d.pest;rec.sev=d.sev;if(d.crop)rec.crop=d.crop}else rec.crop=d.crop;
+ radarConfirm(rec);return true}
+function radarManual(kind){if(S.demo){toast("L’hort demo no envia avisos al radar");return}if(!S.comarca){toast("Tria primer la comarca a Configuració");return}
+ const cs=[...new Set(S.beds.flatMap(b=>(b.crops||[]).map(c=>c.crop)))],all=CN.filter(n=>n!="Altre");
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">${kind=="plaga"?"Comunica una plaga":"Comunica una primera collita"}</b><button class="b" id="mx" aria-label="Tanca">${ic("x",16)}</button></div>
+ ${kind=="plaga"?`<div class="row"><select id="mp" class="g1">${PESTS.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join("")}</select></div><div class="row"><select id="ms"><option value="0">Lleu</option><option value="1" selected>Mitjana</option><option value="2">Forta</option></select><select id="mc" class="g1"><option value="">Cultiu (opcional)</option>${cs.map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>`
+ :`<div class="row"><select id="mc" class="g1">${(cs.length?cs:all).map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>`}
+ <div class="row"><button class="b p g1" id="mok" style="justify-content:center">Continua</button></div>`);
+ o.querySelector("#mx").onclick=closeOv;
+ o.querySelector("#mok").onclick=()=>{const rec={kind,comarca:S.comarca,obs_date:today()};
+  if(kind=="plaga"){rec.pest=PESTS[+o.querySelector("#mp").value].n;rec.sev=+o.querySelector("#ms").value;const c=o.querySelector("#mc").value;if(c)rec.crop=c}else rec.crop=o.querySelector("#mc").value;
+  radarConfirm(rec)}}
+/* ---- Incidències pròpies (Supabase, mateixa sessió anònima que la sincronització) + mapa ---- */
+let INC=null,INCT=0;
+async function incApi(method,qs,body){const t=(await syncEnsure()).access_token,c=RSERV;
+ const r=await fetch(rurl(c,"/rest/v1/incidencies"+(qs||"")),{method,headers:Object.assign(rhead(c),{Authorization:"Bearer "+t,Prefer:"return=representation"}),body:body?JSON.stringify(body):undefined});
+ if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const incLoad=()=>incApi("GET","?select=*&order=created_at.desc&limit=500").then(r=>{INC=r;return r});
+const incErr=e=>/an[oò]nim/i.test(e.message)?"Les incidències encara no estan disponibles":"No s’ha pogut connectar. Prova-ho més tard";
+function incReady(){if(syncSession())return true;return confirm("Per desar incidències es crearà un compte anònim al servidor (sense nom ni correu). Només tu veuràs les teves incidències. Vols continuar?")}
+function incCard(){let h='<div class="card"><b>Les meves incidències</b>';
+ if(S.demo)return h+'<div class="mu" style="margin-top:6px">L’hort demo no desa incidències.</div></div>';
+ h+='<div class="mu" style="margin:6px 0 8px">Apunta les plagues i problemes que veus i consulta’ls en un mapa. Es desen en un compte anònim del servidor i només els veus tu.</div>';
+ if(INC&&INC.length)h+=INC.slice(0,5).map(x=>`<div class="hist"><span>${esc(x.titol)}${x.cultiu_afectat?' <span class="mu">· '+esc(x.cultiu_afectat)+'</span>':""}</span><span><span class="mu">${fmt(x.created_at.slice(0,10))}</span> <button data-ind="${esc(x.id)}" aria-label="Esborra">${ic("x",14)}</button></span></div>`).join("");
+ else if(INC)h+='<div class="mu">Encara no tens cap incidència.</div>';
+ return h+'<div class="row" style="margin-top:10px"><button class="b p" id="inn">Afegeix incidència</button><button class="b" id="inm">Mostra el mapa</button></div><div class="mu" style="margin-top:6px;font-size:13px">En obrir el mapa es descarreguen peces d’OpenStreetMap: el seu servidor veurà la teva IP.</div></div>'}
+function incBind(){const a=$("#inn");if(a)a.onclick=()=>{if(incReady())incForm()};
+ const b=$("#inm");if(b)b.onclick=()=>{if(!incReady())return;(INC?Promise.resolve():incLoad()).then(incMap).catch(e=>toast(incErr(e)))};
+ m.querySelectorAll("[data-ind]").forEach(e=>e.onclick=()=>{if(!confirm("Esborrar aquesta incidència?"))return;incApi("DELETE","?id=eq."+encodeURIComponent(e.dataset.ind)).then(()=>{INC=INC.filter(x=>x.id!=e.dataset.ind);render()}).catch(x=>toast(incErr(x)))});
+ if(INC===null&&!S.demo&&syncSession()&&Date.now()-INCT>6e4){INCT=Date.now();incLoad().then(()=>{render()}).catch(()=>{})}}
+function incForm(){const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Nova incidència</b><button class="b" id="ix" aria-label="Tanca">${ic("x",16)}</button></div>
+ <div class="row"><input id="it" class="g1" maxlength="120" placeholder="Títol (p. ex. Pugó a les mongetes)"></div>
+ <div class="row"><select id="ip" class="g1"><option value="">Tipus de plaga (opcional)</option>${PESTS.map(p=>`<option>${esc(p.n)}</option>`).join("")}</select></div>
+ <div class="row"><select id="ic2" class="g1"><option value="">Cultiu afectat (opcional)</option>${CN.filter(n=>n!="Altre").map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+ <div class="row"><textarea id="id" class="g1" rows="3" maxlength="2000" placeholder="Descripció (opcional)"></textarea></div>
+ <div class="row"><input id="iu" class="g1" inputmode="url" placeholder="Enllaç a una foto, https://… (opcional)"></div>
+ <div class="row"><select id="il" class="g1">${S.loc?'<option value="h">Ubicació de l’hort</option>':""}<option value="g">La meva ubicació ara (GPS)</option><option value="n">Sense ubicació</option></select></div>
+ <div class="mu">Es desa al teu compte anònim: títol, descripció, plaga, cultiu, enllaç de la foto i les coordenades triades. Mai el teu nom.</div>
+ <div class="row"><button class="b p g1" id="iok" style="justify-content:center">Desa la incidència</button></div>`);
+ o.querySelector("#ix").onclick=closeOv;
+ o.querySelector("#iok").onclick=async()=>{const v=s=>o.querySelector(s).value.trim(),titol=v("#it");if(!titol){toast("Posa un títol");return}
+  const url=v("#iu");if(url&&!/^https:\/\//i.test(url)){toast("L’enllaç ha de començar per https://");return}
+  let lat=null,lon=null;const lm=o.querySelector("#il").value;
+  try{if(lm=="h"&&S.loc){lat=S.loc.lat;lon=S.loc.lon}else if(lm=="g"){const p=await new Promise((ok,ko)=>navigator.geolocation.getCurrentPosition(ok,ko,{enableHighAccuracy:true,timeout:15000}));lat=p.coords.latitude;lon=p.coords.longitude}}catch(e){toast("No he pogut obtenir la ubicació");return}
+  const rec={titol,descripcio:v("#id")||null,tipus_plaga:v("#ip")||null,cultiu_afectat:v("#ic2")||null,url_foto:url||null,latitud:lat,longitud:lon};
+  try{const r=await incApi("POST","",rec);INC=[r[0]].concat(INC||[]);closeOv();toast("Incidència desada");render()}catch(e){toast(incErr(e))}}}
+function incLeaflet(){if(window.L)return Promise.resolve(window.L);return new Promise((ok,ko)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=()=>ok(window.L);s.onerror=ko;document.head.appendChild(s)})}
+function incMap(){const pts=(INC||[]).filter(x=>x.latitud!=null&&x.longitud!=null);
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Mapa d’incidències</b><button class="b" id="mx2" aria-label="Tanca">${ic("x",16)}</button></div><div id="imap" style="height:58vh;min-height:300px;border-radius:8px;margin-top:10px"></div><div class="mu" style="margin-top:6px">${pts.length?pts.length+(pts.length==1?" incidència amb ubicació":" incidències amb ubicació"):"Cap incidència té ubicació encara."}</div>`);
+ o.querySelector("#mx2").onclick=closeOv;
+ incLeaflet().then(L=>{const mp=L.map("imap");L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mp);const bs=[];
+  pts.forEach(x=>{const ll=[x.latitud,x.longitud];bs.push(ll);L.circleMarker(ll,{radius:9,color:"#6b2e14",weight:2,fillColor:"#b5532f",fillOpacity:.85}).addTo(mp).bindPopup(`<b>${esc(x.titol)}</b><br>${esc(x.tipus_plaga||"")}${x.cultiu_afectat?" · "+esc(x.cultiu_afectat):""}<br>${fmt(x.created_at.slice(0,10))}${x.descripcio?"<br>"+esc(x.descripcio):""}${/^https:\/\//i.test(x.url_foto||"")?`<br><a href="${esc(x.url_foto)}" target="_blank" rel="noopener">Veure la foto</a>`:""}`)});
+  if(bs.length)mp.fitBounds(bs,{padding:[30,30],maxZoom:16});else if(S.loc)mp.setView([S.loc.lat,S.loc.lon],12);else mp.setView([41.7,1.8],8);
+  setTimeout(()=>mp.invalidateSize(),250)}).catch(()=>{const d=o.querySelector("#imap");if(d)d.innerHTML='<div class="mu" style="padding:14px">No s’ha pogut carregar el mapa (sense connexió?).</div>'})}
+function radarAlerts(out,items){const r=radarCache();if(!IDX.radarOn||!r||!S.comarca||Date.now()-r.t>3*864e5)return;
+ (r.pl||[]).filter(x=>x.comarca==S.comarca&&x.n>=3).forEach(x=>{const p=PESTS.find(q=>q.n==x.item),cs=[...new Set(items.filter(i=>p&&(p.f=="*"||p.f.includes(FAM[i.c.crop]))).map(i=>i.c.crop))];
+  out.push({k:x.sev_max==2?"e":"w",t:`Radar de la comarca: ${x.item} actiu (${x.n} avisos en 14 dies).${cs.length?" Revisa "+cs.join(", ")+".":""}`})})}
+function radarCard(){const c=rcfg(),r=radarCache();let h='<div class="card"><b>Radar comunitari</b>';
+ if(!c)return h+'<div class="mu" style="margin-top:6px">El radar encara no està disponible en aquesta versió de l’app.</div></div>';
+ if(S.demo)return h+'<div class="mu" style="margin-top:6px">L’hort demo no participa al radar: els seus avisos serien d’exemple.</div></div>';
+ if(!IDX.radarOn)return h+'<div class="mu" style="margin:6px 0 8px">Avisos anònims de plagues i de primeres collites a Catalunya. És opcional.</div><div class="row"><button class="b p" data-rgo="cfg">Participa-hi des de Configuració</button></div></div>';
+ if(!S.comarca)return h+'<div class="mu" style="margin:6px 0 8px">Tria la comarca d’aquest hort per veure el radar.</div><div class="row"><button class="b p" data-rgo="cfg">Tria la comarca</button></div></div>';
+ const pl=(r&&r.pl)||[],co=(r&&r.co)||[],mine=pl.filter(x=>x.comarca==S.comarca).sort((a,b)=>b.n-a.n),oth=pl.filter(x=>x.comarca!=S.comarca).sort((a,b)=>b.n-a.n).slice(0,5);
+ const myc=new Set(S.beds.flatMap(b=>(b.crops||[]).map(c=>c.crop))),yr=today().slice(0,4);
+ const fh=co.filter(x=>x.comarca==S.comarca&&(x.first_date||"").slice(0,4)==yr).sort((a,b)=>a.first_date<b.first_date?-1:1);
+ const sv=x=>x.sev_max==2?"forta":x.sev_max==1?"mitjana":"lleu";
+ h+=`<div class="mu" style="margin:4px 0 8px">${esc(S.comarca)} · ${r?"actualitzat "+new Date(r.t).toLocaleString("ca",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"encara sense dades"}</div>
+ <b style="font-size:15px">Plagues actives a la comarca (14 dies)</b>${mine.length?mine.map(x=>`<div class="hist"><span>${esc(x.item)}</span><span><span class="tag">${x.n} avisos</span> <span class="mu">${sv(x)}</span></span></div>`).join(""):'<div class="mu">Cap plaga amb prou avisos (en calen 3 o més per mostrar-la).</div>'}
+ ${oth.length?`<div class="mu" style="margin-top:8px">A altres comarques</div>${oth.map(x=>`<div class="hist"><span>${esc(x.item)} <span class="mu">· ${esc(x.comarca)}</span></span><span class="tag">${x.n}</span></div>`).join("")}`:""}
+ <b style="font-size:15px;display:block;margin-top:12px">Primeres collites de l’any a la comarca</b>${fh.length?fh.map(x=>`<div class="hist"><span>${ico(x.item,18)} ${esc(x.item)}${myc.has(x.item)?' <span class="tag">el teu hort</span>':""}</span><span>${fmt(x.first_date)} <span class="mu">· ${x.n}</span></span></div>`).join(""):'<div class="mu">Encara no hi ha primeres collites avisades aquest any.</div>'}
+ <div class="row" style="margin-top:10px"><button class="b" id="rdr">Actualitza</button><button class="b" id="rdp">Comunica una plaga</button><button class="b" id="rdh">Primera collita</button></div></div>`;
+ return h}
+function radarBindCel(){m.querySelectorAll("[data-rgo]").forEach(e=>e.onclick=()=>{tab=e.dataset.rgo;render()});
+ const a=$("#rdr");if(a)a.onclick=()=>{toast("Actualitzant el radar…");radarRefresh().then(ok=>{toast(ok?"Radar actualitzat":"No s’ha pogut connectar");if(ok&&tab=="rain")render()})};
+ const b=$("#rdp");if(b)b.onclick=()=>radarManual("plaga");const c=$("#rdh");if(c)c.onclick=()=>radarManual("collita");
+ const ch=radarCache();if(IDX.radarOn&&rcfg()&&S.comarca&&(!ch||Date.now()-ch.t>216e5))radarRefresh().then(ok=>{if(ok&&tab=="rain")render()})}
+function radarCfgHtml(){const c=rcfg();return `<div class="card"><b>Radar comunitari (opcional i anònim)</b><div class="mu" style="margin:6px 0 8px">Si vols, pots avisar quan detectes una plaga o fas la primera collita d’un cultiu a la teva comarca, i veure què passa als voltants. Només s’envia: el tipus d’avís, la plaga o el cultiu, la intensitat, la comarca i la data. Mai el teu nom, la ubicació exacta ni fotos. Un cop enviat, un avís no es pot esborrar perquè és anònim. Sempre et demanarem confirmació abans d’enviar res.</div>
+ ${c?`<div class="row"><button class="b${IDX.radarOn?" p":""}" id="rdon">${IDX.radarOn?"Participo al radar":"Vull participar-hi"}</button></div><div class="row"><label>Comarca d’aquest hort</label><select id="rdc" class="g1"><option value="">Tria la comarca…</option>${COMARQUES.map(x=>`<option${S.comarca==x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`:'<div class="v vw">El radar encara no té servidor. Quan l’administrador l’activi, podràs participar-hi.</div>'}
+ <details style="margin-top:10px"><summary class="mu" style="cursor:pointer">Administrador: servidor del radar</summary><div class="row"><input id="rdu" class="g1" placeholder="Adreça del servidor (https://…supabase.co)" value="${esc(c?c.url:"")}"></div><div class="row"><input id="rdk" class="g1" placeholder="Clau pública (anon)" value="${esc(c?c.key:"")}"></div><div class="row"><button class="b" id="rds">Desa i prova la connexió</button></div><div class="mu" id="rdm"></div></details></div>`}
+function radarBind(){const on=$("#rdon");if(on)on.onclick=()=>{IDX.radarOn=!IDX.radarOn;saveIdx();rCfg()};
+ const cs=$("#rdc");if(cs)cs.onchange=()=>{S.comarca=cs.value||null;save()};
+ const sv=$("#rds");if(sv)sv.onclick=async()=>{const u=$("#rdu").value.trim(),k=$("#rdk").value.trim();IDX.radar=u&&k?{url:u,key:k}:null;saveIdx();const mm=$("#rdm");
+  if(!rcfg()){mm.textContent="Desat. Cap servidor configurat.";return}mm.textContent="Provant…";mm.textContent=(await radarRefresh())?"Connexió correcta.":"No s’ha pogut connectar. Revisa l’adreça i la clau, i que hagis executat l’SQL."}}
+/* ---- Plantes aromàtiques i medicinals ---- */
+let cfil="t";
+const HX={"Menta": ["a", "Infusions, postres, salses i cuina fresca.", ""], "Romaní": ["am", "Carns, brases i infusions; tradicional per a la digestió.", "Evita’l en dosis medicinals durant l’embaràs."], "Farigola": ["am", "Cuina mediterrània i infusions per a la tos i la gola.", ""], "Orenga": ["a", "Pizzes, guisats i adobs.", ""], "Marduix": ["a", "Cuina suau, carns i verdures.", ""], "Sàlvia": ["am", "Cuina, infusions i gargarismes tradicionals.", "Evita-la en dosis medicinals durant l’embaràs i la lactància."], "Espígol": ["am", "Perfum, infusions i sabonets; atrau pol·linitzadors.", ""], "Melissa": ["am", "Infusions relaxants i postres.", ""], "Hisop": ["am", "Cuina i infusions per a la tos.", "Evita’l si estàs embarassada."], "Sajolida": ["am", "Llegums, embotits i infusions digestives.", ""], "Herba gatera": ["am", "Infusions suaus; atrau els gats.", ""], "Marialluïsa": ["am", "Infusions de sabor llimona.", ""], "Coriandre": ["a", "Fulles fresques i llavors a la cuina.", ""], "Anet": ["a", "Escabetxos, peix i salses.", ""], "Anís": ["am", "Llavors per a infusions, pastisseria i licors.", ""], "Cerfull": ["a", "Amanides i salses fines.", ""], "Llevístic": ["am", "Sopes i brous; tradicional diürètic suau.", "Evita’l durant l’embaràs."], "Angèlica": ["am", "Confiteria i infusions digestives.", "Pot augmentar la sensibilitat al sol; evita-la durant l’embaràs."], "Camamilla": ["am", "Infusions suaus, digestives i relaxants.", "Evita-la si tens al·lèrgia a les asteràcies (margarides)."], "Calèndula": ["am", "Flors comestibles; cremes i olis per a la pell.", "Evita-la si tens al·lèrgia a les asteràcies (margarides)."], "Estragó": ["a", "Salses, ous i pollastre.", ""], "Equinàcia": ["m", "Infusions tradicionals per a les defenses.", "Evita-la si tens al·lèrgia a les asteràcies (margarides)."], "Estèvia": ["a", "Fulles dolces per edulcorar infusions.", ""], "Milfulles": ["m", "Infusions i cataplasmes tradicionals.", "Evita-la si tens al·lèrgia a les asteràcies (margarides)."], "Àloe": ["m", "Gel de la fulla per a cures de la pell.", "El làtex de la pell de la fulla és un laxant fort; per via oral consulta un professional."], "Llorer": ["am", "Brous, guisats i infusions.", ""], "Hipèric": ["m", "Oli i infusions tradicionals.", "Pot interactuar amb molts medicaments (anticonceptius, antidepressius…). Consulta un professional."], "Valeriana": ["m", "Infusions tradicionals per dormir.", "Pot provocar son; consulta si prens sedants."], "Consolda": ["m", "Cataplasmes tradicionals; el purí és un bon adob.", "Només d’ús extern. No s’ha d’ingerir."], "Malva": ["am", "Infusions suaus; flors i fulles comestibles.", ""], "Altea": ["m", "Infusions i xarops tradicionals per a la gola.", ""], "Citronella": ["am", "Cuina asiàtica i infusions.", ""], "Ruda": ["m", "Planta tradicional de jardí i repel·lent d’insectes.", "Irrita la pell amb el sol, no s’ha d’ingerir i s’ha d’evitar durant l’embaràs."], "Alfàbrega": ["a", "Pesto, amanides, tomàquet i pizza.", ""], "Julivert": ["a", "Condiment de cuina i picada.", ""], "Cebollí": ["a", "Ous, salses i amanides.", ""], "Fonoll": ["am", "Cuina, infusions digestives i llavors.", ""], "Borratja": ["am", "Flors comestibles i fulles tendres.", "Conté alcaloides pirrolizidínics: no n’abusis i evita-la durant l’embaràs."], "Caputxina": ["a", "Flors i fulles comestibles de gust picant.", ""], "Ortiga": ["am", "Sopes, infusions i adob (purí).", "Maneja-la amb guants."], "Dent de lleó": ["am", "Amanides i infusions tradicionals.", ""], "Bardana": ["m", "Arrel tradicional en cuina asiàtica i infusions.", ""], "Gingebre": ["am", "Cuina, infusions i digestió.", "Consulta un professional si prens anticoagulants."], "Cúrcuma fresca": ["am", "Cuina i infusions.", "Consulta un professional si prens anticoagulants."], "Créixens": ["a", "Amanides i sopes.", ""]};
+function herbInfo(n){const h=HX[n];if(!h)return"";const T={a:"Aromàtica",m:"Medicinal",am:"Aromàtica i medicinal"};
+ return `<div style="margin-top:6px"><span class="tag">${T[h[0]]}</span>${h[1]?`<div class="mu" style="margin-top:4px">Usos: ${esc(h[1])}</div>`:""}${h[2]?`<div class="v vw" style="margin:6px 0">${esc(h[2])}</div>`:""}<div class="mu">Informació tradicional i orientativa; no substitueix el consell d’un professional sanitari.</div></div>`}
+function cropOpts(){if(csort!="f"){const hh=[],aa=[];CN.forEach(k=>(HX[k]?aa:hh).push(k));const op=k=>`<option>${esc(k)}</option>`;return `<optgroup label="Hortalisses">${hh.map(op).join("")}</optgroup><optgroup label="Aromàtiques i medicinals">${aa.map(op).join("")}</optgroup>`}
+ const g={};CN.forEach(n=>{const f=n=="Altre"?"Altres":(CROPS[n][3]||"Altres");(g[f]=g[f]||[]).push(n)});
+ return Object.keys(g).sort((a,b)=>a.localeCompare(b,"ca")).map(f=>`<optgroup label="${esc(f)}">${g[f].map(k=>`<option>${esc(k)}</option>`).join("")}</optgroup>`).join("")}
+function cropAreaNow(b,c){gEnsure(b);let n=0;for(const k in b.cells)if(b.cells[k]==c.id)n++;return n?n*gDims(b).area:(b.w*b.h)/Math.max(1,(b.crops||[]).length)}
+function harvestDone(b,i){const c=b.crops[i];if(!c)return;
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">Collita de ${esc(c.crop)}</b><button class="b" id="hx" aria-label="Tanca">${ic("x",16)}</button></div><div class="mu">Apunta quant has collit (opcional) per veure el balanç de la temporada.</div><div class="row"><input type="number" id="hq" min="0" step="0.1" inputmode="decimal" placeholder="Quantitat" style="width:130px"><select id="hu"><option value="kg">kg</option><option value="g">g</option><option value="u">unitats</option></select></div><label class="row" style="gap:10px"><input type="checkbox" id="hl" style="min-height:0;width:22px;height:22px"> Era l’última collita: retira el cultiu del bancal</label><div class="row"><button class="b p g1" id="hok" style="justify-content:center">Desa la collita</button></div>`);
+ o.querySelector("#hx").onclick=closeOv;
+ o.querySelector("#hok").onclick=()=>{const q=parseFloat(o.querySelector("#hq").value);if(harvestSave(b,i,isNaN(q)?null:q,o.querySelector("#hu").value,o.querySelector("#hl").checked))closeOv()}}
+function harvestSave(b,i,q,u,last){const c=b.crops[i];if(!c)return;if(last&&!confirmCropRemoval(b,c,`Has indicat que aquesta és l’última collita de ${c.crop}. Vols retirar la planta del bancal?`))return false;const removedCells=last?cropGridCount(b,c):0;const cname=c.crop,firstYr=!S.beds.some(bb=>(bb.log||[]).some(x=>x.t=="c"&&x.n==cname&&(x.d||"").slice(0,4)==today().slice(0,4)));c.id=c.id||uid();const e={k:uid(),t:"c",d:today(),n:c.crop,ci:c.id,a:Math.round(cropAreaNow(b,c)*100)/100};if(q!=null&&q>=0){e.q=q;e.u=u}(b.log=b.log||[]).push(e);
+ if(last){b.log.push({k:uid(),t:"h",d:today(),n:c.crop,s:c.sown,m:c.m||"s"});dropCells(b,c.id);b.crops.splice(i,1);toast(c.crop+" collit i retirat"+(removedCells?" · "+removedCells+" quadres alliberats al croquis":""))}
+ else{c.snz=add(today(),7);toast("Collita apuntada; avís silenciat 7 dies")}
+ save();render();if(firstYr)radarOffer("collita",{crop:cname});return true}
+function harvStats(y){const R={};S.beds.forEach(b=>(b.log||[]).forEach(e=>{if(e.t!="c"||(e.d||"").slice(0,4)!=String(y))return;const r=R[e.n]=R[e.n]||{kg:0,u:0,n:0,ar:{}};r.n++;if(e.q!=null){if(e.u=="u")r.u+=e.q;else r.kg+=e.u=="g"?e.q/1000:e.q}if(e.a)r.ar[b.id+"|"+(e.ci||"")]=e.a}));
+ return Object.keys(R).map(n=>{const r=R[n];return{n,kg:r.kg,u:r.u,ev:r.n,ar:Object.values(r.ar).reduce((a,v)=>a+v,0)}}).sort((a,b)=>b.kg-a.kg)}
+const n2=x=>(Math.round(x*100)/100).toString().replace(".",",");
+function harvCard(){const years=new Set([new Date().getFullYear()]);S.beds.forEach(b=>(b.log||[]).forEach(e=>{if(e.t=="c"&&e.d)years.add(+e.d.slice(0,4))}));
+ const ys=[...years].sort((a,b)=>b-a),L=harvStats(hy),tk=L.reduce((a,x)=>a+x.kg,0),tu=L.reduce((a,x)=>a+x.u,0);
+ const body=`<div class="row">${ys.map(y=>`<button class="b${y==hy?" p":""}" data-hy="${y}">${y}</button>`).join("")}</div>`+(L.length?L.map(x=>`<div class="hist" style="display:block"><div>${ico(x.n,18)} <b>${esc(x.n)}</b> <span class="mu">· ${x.ev} ${x.ev==1?"collita":"collites"}</span></div><div class="mu">${x.kg?n2(x.kg)+" kg":""}${x.kg&&x.u?" + ":""}${x.u?n2(x.u)+" unitats":""}${!x.kg&&!x.u?"sense pes apuntat":""}${x.kg&&x.ar?" · "+n2(x.kg/x.ar)+" kg/m² ("+n2(x.ar)+" m²)":""}</div></div>`).join("")+`<div class="hist"><b>Total ${hy}</b><span>${n2(tk)} kg${tu?" + "+n2(tu)+" unitats":""}</span></div>`:'<div class="mu">Encara no hi ha collites apuntades. Quan collis, toca «Collit» (o el botó de la cistella a la fitxa del bancal) i apunta el pes.</div>');
+ return `<details class="card" data-dk="b"${DO.b?" open":""}><summary>Balanç de collita</summary>${body}</details>`}
+/* ---- Aigua i reg ---- */
+function waterStats(days){const t=today(),from=add(t,-(days-1)),L=S.lpm2||8;let applied=0,saved=0,act=0,rainL=0,area=0,elig=0;
+ for(let i=0;i<days;i++){const d=add(from,i),T=dayT(d),r=dayRain(d);if((!T||(T[0]+T[1])/2>=12)&&!(r&&r.mm>=2))elig++}
+ const base=Math.ceil(elig/2);
+ S.beds.forEach(b=>{if(!(b.crops||[]).some(c=>c.sown))return;const a=b.w*b.h;area+=a;const n=(b.log||[]).filter(x=>x.t=="w"&&x.d>=from&&x.d<=t).length;act+=n;applied+=n*a*L;saved+=Math.max(0,base-n)*a*L});
+ for(let i=0;i<days;i++){const r=dayRain(add(from,i));if(r)rainL+=r.mm*area}
+ return{applied,saved,base,act,rainL,area,L}}
+function waterCard(){const w=waterStats(30),f=n=>Math.round(n).toLocaleString("ca");
+ const body=w.area?`<div class="row" style="margin-top:0"><label>Litres per reg i m²</label><input type="number" id="lpm" min="1" max="60" step="1" value="${w.L}" style="width:80px"></div>
+ <div class="hist"><span>Regs apuntats (30 dies)</span><b>${w.act}</b></div><div class="hist"><span>Aigua aplicada</span><b>${f(w.applied)} L</b></div>
+ <div class="hist"><span>Aigua estalviada</span><b style="color:var(--ac)">≈ ${f(w.saved)} L</b></div><div class="hist"><span>Pluja caiguda sobre els bancals</span><b>${f(w.rainL)} L</b></div>
+ <div class="mu" style="margin-top:8px">Com es calcula: es compara amb regar cada 2 dies els dies sense pluja (≥ 2 mm) i amb temperatura de reg (mitjana ≥ 12 °C), i es multipliquen els regs que et falten per la superfície dels bancals i els litres per reg que has indicat. És una estimació orientativa.</div>`
+ :'<div class="mu">Sembra o planta alguna cosa i apunta els regs per veure l’aigua aplicada, la pluja aprofitada i l’aigua estalviada.</div>';
+ return `<details class="card" data-dk="w"${DO.w?" open":""}><summary>Aigua i reg (30 dies)</summary>${body}</details>`}
+function rotWarn(b,c){const f=FAM[c];if(!f)return"";const r=ret(b).slice(0,3).find(x=>FAM[x.n]==f);
+ return r?`<div class="v v-1">${ic("rot",16)} Mateixa família (${f}) que ${esc(r.n)}, retirat el ${fmt(r.d)}: convé rotar</div>`:""}
+function toast(t,undo){const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.setAttribute("aria-live","polite");e.textContent=t;
+ if(undo){const b=document.createElement("button");b.textContent="Desfés";b.onclick=()=>{undo();e.remove()};e.appendChild(b)}
+ document.body.appendChild(e);setTimeout(()=>e.remove(),undo?5000:2400)}
+const LOGN={w:["Reg apuntat","Regat en"],f:["Adob apuntat","Adobat en"],t:["Tractament apuntat","Tractament apuntat en"]};
+function logMany(ids,t,note){const ks=new Set(),L=S.beds.filter(b=>ids.includes(b.id));if(!L.length)return;
+ L.forEach(b=>{const k=uid();ks.add(k);(b.log=b.log||[]).push({k,t,d:today(),...(note?{n:note}:{})})});save();render();
+ toast(L.length==1?LOGN[t][0]+" · "+L[0].name:LOGN[t][1]+" "+L.length+" bancals",()=>{L.forEach(b=>{b.log=b.log.filter(x=>!ks.has(x.k))});save();render()})}
+function qlog(b,t,msg){const k=uid();(b.log=b.log||[]).push({k,t,d:today()});save();render();toast(msg,()=>{b.log=b.log.filter(x=>x.k!=k);save();render()})}
+/* Acció ràpida: es tria amb botons (sense desplegables), es pot apuntar a diversos bancals alhora
+   i ja surten marcats els bancals que avui toca regar o el bancal que tens obert. */
+function openQuick(){
+ if(!S.beds.length){toast("Primer crea un bancal a la secció Hort.");return}
+ const t0=today(),due=k=>[...new Set(plan().filter(o=>o.t==k&&o.d<=t0).map(o=>o.b.id))];
+ let type="w",crop=null;const cur=tab=="map"&&sel&&S.beds.find(b=>b.id==sel)?sel:null;
+ let pick=new Set(cur?[cur]:S.beds.length==1?[S.beds[0].id]:due("w"));
+ const TY=[["w","reg","Reg"],["f","fert","Adob"],["t","trac","Tractament"],["h","collita","Collita"]];
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">Què has fet?</b><button class="b" id="qclose" aria-label="Tanca">${ic("x",16)}</button></div><div id="qbody"></div>`);
+ o.querySelector("#qclose").onclick=closeOv;
+ const draw=()=>{const body=o.querySelector("#qbody");if(!body)return;const hv2=type=="h";
+  if(hv2&&pick.size>1)pick=new Set([[...pick][0]]);
+  const hb=hv2?S.beds.find(b=>pick.has(b.id)):null,sown=hb?(hb.crops||[]).map((c,i)=>[c,i]).filter(x=>x[0].sown):[];
+  if(hv2&&(crop===null||!sown.some(x=>x[1]===crop)))crop=sown.length==1?sown[0][1]:null;
+  const n=pick.size,all=n==S.beds.length,lab=hv2?(hb&&crop!==null?"Apunta la collita":"Tria bancal i cultiu"):n?("Apunta "+(type=="w"?"el reg":type=="f"?"l’adob":"el tractament")+(n>1?" a "+n+" bancals":"")):"Tria almenys un bancal";
+  body.innerHTML=`<div class="qty" role="group" aria-label="Tipus d’acció">${TY.map(([k,i,l])=>`<button type="button" class="qt${type==k?" on":""}" data-qt="${k}" aria-pressed="${type==k}">${ic(i,22)}<span>${l}</span></button>`).join("")}</div>
+  <div class="row" style="margin-bottom:4px"><b class="g1">${hv2?"De quin bancal?":"A quins bancals?"}</b>${!hv2&&S.beds.length>1?`<button type="button" class="b" id="qall">${all?"Cap":"Tots"}</button>`:""}</div>
+  <div class="qbeds" role="group" aria-label="Bancals">${S.beds.map(b=>`<button type="button" class="chip${pick.has(b.id)?" on":""}" data-qb="${esc(b.id)}" aria-pressed="${pick.has(b.id)}">${esc(b.name)}</button>`).join("")}</div>
+  ${hv2?(hb?(sown.length?`<div class="row" style="margin-bottom:4px"><b>Quin cultiu?</b></div><div class="qbeds" role="group" aria-label="Cultius">${sown.map(([c,i])=>`<button type="button" class="chip${crop===i?" on":""}" data-qc="${i}" aria-pressed="${crop===i}">${ico(c.crop,16)} ${esc(c.crop)}</button>`).join("")}</div>`:'<div class="mu">Aquest bancal encara no té cap cultiu plantat.</div>'):""):`<input id="qnote" aria-label="Nota (opcional)" style="width:100%;margin:10px 0 0" placeholder="Nota opcional: quantitat, producte…">`}
+  <div class="row"><button type="button" class="b p g1" id="qsave" style="justify-content:center"${(hv2?!(hb&&crop!==null):!n)?" disabled":""}>${lab}</button></div>`;
+  const note=()=>{const e=body.querySelector("#qnote");return e?e.value:""},keep=v=>{const e=body.querySelector("#qnote");if(e)e.value=v};
+  body.querySelectorAll("[data-qt]").forEach(e=>e.onclick=()=>{const v=note(),k=e.dataset.qt;if(k==type)return;if(!cur&&S.beds.length>1&&(k=="w"||k=="f")&&!pick.size)pick=new Set(due(k));type=k;crop=null;draw();keep(v)});
+  body.querySelectorAll("[data-qb]").forEach(e=>e.onclick=()=>{const v=note(),id=e.dataset.qb;if(hv2){pick=new Set([id]);crop=null}else if(pick.has(id))pick.delete(id);else pick.add(id);draw();keep(v)});
+  body.querySelectorAll("[data-qc]").forEach(e=>e.onclick=()=>{crop=+e.dataset.qc;draw()});
+  const qa=body.querySelector("#qall");if(qa)qa.onclick=()=>{const v=note();pick=new Set(all?[]:S.beds.map(b=>b.id));draw();keep(v)};
+  body.querySelector("#qsave").onclick=()=>{if(hv2){if(!hb||crop===null)return;closeOv();harvestDone(hb,crop);return}
+   if(!pick.size)return;const nt=note().trim();closeOv();logMany([...pick],type,nt)}};
+ draw()}
+function exportAgenda(pl){const pd=x=>x.replace(/-/g,""),ie=x=>String(x).replace(/([\\;,])/g,"\\$1").replace(/\n/g," ");let o="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//El meu hort//CA\r\n";
+ pl.forEach((q,i)=>{o+=`BEGIN:VEVENT\r\nUID:hort-${q.d}-${i}@hort\r\nDTSTAMP:${pd(today())}T000000Z\r\nDTSTART;VALUE=DATE:${pd(q.d)}\r\nDTEND;VALUE=DATE:${pd(add(q.d,1))}\r\nSUMMARY:${ie((q.t=="w"?"Reg":q.t=="f"?"Adob":"Collita")+" · "+q.b.name)}\r\nDESCRIPTION:${ie(q.x)}\r\nEND:VEVENT\r\n`});o+="END:VCALENDAR";
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([o],{type:"text/calendar"}));a.href=u;a.download="hort-calendari-"+today()+".ics";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+
+/* ---- Vistes ---- */
+function render(){
+ document.querySelectorAll("nav button").forEach(x=>{const active=x.dataset.t==tab;x.classList.toggle("on",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});const sr=document.getElementById("srstatus"),activeNav=document.querySelector(`nav button[data-t="${tab}"]`);if(sr&&activeNav)sr.textContent="Pantalla: "+activeNav.innerText.trim();
+ const y=window.scrollY,ch=lastTab!==tab;lastTab=tab;RM={};FPV=null;try{({map:rMap,rain:rRain,har:rHar,cat:rCat,agenda:rAgenda,cfg:rCfg})[tab]();
+ if(ch){if(tab!="cat"||!copen)window.scrollTo(0,0)}else window.scrollTo(0,y);updBadge()}finally{RM=null}updHead();updBk();const fab=document.getElementById("fabQuick");if(fab)fab.onclick=openQuick}
+function rainLine(){const r=lastRain();return r?`${ic("pluja",16)} Última pluja: ${LV[r.lv].toLowerCase()}, ${ago(r.d)}`:`${ic("pluja",16)} Cap pluja registrada`}
+function iconLayout(l,W,H){const aw=W-6,ah=H-4;if(!l.length||aw<8||ah<8)return{p:[],fs:8,hid:l.length};
+ let n=l.length,best;
+ for(;n>=1;n--){best=null;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),sz=Math.min(aw/c,ah/r);if(!best||sz>best.sz)best={c,r,sz}}if(best.sz>=11||n==1)break}
+ const fs=Math.min(22,best.sz*0.8),cw=aw/best.c,ch=ah/best.r,p=[];
+ for(let i=0;i<n;i++){const r=Math.floor(i/best.c),k=Math.min(best.c,n-r*best.c),j=i-r*best.c;p.push([W/2+(j-(k-1)/2)*cw,2+(r+0.5)*ch,l[i]])}
+ return{p,fs,hid:l.length-n}}
+function rMap(){if(hv=="g"){rGrid();return}
+ const b=S.beds.find(x=>x.id==sel),g=G(),s=SC(),H=g.h*s,st=g.w>40?5:1,q=s*st;
+ const npl=S.beds.reduce((a,x)=>a+(x.crops||[]).length,0),nwater=S.beds.filter(x=>needsWater(x)).length,nready=S.beds.filter(x=>status(x)=="ready").length,ngrow=S.beds.filter(x=>status(x)=="grow").length,nempty=S.beds.filter(x=>status(x)=="empty").length;
+ let svg=`<svg id="sv" class="${edit?"ed":""}" viewBox="0 0 360 ${H}"><defs><pattern id="g" width="${q}" height="${q}" patternUnits="userSpaceOnUse"><path d="M${q} 0H0V${q}" fill="none" stroke="var(--bd)" stroke-width=".6"/></pattern></defs><rect width="360" height="${H}" fill="url(#g)"/>`;
+ for(const x of S.beds){const stt=status(x),f=stt=="ready"?"var(--rdy)":stt=="grow"?"var(--grow)":"var(--soil)",w=last(x,"w");
+  const bad=verdict(pairs((x.crops||[]).map(c=>c.crop)))==-1,nw=needsWater(x),X=x.x*s,Y=x.y*s,W=x.w*s,Hh=x.h*s;
+  const ind=[nw?"gota":"",bad?"av":""].filter(Boolean),lab=Hh>=26,IS=11;
+  const items=(x.crops||[]).map((c,i)=>({i,n:c.crop,fx:c.fx,fy:c.fy})),auto=items.filter(o=>o.fx===undefined),cust=items.filter(o=>o.fx!==undefined),L=iconLayout(auto,W,Hh-(lab?13:0));
+  const glyph=(o,cx,cy,fs)=>SVGI[o.n]?`<use data-cr="${o.i}" href="#c-${SVGI[o.n]}" x="${X+cx-fs*.62}" y="${Y+cy-fs*.62}" width="${fs*1.24}" height="${fs*1.24}"/>`:`<text data-cr="${o.i}" x="${X+cx}" y="${Y+cy}" text-anchor="middle" dominant-baseline="central" font-size="${fs}">${CROPS[o.n][0]}</text>`;
+  const cfs=Math.max(9,Math.min(22,Math.min(W,Hh)*.4));
+  let t=x.name+(w?" · reg "+Math.max(0,diff(w,today()))+"d":"")+(L.hid?" +"+L.hid:"");const mx=Math.max(3,Math.floor((W-6-ind.length*(IS+1))/5));if(t.length>mx)t=t.slice(0,mx-1)+"…";
+  const bx=X+3,by=lab?Y+Hh-13:Y+2;
+  svg+=`<g data-id="${x.id}" data-bad="${bad?1:0}" clip-path="url(#c${x.id})" style="cursor:${edit?"grab":"pointer"}"><clipPath id="c${x.id}"><rect x="${X}" y="${Y}" width="${W}" height="${Hh}" rx="3"/></clipPath><rect x="${X}" y="${Y}" width="${W}" height="${Hh}" rx="3" fill="${f}" stroke="${bad?"var(--er)":x.id==sel?"var(--ac)":"var(--mu)"}" stroke-width="${bad||x.id==sel?2.4:.8}"/>`
+  +(!items.length?[.25,.5,.75].map(r=>`<path d="M${X+5} ${Y+Hh*r}H${X+W-5}" stroke="var(--mu)" stroke-width=".6" stroke-dasharray="2 3" opacity=".5"/>`).join(""):"")
+  +L.p.map(q=>glyph(q[2],q[0],q[1],L.fs)).join("")+cust.map(o=>glyph(o,o.fx*W,o.fy*Hh,cfs)).join("")
+  +ind.map((n,i)=>`<use class="iu" href="#i-${n}" x="${bx+i*(IS+1)}" y="${by}" width="${IS}" height="${IS}" style="color:${n=="av"?"var(--te)":"var(--ac)"}"/>`).join("")
+  +(lab?`<text x="${bx+ind.length*(IS+1)}" y="${Y+Hh-4.5}" font-size="9" fill="var(--tx)">${esc(t)}</text>`:"")+"</g>"}
+ svg+="</svg>";
+ m.innerHTML=`<div class="statline"><div class="statbox"><strong>${S.beds.length}</strong><span>BANCALS</span></div><div class="statbox"><strong>${npl}</strong><span>CULTIUS</span></div><div class="statbox"><strong>${nwater}</strong><span>NECESSITEN AIGUA</span></div></div><div class="bed-status"><span class="tag"><i class="sw" style="background:var(--rdy);border:0"></i> ${nready} en collita</span><span class="tag"><i class="sw" style="background:var(--grow);border:0"></i> ${ngrow} en creixement</span><span class="tag"><i class="sw" style="background:var(--soil)"></i> ${nempty} lliures</span></div>`+hvSeg()+svg+`<div class="row"><button class="b p" id="add">${ic("plus",16)} Afegeix bancal</button><button class="b" id="wall">${ic("gota",16)} Regar tot</button><button class="b${edit?" p":""}" id="ed">${edit?"Acabar d’editar":"Mou bancals i icones"}</button></div><div class="mu">Hort: ${nm(g.w)} × ${nm(g.h)} m · <a href="#" id="gl" style="color:var(--ac)">canvia</a> · ${edit?"Arrossega bancals i icones.":"Toca un bancal per editar-lo."} Quadrícula: ${st} m.</div><div class="mu">${rainLine()} · ${moonSvg(today(),14)} ${moonName(moonAge(today()))}</div>`+(b?sheet(b):"");
+ wireMap();if(goSheet){goSheet=false;const el=$("#bs");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}}
+function sheet(b){
+ b.crops=b.crops||[];const lg=(b.log||[]).slice().sort((p,q)=>p.d<q.d?1:-1),t=today();
+ const rows=b.crops.map((c,i)=>{const s=span(c),e=CROPS[c.crop];
+  const msg=s?(t<s[0]?"d’aquí "+diff(t,s[0])+" dies":t<=s[1]?"ja es pot collir":"collita passada"):"";
+  return `<div class="cr"><div class="row"><b class="g1">${ico(c.crop,20)} ${esc(c.crop)}</b><button class="b" data-ci="${esc(c.crop)}" aria-label="Fitxa del cultiu">${ic("info",16)}</button>${c.sown?`<button class="b" data-hr="${i}" aria-label="Apunta una collita">${ic("collita",16)}</button>`:""}<button class="b d" data-cd="${i}">${ic("x",14)}</button></div>${dem(c.crop)===null?"":`<div class="mu">Efecte al sòl: ${DL[dem(c.crop)]}</div>`}${cinfo(b,c)}<div class="row"><label>Origen</label><select data-cm="${i}" class="g1"><option value="s"${c.m=="p"?"":" selected"}>Llavor (sembra)</option><option value="p"${c.m=="p"?" selected":""}>Plàntula (trasplantament)</option></select></div>`+
+  (c.sown?`<div class="row"><label>${c.m=="p"?"Trasplantat el":"Sembrat el"}</label><input type="date" data-cs="${i}" value="${c.sown}"><span class="mu">${ago(c.sown)}</span></div>`+
+   (c.crop=="Altre"?`<div class="row"><label>Dies fins a collir</label><input type="number" data-cy="${i}" value="${c.days||""}" style="width:90px"></div>`:"")+
+   (s?`<div>${ic("collita",16)} ${fmt(s[0])} – ${fmt(s[1])} <span class="mu">· ${msg}</span></div>${stg(c)}`:"")
+  :`<div class="row"><span class="tag">Vull plantar-ho</span><button class="b p" data-cp="${i}">Ja ho he plantat</button></div>`)+`</div>`}).join("");
+ const w=last(b,"w"),ps=pairs(b.crops.map(c=>c.crop)),nw=needsWater(b),rt=ret(b);
+ const hs=(k,x)=>`<div data-sc="${k}"${sec==k?"":" hidden"}>${x}</div>`,hasS=b.crops.some(c=>c.sown);
+ const cu=`<b>Cultius del bancal</b>${rows||'<div class="mu">Encara no hi ha cap cultiu.</div>'}${b.crops.some(c=>c.fx!==undefined)?'<div class="row"><button class="b" id="ia">Recol·loca les icones</button></div>':""}
+ <div class="row"><select id="cr" class="g1"><option value="">Afegeix un cultiu…</option>${cropOpts()}</select><button class="b" id="so" type="button">${csort=="f"?"Ordre A–Z":"Per família"}</button></div>
+ <div id="pv"></div>
+ <div class="row" id="addrow" hidden><select id="md"><option value="s">Llavor</option><option value="p">Plàntula</option></select><input type="date" id="sd" value="${t}"><button class="b p" data-ad="1">${ic("llavor",16)} Plantat</button><button class="b" data-ad="0">Vull plantar</button></div>
+ ${ps.length?`<b>Simbiosi</b>${compat(ps)}`:""}
+ <hr style="border:0;border-top:1px solid var(--bd)">
+ <div class="row"><label>Amplada (m)</label><input type="number" id="bw" step="0.1" min="0.2" value="${b.w}" style="width:80px"><label>Llargada (m)</label><input type="number" id="bh" step="0.1" min="0.2" value="${b.h}" style="width:80px"><span class="mu">${nm(b.w*b.h)} m²</span></div>`;
+ const ce=`<div class="mu">Apunta una cura d’un altre dia:</div>
+ <div class="row"><input type="date" id="ld" value="${t}"><button class="b p" data-lg="w">${ic("reg",18)} Regat</button><button class="b p" data-lg="f">${ic("fert",18)} Adobat</button></div>
+ <b>Plaga o malaltia</b>
+ <div class="row"><button class="b" id="dg">${ic("info",18)} Diagnòstic guiat</button></div>
+ <div class="row"><select id="pp" class="g1"><option value="">Preventiu / sense plaga</option>${pestOpts(b)}</select><select id="pi"><option value="0">Lleu</option><option value="1" selected>Mitjana</option><option value="2">Forta</option></select></div>
+ <div id="pr"></div>
+ <div class="row"><input id="tn" class="g1" placeholder="Producte aplicat (opcional)"><button class="b p" data-lg="t">${ic("trac",18)} Tractat</button></div>
+ <div class="mu">Últim reg: ${w?ago(w)+" · pluja des d’aleshores: "+nm(mmSince(w))+" mm":"—"}<br>Últim tractament: ${last(b,"t")?ago(last(b,"t")):"—"}</div>`;
+ /* Historial llarg: només es pinten les 40 anotacions més recents fins que es demana veure-les totes. */
+ const lgs=(HALL==b.id||lg.length<=45)?lg:lg.slice(0,40);
+ const hi=(lgs.map(x=>`<div class="hist"><span>${x.t=="w"?ic("reg",16)+" Reg":x.t=="f"?ic("fert",16)+" Adob"+(x.n?" · "+esc(x.n):""):x.t=="c"?ic("collita",16)+" Collita: "+esc(x.n)+(x.q!=null?" · "+nm(x.q)+" "+(x.u=="u"?"unitats":x.u):""):x.t=="h"?ic("collita",16)+" Retirat: "+esc(x.n):ic("trac",16)+" "+(x.p?esc(x.p)+" ("+LVI[x.i]+")"+(x.n?" · "+esc(x.n):""):esc(x.n||"Tractament"))} · ${fmt(x.d)}</span><button data-rm="${x.k}" aria-label="Esborra">${ic("x",14)}</button></div>`).join("")||'<div class="mu">Encara no hi ha res apuntat.</div>')+(lgs.length<lg.length?`<div class="row"><button class="b g1" id="hmore" style="justify-content:center">Mostra tot l’historial (${lg.length} anotacions)</button></div>`:"");
+ const fo=`<div class="row" style="margin-top:0"><button class="b p" id="fcam">${ic("foto",18)} Fes una foto</button><button class="b" id="fgal">Tria de la galeria</button></div><input type="file" id="ffc" accept="image/*" capture="environment" hidden><input type="file" id="ffg" accept="image/*" hidden><div class="mu">Les fotos es guarden només en aquest mòbil (comprimides) i no s’inclouen a la còpia de seguretat.</div><div id="fg" class="fgrid"></div><div class="row" id="fbar" hidden></div>`;
+ return `<div class="card" id="bs" style="margin-top:12px"><div class="row" style="margin-top:0"><button class="b" id="up" aria-label="Torna al croquis">${ic("beds",16)}</button><button class="b" id="gv" aria-label="Obre a la quadrícula">${ic("grid",16)}</button><input id="nm" class="g1" value="${esc(b.name)}" aria-label="Nom"><button class="b d" id="del" aria-label="Elimina el bancal">${ic("bin",16)}</button></div>
+ ${nw?`<div class="v vw">${ic("gota",16)} Convé regar: ${nw.n} dies des de ${nw.ref}, només ${nm(nw.mm)} mm de pluja${nw.hot?" i calor (>25 °C)":""}</div>`:""}
+ ${hasS?`<div class="section-kicker">Accions ràpides · ${esc(b.name)}</div><div class="quickbar"><button class="b p" data-qa="w">${ic("reg",18)} Regar</button><button class="b p" data-qa="f">${ic("fert",18)} Adobar</button><button class="b" data-qa="t">${ic("trac",18)} Tractar</button></div>`:""}
+ <div class="sg" role="tablist">${[["cu","Cultius"],["ce","Cures"],["ro","Rotació"],["hi","Historial"],["fo","Fotos"]].map(([k,l])=>`<button data-sg="${k}" class="${sec==k?"on":""}">${l}</button>`).join("")}</div>
+ ${hs("cu",cu)}${hs("ce",ce)}${hs("ro",rotBlock(b,rt))}${hs("hi",hi)}${hs("fo",fo)}</div>`}
+function rRain(){
+ const t=today(),r=lastRain(),fc=fcDays().filter(x=>x.d>=t),cur=S.wx&&S.wx.cur,f0=fc.find(x=>x.d==t);
+ const past=[];for(let i=0;i<14;i++){const d=add(t,-i),x=dayRain(d);past.push([d,x])}
+ const man=S.rain.slice().sort((a,b)=>a.d<b.d?1:-1);
+ let since="";if(r){const n=diff(r.d,t);since=n>0?` · sense pluja des del ${fmt(r.d)} (${n} dies)`:""}
+ const k0=cur&&cur.wc!=null?wxKey(cur.wc,f0?f0.mm:0,cur.day===0):f0?wxKey(f0.wc,f0.mm,false):null;
+ const dn=(x,i)=>i==0?"Avui":x.d==add(t,1)?"Demà":(w=>w.charAt(0).toUpperCase()+w.slice(1))(new Date(P(x.d)).toLocaleDateString("ca",{weekday:"long"}));
+ m.innerHTML=`<div class="card"><div class="row" style="flex-wrap:nowrap;margin:0">${k0?wxi(k0,54):""}<div class="g1"><b style="font-size:19px">${S.loc?esc(S.loc.name):"Sense ubicació"}</b><div class="mu">${k0?WXL[k0]+(cur&&cur.tp!=null?" · "+Math.round(cur.tp)+" °C":""):"Sense dades del temps"}</div></div><button class="b p" id="wx">Actualitza</button></div>
+ ${S.loc?"":'<div class="mu" style="margin-top:6px">Tria la teva ubicació a Configuració per veure el temps.</div>'}
+ <div class="mu" style="margin-top:6px">${rainLine()}<span>${since}</span></div>
+ ${S.demo?'<div class="mu">Hort demo: el temps és d’exemple.</div>':wxMsg?`<div class="mu">${esc(wxMsg)}</div>`:S.wx?`<div class="mu">${esc(S.wx.source||"Open-Meteo")} · actualitzat a les ${new Date(S.wx.t).toTimeString().slice(0,5)}</div>`:""}
+ ${S.wx?.xema?.station?`<div class="mu">Estació XEMA: ${esc(S.wx.xema.station.name)} (${esc(S.wx.xema.station.county||S.wx.xema.station.municipality||"")}), a ${S.wx.xema.station.distance_km} km. ${S.wx.xema.observations?.temperature?`Temperatura observada: ${S.wx.xema.observations.temperature.value} °C.`:""} ${S.wx.xema.observations?.humidity?`Humitat: ${S.wx.xema.observations.humidity.value}%.`:""} ${S.wx.xema.observations?.precipitation?`Precipitació: ${S.wx.xema.observations.precipitation.value} mm.`:""}</div>`:""}</div>
+ ${fc.length?`<div class="card"><b>Previsió</b>${fc.map((x,i)=>{const k=wxKey(x.wc,x.mm,false);return `<div class="fr">${wxi(k,38)}<div class="g1"><div><b>${dn(x,i)}</b> <span class="mu">${fmt(x.d)}</span></div><div class="mu">${WXL[k]}${x.mm>=.5?" · "+nm(x.mm)+" mm":""}${x.pp!=null?" · "+x.pp+"%":""}</div></div><div style="text-align:right"><div><b>${Math.round(x.tx)}°</b> <span class="mu">${Math.round(x.tn)}°</span></div><div class="mu">${moonSvg(x.d,15)}</div></div></div>`}).join("")}</div>`:""}
+ ${moonCard(t)}
+ ${radarCard()}
+ ${incCard()}
+ <details class="card"><summary>Pluja dels últims 14 dies</summary>${past.map(([d,x])=>`<div class="hist"><span>${x?LI[x.lv]:"·"} ${fmt(d)}</span><span>${x?LV[x.lv]+(x.man?" (manual)":" · "+nm(x.mm)+" mm"):"sense dades"} ${moonSvg(d,14)}</span></div>`).join("")}</details>
+ <details class="card"><summary>Anota la pluja a mà</summary><div class="mu">Si has mesurat la pluja tu mateix, preval sobre la dada automàtica.</div>
+ <div class="row"><input type="date" id="rd" value="${t}"><button class="b" data-rl="0">${wxi("sol",20)} Gens</button><button class="b" data-rl="1">${wxi("plug",20)} Poca</button><button class="b" data-rl="2">${wxi("pluja",20)} Molta</button></div>
+ ${man.map(x=>`<div class="hist"><span>${LI[x.lv]} ${LV[x.lv]} · ${fmt(x.d)}</span><button data-rr="${x.k}">${ic("x",14)}</button></div>`).join("")}</details>`;
+ $("#wx").onclick=fetchWx;radarBindCel();incBind();
+ m.querySelectorAll("[data-rl]").forEach(e=>e.onclick=()=>{const d=$("#rd").value||t;S.rain=S.rain.filter(x=>x.d!=d);S.rain.push({k:uid(),d,lv:+e.dataset.rl});save();render()});
+ m.querySelectorAll("[data-rr]").forEach(e=>e.onclick=()=>{S.rain=S.rain.filter(x=>x.k!=e.dataset.rr);save();render()})}
+/* ---- Clima, GDD, alertes, agenda i calendari de plantació ---- */
+const CW=["Marialluïsa","Estèvia","Citronella","Àloe","Tomàquet","Pebrot","Albergínia","Fisalis","Carabassó","Carabassa","Cogombre","Meló","Síndria","Meló amarg","Chayote","Luffa","Mongeta tendra","Ocra","Blat de moro dolç","Alfàbrega","Moniato","Batata","Soja verda","Amarant","Verdolaga","Espinac de Malabar","Xufa","Jícama","Gingebre","Cúrcuma fresca","Iuca","Malanga","Nyàmera","Nyame","Flor de carabassa","Flor de carabassó"];
+const CC=["Coriandre","Cerfull","Anet","Enciam","Enciam romà","Enciam iceberg","Enciam fulla de roure","Enciam cogollo","Espinac","Ruca","Canonges","Escarola","Endívia","Radicchio","Xicoira","Pak choi","Tatsoi","Komatsuna","Mizuna","Fulles de mostassa","Rave","Ravenet","Daikon","Créixens"];
+const CM=["Menta","Melissa","Calèndula","Camamilla","Estragó","Llevístic","Angèlica","Malva","Altea","Valeriana","Consolda","Hipèric","Milfulles","Equinàcia","Anís","Herba gatera","Hisop","Bleda","Bleda de colors","Pastanaga","Remolatxa","Julivert","Cebollí","Api","Api-rave","Fonoll","Xirivia","Salsifí","Escorçonera","Borratja","Caputxina","Dent de lleó","Espinac de Nova Zelanda","Agrella","Ortiga","Oca","Maduixa"];
+/* tb: temperatura base GDD; gpd: GDD/dia en època òptima; tg/tt: temperatura mitjana mínima per sembrar/trasplantar; tx: calor màxima còmoda; lo-hi: rang òptim; cap: límit superior GDD; fr: sensible a gelada */
+const PROF={w:{tb:10,gpd:13,tg:14,tt:16,tx:32,lo:18,hi:28,cap:32,fr:1},p:{tb:5,gpd:11,tg:8,tt:8,tx:26,lo:12,hi:22,cap:28,fr:1},m:{tb:5,gpd:12,tg:8,tt:8,tx:28,lo:10,hi:24,cap:28,fr:0},c:{tb:4,gpd:10,tg:5,tt:6,tx:24,lo:8,hi:20,cap:26,fr:0},h:{tb:4,gpd:11,tg:5,tt:5,tx:26,lo:8,hi:20,cap:28,fr:0}};
+function cls(n){if(!CROPS[n]||n=="Altre"||/^Brots/.test(n))return null;if(n=="Patata")return"p";if(CW.includes(n))return"w";if(CC.includes(n))return"c";if(CM.includes(n))return"m";return"h"}
+function kind(n){const f=(CROPS[n]||[])[3];
+ if(["Patata","Pastanaga","Remolatxa","Rave","Ravenet","Daikon","Ceba","Calçot","Escalunya","All","All elefant","All tendre","Porro","Nap","Napicol","Xirivia","Salsifí","Escorçonera","Api-rave","Moniato","Batata","Maca","Bardana"].includes(n))return"r";
+ if(["Carxofa","Card","Bimi","Bròquil xinès"].includes(n)||/^(Col|Bròquil|Coliflor|Romanesco)/.test(n))return"b";
+ if((["Solanàcies","Cucurbitàcies"].includes(f)&&n!="Patata")||["Mongeta tendra","Pèsol","Fava","Fava tendra","Tirabec","Soja verda","Ocra","Blat de moro dolç"].includes(n))return"f";
+ return"l"}
+const STG={f:["Germinació i arrelament","Creixement vegetatiu","Floració","Quallat i engreixament del fruit","Punt de collita","Passada de punt"],r:["Germinació i arrelament","Creixement de fulles","Engrossiment de l’arrel o bulb","Maduració","Punt de collita","Passada de punt"],b:["Germinació i arrelament","Creixement de fulles","Formació de pinya o cabdell","Compactació","Punt de collita","Passada de punt"],l:["Germinació i arrelament","Creixement de fulles","Desenvolupament de la roseta","Engreixament de fulles","Punt de collita","Passada de punt (risc d’espigolament)"]};
+const FERT={f:"humus de cuc, compost madur o te de consolda (potassi)",l:"compost madur o humus de cuc",r:"compost madur ben descompost, sense excés de nitrogen",b:"compost madur i humus de cuc"};
+const MN=["G","F","M","A","M","J","J","A","S","O","N","D"];
+const fcDays=()=>(S.wx&&S.wx.days)||[];
+/* Memòria de càlculs. Coll d'ampolla anterior: cada pantalla recalculava centenars de vegades el
+   model de creixement (GDD) de cada cultiu, dia a dia des de la sembra. Ara es calcula un sol cop i
+   es reutilitza fins que canvien el dia, l'hort o les dades del temps. */
+let CALC={fp:"",gdd:new Map(),stage:new Map(),fc:null},CALCREV=0,FPV=null,RM=null,OIDN=0;const OID=new WeakMap();
+const oid=o=>{if(!o||typeof o!="object")return 0;let i=OID.get(o);if(!i){i=++OIDN;OID.set(o,i)}return i};
+function calcReset(){CALCREV++;FPV=null}
+function calc(){if(FPV===null){let n=0;for(const k in S.tm||{})n++;FPV=[today(),IDX.cur,oid(S),oid(S.tm),n,oid(S.wx),oid(S.clim),CALCREV].join("|");Promise.resolve().then(()=>{FPV=null})}
+ if(CALC.fp!==FPV)CALC={fp:FPV,gdd:new Map(),stage:new Map(),fc:null};return CALC}
+function dayT(d){if(S.tm&&S.tm[d])return[S.tm[d][0],S.tm[d][1],0];
+ const C=calc();if(!C.fc){C.fc=new Map();fcDays().forEach(x=>{if(!C.fc.has(x.d))C.fc.set(x.d,x)})}const f=C.fc.get(d);if(f&&f.tn!=null&&f.tx!=null)return[f.tn,f.tx,0];
+ const cl=S.clim;if(cl){const mo=P(d).getMonth();return[cl.tn[mo],cl.tx[mo],1]}return null}
+function gddDay(tn,tx,pf){const a=Math.max(tn,pf.tb),b=Math.max(Math.min(tx,pf.cap),a);return Math.max(0,(a+b)/2-pf.tb)}
+function gddSince(c,pf){const M=calc().gdd,key=c.sown+"|"+pf.tb+"|"+pf.cap;if(M.has(key))return M.get(key);const r=gddSince0(c,pf);M.set(key,r);return r}
+function gddSince0(c,pf){const t=today();let g=0,est=0,n=0,miss=0;
+ for(let d=add(c.sown,1);d<=t&&n<900;d=add(d,1)){n++;const T=dayT(d);if(!T){miss++;continue}g+=gddDay(T[0],T[1],pf);est+=T[2]}
+ return n&&miss==n?null:{g,est,n,miss}}
+function gddDate(c,target,pf){const q=gddSince(c,pf);if(!q)return null;if(q.g>=target)return today();let g=q.g;
+ for(let i=1;i<=520;i++){const d=add(today(),i),T=dayT(d);if(!T)return null;g+=gddDay(T[0],T[1],pf);if(g>=target)return d}return null}
+function stageOf(c){if(!c.sown)return null;const M=calc().stage,key=c.crop+"|"+(c.m||"")+"|"+c.sown+"|"+(c.days||"");if(M.has(key))return M.get(key);const r=stageOf0(c);M.set(key,r);return r}
+function stageOf0(c){const k=cls(c.crop);if(!k)return null;const pf=PROF[k],d=days(c),need=d[0]*pf.gpd,end=d[1]*pf.gpd,q=gddSince(c,pf);if(!q)return null;
+ const f=q.g/need,i=f<.12?0:f<.4?1:f<.65?2:f<1?3:q.g>end*1.15?5:4;
+ return{i,f,g:q.g,need,est:q.n?q.est/q.n:0,name:STG[kind(c.crop)][i],harv:i>=4?today():gddDate(c,need,pf)}}
+function stg(c){if(!c.sown)return"";if(!S.loc)return'<div class="mu" style="margin-top:4px">Tria la ubicació a Configuració per veure l’etapa de creixement.</div>';
+ const st=stageOf(c);if(!st)return'<div class="mu" style="margin-top:4px">Etapa de creixement: encara no hi ha dades de temperatura (cal connexió un cop).</div>';
+ return `<div style="margin-top:6px"><b style="font-size:14px;font-family:var(--ser)">${esc(st.name)}</b><div class="bar"><i style="width:${Math.min(100,Math.round(st.f*100))}%"></i></div><div class="mu">GDD ${Math.round(st.g)} de ${Math.round(st.need)} (${Math.min(100,Math.round(st.f*100))}%)${st.est>.3?" · part estimada amb el clima mitjà":""}${st.harv&&st.i<4?" · collita prevista ~ "+fmt(st.harv):""}</div></div>`}
+function fetchArc(a,b){return tfetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${S.loc.lat}&longitude=${S.loc.lon}&start_date=${a}&end_date=${b}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`,null,25000).then(r=>{if(!r.ok)throw 0;return r.json()})}
+async function fetchExtra(){const gid=IDX.cur;
+ const p1=(async()=>{try{const cut=add(today(),-430),sw=S.beds.flatMap(b=>(b.crops||[]).filter(c=>c.sown).map(c=>c.sown)).sort();
+  if(sw.length){const to=add(today(),-8);let from=null,hi=null;for(let d=sw[0]<cut?cut:sw[0];d<=to;d=add(d,1))if(!S.tm[d]){if(!from)from=d;hi=d}
+   if(from){const j=await fetchArc(from,hi);if(IDX.cur!=gid)return;j.daily.time.forEach((d,i)=>{const a=j.daily.temperature_2m_min[i],b=j.daily.temperature_2m_max[i];if(a!=null&&b!=null)S.tm[d]=[a,b];if(S.mm[d]==null&&j.daily.precipitation_sum[i]!=null)S.mm[d]=j.daily.precipitation_sum[i]})}}
+  for(const d in S.tm)if(d<cut)delete S.tm[d];calcReset()}catch(e){}})();
+ const p2=(async()=>{try{const k=S.loc.lat.toFixed(2)+","+S.loc.lon.toFixed(2);
+  if(!S.clim||S.clim.k!=k){const Y=new Date().getFullYear(),j=await fetchArc((Y-3)+"-01-01",(Y-1)+"-12-31"),z=()=>Array(12).fill(0),tn=z(),tx=z(),n=z(),fz=z(),ht=z(),by={};
+   j.daily.time.forEach((d,i)=>{const a=j.daily.temperature_2m_min[i],b=j.daily.temperature_2m_max[i];if(a==null||b==null)return;const mo=+d.slice(5,7)-1;tn[mo]+=a;tx[mo]+=b;n[mo]++;if(a<=0)fz[mo]++;if(b>=32)ht[mo]++;
+    if(a<=0){const y=d.slice(0,4),doy=Math.round((P(d)-new Date(+y,0,0))/864e5),o=by[y]=by[y]||{l:0,f:999};if(mo<6)o.l=Math.max(o.l,doy);else o.f=Math.min(o.f,doy)}});
+   const ys=Object.values(by),av=(f)=>ys.length?Math.round(ys.reduce((a,o)=>a+f(o),0)/ys.length):0;
+   if(IDX.cur!=gid)return;S.clim={k,y:[Y-3,Y-1],tn:tn.map((v,i)=>v/(n[i]||1)),tx:tx.map((v,i)=>v/(n[i]||1)),fr:fz.map((v,i)=>v/(n[i]||1)),hot:ht.map((v,i)=>v/(n[i]||1)),lf:av(o=>o.l),ff:ys.length?av(o=>o.f==999?366:o.f):366}}}catch(e){}})();
+ await Promise.all([p1,p2]);if(IDX.cur!=gid)return;calcReset();save(true)}
+function plantRow(n,mode){const cl=S.clim,k=cls(n);if(!cl||!k)return null;if(CROPS[n][1]>=365)return"perenne";
+ const pf=PROF[k],d0=days({crop:n,m:mode})[0],need=d0*pf.gpd,lim=Math.min(15,Math.ceil(d0*1.8/30)+1),th=mode=="p"?pf.tt:pf.tg,out=[];
+ for(let m=0;m<12;m++){const tm=(cl.tn[m]+cl.tx[m])/2;let v=0;
+  if(tm>=th&&tm<=pf.hi+4&&cl.tx[m]<=pf.tx+4)v=(tm>=pf.lo&&tm<=pf.hi)?2:1;
+  if(v&&pf.fr&&cl.fr[m]>.03)v=0;
+  if(v){let g=0,ok=false,hm=m;
+   for(let q=0;q<lim;q++){const mm=(m+q)%12;if(pf.fr&&q>0&&cl.fr[mm]>.25&&g<need)break;g+=gddDay(cl.tn[mm],cl.tx[mm],pf)*30;if(g>=need){ok=true;hm=mm;break}}
+   if(!ok)v=0;else if(k!="w"&&k!="p"){if(cl.tx[hm]>pf.tx+3)v=0;else if(cl.tx[hm]>pf.tx)v=Math.min(v,1)}}
+  out.push(v)}
+ return out}
+const doyTxt=n=>{const d=new Date(2001,0,n);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
+function plantCal(n){if(!cls(n))return"";
+ if(!S.loc)return'<div class="mu" style="margin-top:8px">Tria la ubicació a Configuració per veure el període ideal de plantació.</div>';
+ if(!S.clim)return'<div class="mu" style="margin-top:8px">Període de plantació pendent: cal connexió un cop per carregar el clima de la zona.</div>';
+ if(CROPS[n][1]>=365)return'<div class="mu" style="margin-top:8px">Cultiu de diversos anys: planta’l a la primavera o a la tardor segons el clima.</div>';
+ const mo=new Date().getMonth(),row=(l,r)=>`<div class="mu" style="margin-top:6px">${l}</div><div class="mt">${r.map((v,i)=>`<span class="k${v}${i==mo?" now":""}">${MN[i]}</span>`).join("")}</div>`;
+ return `<div style="margin-top:8px"><b style="font-size:14px;font-family:var(--ser)">Període ideal de plantació</b><div class="mu">Calculat per a ${esc(S.loc.name)} amb el clima dels últims anys${S.clim.lf?" · gelades: darrera ~"+doyTxt(S.clim.lf)+", primera ~"+doyTxt(S.clim.ff):" · gelades poc habituals"}</div>${row("Sembra directa",plantRow(n,"s"))}${row("Trasplantament",plantRow(n,"p"))}<div class="mu" style="margin-top:4px">Fosc: ideal · clar: possible · buit: no recomanat · vora vermella: aquest mes</div></div>`}
+function nowTag(n){if(!S.clim||!S.loc||!cls(n)||CROPS[n][1]>=365)return"";const mo=new Date().getMonth(),a=plantRow(n,"s")[mo],b=plantRow(n,"p")[mo],L=["no recomanat","possible","ideal"];
+ return `<div class="mu">Aquest mes (${esc(S.loc.name)}): sembra ${L[a]} · trasplantament ${L[b]}</div>`}
+let PNC=null;
+function plantNow(){if(!S.clim||!S.loc)return"";const mo=new Date().getMonth();if(PNC&&PNC.c===S.clim&&PNC.m===mo&&PNC.n===S.loc.name)return PNC.h;const h=plantNow0();PNC={c:S.clim,m:mo,n:S.loc.name,h};return h}
+function plantNow0(){const mo=new Date().getMonth(),a=[],b=[],seen=new Set();
+ for(const n of COMMON.concat(CN)){if(seen.has(n))continue;seen.add(n);if(!cls(n)||CROPS[n][1]>=365)continue;const s1=plantRow(n,"s"),p1=plantRow(n,"p");if(!s1)continue;if(s1[mo]==2)a.push(n);else if(p1[mo]==2)b.push(n)}
+ const chips=l=>l.slice(0,12).map(n=>`<span class="tag" data-co2="${esc(n)}" style="cursor:pointer">${ico(n,14)} ${esc(n)}</span>`).join(" ");
+ return `<div class="card"><b>Plantar aquest mes</b><div class="mu">Ideal a ${esc(S.loc.name)} segons el clima</div>${a.length?`<div class="mu" style="margin-top:6px">Sembra directa</div><div class="row">${chips(a)}</div>`:""}${b.length?`<div class="mu" style="margin-top:6px">Trasplantament</div><div class="row">${chips(b)}</div>`:""}${a.length||b.length?"":'<div class="mu">Cap cultiu en el seu punt òptim aquest mes.</div>'}</div>`}
+function alerts(){if(RM&&RM.al)return RM.al;const r=alerts0();if(RM)RM.al=r;return r}
+function alerts0(){const t=today(),out=[];
+ if(!S.loc){out.push({k:"i",t:"Tria la ubicació a Configuració perquè les alertes i els càlculs s’adaptin al clima de la teva zona."});const it=[];S.beds.forEach(b=>(b.crops||[]).forEach(c=>{if(c.sown)it.push({b,c,k:cls(c.crop)})}));radarAlerts(out,it);return out}
+ const fc=fcDays().filter(x=>x.d>=t&&x.d<=add(t,6)),items=[];
+ S.beds.forEach(b=>(b.crops||[]).forEach(c=>{if(c.sown)items.push({b,c,k:cls(c.crop)})}));
+ const nm=a=>[...new Set(a)].join(", ");
+ const hot=fc.find(x=>x.tx!=null&&x.tx>=35);
+ if(hot&&items.length)out.push({k:"e",t:`Calor extrema prevista (${Math.round(hot.tx)} °C el ${fmt(hot.d)}): rega abundant al matí i ombreja els cultius sensibles.`});
+ const cold=fc.filter(x=>x.tn!=null&&x.tn<=2);
+ if(cold.length){const mn=Math.min(...cold.map(x=>x.tn)),dd=cold.find(x=>x.tn==mn).d,af=items.filter(i=>(PROF[i.k]&&PROF[i.k].fr)||(i.k=="m"&&mn<=-1));
+  if(af.length)out.push({k:"e",t:`Risc de gelada (${Math.round(mn)} °C el ${fmt(dd)}): protegeix ${nm(af.map(i=>i.c.crop+" ("+i.b.name+")"))} amb vel o manta tèrmica.`})}
+ const wet=fc.find(x=>x.mm>=25);
+ if(wet)out.push({k:"w",t:`Pluja forta prevista (${Math.round(wet.mm)} mm el ${fmt(wet.d)}): no facis tractaments ni adobs i revisa el drenatge.`});
+ const bolt=items.filter(i=>{if(i.k!="c")return false;const st=stageOf(i.c);return st&&st.i>=1&&st.i<=4});
+ const f3=fc.slice(0,3).filter(x=>x.tx!=null),hs=fc.slice(0,4).some(x=>x.tx>=30)||(f3.length&&f3.reduce((a,x)=>a+x.tx,0)/f3.length>=27);
+ if(bolt.length&&hs)out.push({k:"w",t:`Risc d’espigolament per calor: ${nm(bolt.map(i=>i.c.crop+" ("+i.b.name+")"))}. Cull el que estigui a punt, ombreja i rega al matí.`});
+ items.forEach(({b,c})=>{if(c.snz&&c.snz>t)return;const st=stageOf(c);if(!st)return;const rs=fc.slice(0,3).some(x=>x.mm>=15),act={b:b.id,c:b.crops.indexOf(c)};
+  if(st.i==4)out.push({k:"g",t:`Punt òptim de collita: ${c.crop} (${b.name})${rs?". Cull abans que plogui.":"."}`,act});
+  else if(st.i==5)out.push({k:"w",t:`${c.crop} (${b.name}) ha passat el punt: cull-ho aviat per evitar espigolament o pèrdua de qualitat.`,act});
+  else if(st.harv){const dd=diff(t,st.harv);if(dd>0&&dd<=3)out.push({k:"g",t:`${c.crop} (${b.name}): collita en ${dd} ${dd==1?"dia":"dies"} (${fmt(st.harv)}).`,act})}});
+ radarAlerts(out,items);
+ const o={e:0,w:1,g:2,i:3};return out.sort((a,b)=>o[a.k]-o[b.k])}
+function updBadge(){const e=document.getElementById("bdg");if(!e)return;let n=0;try{n=alerts().filter(a=>a.k!="i").length}catch(x){}e.textContent=n||"";e.hidden=!n}
+function notify(){try{if(typeof Notification=="undefined"||Notification.permission!="granted"||S.nd==today())return;
+ const a=alerts().filter(x=>x.k!="i").slice(0,3);if(!a.length)return;S.nd=today();save(true);
+ navigator.serviceWorker.ready.then(r=>r.showNotification("El meu hort",{body:a.map(x=>x.t).join("\n"),icon:"icon-192.png"}))}catch(e){}}
+function waterPlan(b){const t=today(),out=[],sw=(b.crops||[]).filter(c=>c.sown);if(!sw.length)return out;
+ let ref=last(b,"w")||sw.map(c=>c.sown).sort()[0];
+ for(let d=ref;d<=t;d=add(d,1)){const r=dayRain(d);if(r&&r.mm>=5)ref=d}
+ const s0=sw.some(c=>{const st=stageOf(c);return st&&st.i==0}),F=fcDays();
+ for(let i=0;i<=13;i++){const d=add(t,i),T=dayT(d),tx=T?T[1]:22,f=F.find(x=>x.d==d),mm=f?f.mm:0;
+  if(i>0&&mm>=5){ref=d;continue}
+  let iv=Math.max(2,Math.min(7,Math.round(6-(tx-20)*.35)));if(s0&&i<7)iv=Math.min(iv,3);
+  if(diff(ref,d)>=iv){const nx=F.find(x=>x.d==add(d,1));if(i>0&&nx&&nx.mm>=5)continue;out.push(d);ref=d}}
+ return out}
+function fertPlan(b){const out=[],t=today(),lf=last(b,"f");
+ (b.crops||[]).filter(c=>c.sown).forEach(c=>{const dm=dem(c.crop),k=cls(c.crop);if(dm===null||dm===0||!k)return;const kd=kind(c.crop),pf=PROF[k],need=days(c)[0]*pf.gpd,ok=d=>!lf||lf<add(d,-21);
+  if(diff(c.sown,t)<=10&&(!lf||lf<c.sown))out.push({d:t,x:`Adob de fons (${c.crop}): compost madur`});
+  const q=gddSince(c,pf);if(q&&q.g>=need)return;
+  (dm==3?[.35,.65]:dm==2?[.45]:[]).forEach(p=>{const d=gddDate(c,need*p,pf);if(!d)return;if(d<=add(t,14)&&ok(d))out.push({d:d<t?t:d,x:`Adob de cobertura (${c.crop}): ${FERT[kd]}`})})});
+ return out}
+function plan(){if(RM&&RM.pl)return RM.pl;const r=plan0();if(RM)RM.pl=r;return r}
+function plan0(){const t=today(),T=[];
+ S.beds.forEach(b=>{const sw=(b.crops||[]).filter(c=>c.sown);if(!sw.length)return;
+  waterPlan(b).forEach(d=>T.push({d,t:"w",b,x:"Reg"}));
+  fertPlan(b).forEach(o=>T.push({d:o.d,t:"f",b,x:o.x}));
+  sw.forEach(c=>{const st=stageOf(c),s=span(c);let d=(st&&st.harv)||(s&&s[0]);if(d&&c.snz&&d<c.snz)d=c.snz;if(d&&d<=add(t,14))T.push({d:d<t?t:d,t:"h",b,x:"Collita: "+c.crop,ci:b.crops.indexOf(c)})})});
+ return T.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t<b.t?-1:1)}
+function smartAdvice(){const out=[],t=today(),a=alerts().filter(x=>x.k!="i");a.slice(0,3).forEach(x=>out.push({kind:"Atenció",text:x.t}));
+ S.beds.forEach(b=>{const sw=(b.crops||[]).filter(c=>c.sown);if(sw.length&&needsWater(b))out.push({kind:"Reg",text:`Revisa el reg de ${b.name}: fa dies que no rep aigua suficient segons el registre i la pluja anotada.`});
+ const bad=verdict(pairs((b.crops||[]).map(c=>c.crop)))==-1;if(bad)out.push({kind:"Associació",text:`Revisa la combinació de cultius de ${b.name}: hi ha una associació marcada com a desfavorable al catàleg.`});
+ sw.forEach(c=>{const st=stageOf(c);if(st&&st.i==4&&!c.snz)out.push({kind:"Collita",text:`Comprova ${c.crop} a ${b.name}: el model GDD el situa al punt de collita.`});if(st&&st.i==5)out.push({kind:"Seguiment",text:`Revisa ${c.crop} a ${b.name}: el model indica que podria haver passat el punt de collita.`})})});
+ if(!S.loc)out.push({kind:"Configuració",text:"Afegeix la ubicació de l’hort per ajustar millor les recomanacions al clima."});
+ if(!S.clim&&S.loc)out.push({kind:"Clima",text:"Actualitza les dades climàtiques quan tinguis connexió per millorar les estimacions de creixement i plantació."});
+ if(!out.length)out.push({kind:"Seguiment",text:"No hi ha cap actuació prioritària detectada. Observa els bancals i registra els canvis perquè les recomanacions siguin més útils."});
+ return out.slice(0,7)}
+function adviceCard(){const L=smartAdvice().filter(x=>!["Atenció","Collita","Seguiment"].includes(x.kind));if(!L.length)return"";
+ return `<details class="card" data-dk="as"${DO.as?" open":""}><summary>Assistent de l’hort · ${L.length} ${L.length==1?"pista":"pistes"}</summary><div class="mu">Recomanacions orientatives basades en els teus registres, el clima disponible i les regles del planificador. Verifica sempre l’estat real de les plantes.</div>${L.map(x=>`<div class="hist" style="display:block"><b>${esc(x.kind)}</b><div class="mu">${esc(x.text)}</div></div>`).join("")}</details>`}
+function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"v v2",i:"v v0"};
+ const nb=S.beds.length,ncr=S.beds.reduce((a,b)=>a+(b.crops||[]).length,0),f0=fcDays().find(x=>x.d==t),dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});
+ const tr=o=>`<div class="hist"><span>${ic(o.t=="w"?"reg":o.t=="f"?"fert":"collita",16)} <b>${esc(o.b.name)}</b> · ${esc(o.x)}</span>${o.t!="h"?`<button class="b" aria-label="Marca ${esc(o.x)} com a fet" data-tk="${o.t}" data-bd="${o.b.id}">Fet</button>`:`<button class="b" data-ak="done" data-ab="${o.b.id}" data-ac="${o.ci}">Collit</button>`}</div>`;
+ const dtl=(k,title,body)=>`<details class="card" data-dk="${k}"${DO[k]?" open":""}><summary>${title}</summary>${body}</details>`;
+ const todayCount=pl.filter(o=>o.d<=t).length,alertCount=al.filter(a=>a.k!="i").length;
+ let h=hero()+`<div class="statline"><button class="statbox" data-scr="cd-td"><strong>${todayCount}</strong><span>AVUI</span></button><button class="statbox" data-scr="cd-al"><strong>${alertCount}</strong><span>ALERTES</span></button><button class="statbox" data-go="map"><strong>${nb}</strong><span>BANCALS</span></button></div>`;
+ if(S.demo)h+=guideCard();
+ const steps=[[!!S.loc,"Tria la ubicació de l’hort","cfg","Configuració"],[nb>0,"Afegeix el primer bancal","map","Hort"],[ncr>0,"Sembra o planta el primer cultiu","map","Hort"]].filter(x=>!x[0]);
+ if(steps.length)h+=`<div class="card"><b>Primers passos</b>${steps.map(x=>`<div class="hist"><span>${x[1]}</span><button class="b" data-go="${x[2]}">${x[3]}</button></div>`).join("")}</div>`;
+ /* Primer el que toca fer avui, agrupat i amb «Fet a tots»; després les alertes més urgents. */
+ const td=pl.filter(o=>o.d<=t),TL={w:"Regar",f:"Adobar",h:"Collir"};
+ const grp=k=>{const L=td.filter(o=>o.t==k);if(!L.length)return"";const nbd=new Set(L.map(o=>o.b.id)).size,rows=L.map(tr);
+  return `<div class="tgrp"><div class="row tgh"><b class="g1">${ic(k=="w"?"reg":k=="f"?"fert":"collita",18)} ${TL[k]} <span class="mu">· ${L.length}</span></b>${k!="h"&&nbd>1?`<button class="b p" data-tall="${k}">${ic("check",15)} Fet a tots</button>`:""}</div>${rows.slice(0,4).join("")}${rows.length>4?`<details data-dk="t${k}"${DO["t"+k]?" open":""}><summary class="more">Mostra’n ${rows.length-4} més</summary>${rows.slice(4).join("")}</details>`:""}</div>`};
+ h+=`<div class="card" id="cd-td"><div class="row" style="margin-top:0"><b class="g1">Per fer avui</b><span class="tag">${td.length} ${td.length==1?"tasca":"tasques"}</span></div>${td.length?grp("w")+grp("f")+grp("h"):`<div class="mu">${S.beds.some(b=>(b.crops||[]).some(c=>c.sown))?"Res pendent per avui. Pots revisar els bancals o consultar les alertes.":"Quan sembris o plantis alguna cosa, aquí veuràs què toca fer cada dia."}</div>`}<div class="row"><button class="b g1" data-go="agenda" style="justify-content:center">Obre l’agenda completa ${ic("agenda",16)}</button></div></div>`;
+ const alr=a=>`<div class="${AC[a.k]}" style="display:block"><div>${esc(a.t)}</div>${a.act?`<div class="row"><button class="b" data-ak="snz" data-ab="${a.act.b}" data-ac="${a.act.c}">Posposa 3 dies</button><button class="b p" data-ak="done" data-ab="${a.act.b}" data-ac="${a.act.c}">Collit</button></div>`:""}</div>`;
+ h+=`<div class="card" id="cd-al"><div class="row" style="margin:0"><b class="g1">Alertes</b><span class="tag">${alertCount}</span></div>${al.length?al.slice(0,3).map(alr).join("")+(al.length>3?`<details data-dk="al"${DO.al?" open":""}><summary class="more">Mostra ${al.length-3} ${al.length-3==1?"alerta":"alertes"} més</summary>${al.slice(3).map(alr).join("")}</details>`:""):`<div class="mu">No hi ha alertes actives. Tot tranquil, però continua revisant els bancals.</div>`}</div>`;
+ h+=strip()+adviceCard();
+ const pn=plantNow();if(pn)h+=dtl("n","Plantar aquest mes",pn.replace('<div class="card"><b>Plantar aquest mes</b>','').replace(/<\/div>$/,''));
+ const l=[];S.beds.forEach(b=>(b.crops||[]).forEach((c,ci)=>{const s=span(c);if(s){const st=stageOf(c);let d=(st&&st.harv)||s[0];if(c.snz&&d<c.snz)d=c.snz;l.push({b,c,ci,s,st,d})}}));l.sort((a,c)=>a.d<c.d?-1:1);
+ const wk=d=>add(d,-((P(d).getDay()+6)%7)),key=d=>d<=t?t:hg=="w"?wk(d):d,gr={};l.forEach(o=>(gr[key(o.d)]=gr[key(o.d)]||[]).push(o));
+ const lab=k=>k==t?"Ara mateix":hg=="w"?"Setmana del "+fmt(k):k==add(t,1)?"Demà":fmt(k);
+ h+=dtl("h","Collites previstes ("+l.length+")",`<div class="row"><button class="b${hg=="d"?" p":""}" data-hg="d">Per dia</button><button class="b${hg=="w"?" p":""}" data-hg="w">Per setmana</button></div>${l.length?Object.keys(gr).sort().map(k=>`<div style="margin-top:8px"><b style="font-size:14px;font-family:var(--ser)">${lab(k)}</b>${gr[k].map(({b,c,ci,s,st,d})=>`<div class="hist"><span>${ico(c.crop,18)} ${esc(c.crop)} · ${esc(b.name)}<span class="mu"> · ${hg=="w"&&d>t?fmt(d)+" · ":""}${c.m=="p"?"trasplantat":"sembrat"} ${fmt(c.sown)}${st&&st.harv?"":" · "+fmt(s[0])+"–"+fmt(s[1])}</span></span>${d<=t?`<button class="b" data-ak="done" data-ab="${b.id}" data-ac="${ci}">Collit</button>`:""}</div>`).join("")}</div>`).join(""):'<div class="mu">Planta alguna cosa en un bancal i aquí veuràs quan collir-ho.</div>'}`);
+ h+=harvCard()+waterCard()+`<div class="dash-actions"><button class="b" data-go="map">${ic("beds",18)} Obrir l’hort</button><button class="b" data-go="cat">${ic("plus",18)} Explorar cultius</button><button class="b" data-go="rain">${ic("pluja",18)} Consultar el cel</button><button class="b" data-go="cfg">${ic("ajust",18)} Ajustar l’hort</button></div>`;
+ m.innerHTML=h;
+ m.querySelectorAll("details[data-dk]").forEach(e=>e.ontoggle=()=>{DO[e.dataset.dk]=e.open});
+ m.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>{tab=e.dataset.go;render()});
+ m.querySelectorAll("[data-gs]").forEach(e=>e.onclick=()=>{const i=+e.dataset.gs;if(!IDX.tut.includes(i)){IDX.tut.push(i);saveIdx()}GUIDE[i][2]()});
+ m.querySelectorAll("[data-scr]").forEach(e=>e.onclick=()=>{const x=document.getElementById(e.dataset.scr);if(x)x.scrollIntoView({behavior:"smooth",block:"start"})});
+ m.querySelectorAll("[data-tk]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.bd);if(b)qlog(b,e.dataset.tk,e.dataset.tk=="w"?"Reg apuntat":"Adob apuntat")});
+ m.querySelectorAll("[data-tall]").forEach(e=>e.onclick=()=>{const k=e.dataset.tall,ids=[...new Set(plan().filter(o=>o.t==k&&o.d<=today()).map(o=>o.b.id))];logMany(ids,k)});
+ m.querySelectorAll("[data-co2]").forEach(e=>e.onclick=()=>{cq="";copen=e.dataset.co2;tab="cat";render()});
+ m.querySelectorAll("[data-ak]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.ab),c=b&&b.crops[+e.dataset.ac];if(!c)return;
+  if(e.dataset.ak=="snz"){c.snz=add(today(),3);save();render();toast("Avís posposat 3 dies");return}harvestDone(b,+e.dataset.ac)});
+ m.querySelectorAll("[data-hg]").forEach(e=>e.onclick=()=>{hg=e.dataset.hg;render()});
+ m.querySelectorAll("[data-hy]").forEach(e=>e.onclick=()=>{hy=+e.dataset.hy;render()});
+ const lp=$("#lpm");if(lp)lp.onchange=()=>{S.lpm2=Math.max(1,Math.min(60,+lp.value||8));save();render()};
+}
+function rAgenda(){
+ const t=today(),all=plan(),end=agendaMode=="d"?t:agendaMode=="w"?add(t,6):add(t,13),items=all.filter(x=>x.d>=t&&x.d<=end),groups={};
+ items.forEach(x=>(groups[x.d]=groups[x.d]||[]).push(x));
+ const label=d=>d==t?"Avui":d==add(t,1)?"Demà":new Date(P(d)).toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});
+ const task=o=>`<div class="agenda-task"><span class="task-label">${ic(o.t=="w"?"reg":o.t=="f"?"fert":"collita",18)} <b>${esc(o.b.name)}</b><span class="mu"> · ${esc(o.x)}</span></span>${o.t=="h"?`<button class="b p" data-ag-h="${o.b.id}" data-ag-c="${o.ci}">Collit</button>`:`<button class="b" data-ag-t="${o.t}" data-ag-b="${o.b.id}">Fet</button>`}</div>`;
+ const dayHtml=Object.keys(groups).sort().map(d=>`<section class="agenda-day"><h3>${label(d)}</h3>${groups[d].map(task).join("")}</section>`).join("");
+ const todayN=all.filter(x=>x.d<=t).length,planting=plantNow();
+ m.innerHTML=`<div class="section-kicker">Planificació de l’hort</div><div class="row" style="align-items:flex-end"><div class="g1"><h2 style="font:500 27px var(--ser);margin:0">Agenda</h2><div class="mu">Tasques estimades a partir dels cultius, regs, adobs i clima guardat.</div></div><span class="tag">${items.length} tasques</span></div>
+ <div class="statline"><div class="statbox"><strong>${todayN}</strong><span>AVUI</span></div><div class="statbox"><strong>${all.filter(x=>x.d>t&&x.d<=add(t,6)).length}</strong><span>7 DIES</span></div><div class="statbox"><strong>${all.length}</strong><span>14 DIES</span></div></div>
+ <div class="agenda-switch" role="group" aria-label="Període de l’agenda"><button data-agmode="d" aria-pressed="${agendaMode=="d"}" class="${agendaMode=="d"?"on":""}">Avui</button><button data-agmode="w" aria-pressed="${agendaMode=="w"}" class="${agendaMode=="w"?"on":""}">7 dies</button><button data-agmode="14" aria-pressed="${agendaMode=="14"}" class="${agendaMode=="14"?"on":""}">14 dies</button></div>
+ <div class="card">${dayHtml||`<div class="mu">No hi ha tasques previstes en aquest període. Quan registris sembres, regs i actuacions, l’agenda s’anirà actualitzant.</div>`}</div>
+ <div class="row"><button class="b p g1" id="agExport">${ic("agenda",16)} Exporta al calendari (.ics)</button></div>
+ ${planting||""}`;
+ m.querySelectorAll("[data-agmode]").forEach(e=>e.onclick=()=>{agendaMode=e.dataset.agmode;render()});
+ m.querySelectorAll("[data-ag-t]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.agB);if(b)qlog(b,e.dataset.agT,e.dataset.agT=="w"?"Reg apuntat":"Adob apuntat")});
+ m.querySelectorAll("[data-ag-h]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.agH);if(b)harvestDone(b,+e.dataset.agC)});
+ const ex=$("#agExport");if(ex)ex.onclick=()=>exportAgenda(all);
+ m.querySelectorAll("[data-co2]").forEach(e=>e.onclick=()=>{cq="";copen=e.dataset.co2;tab="cat";render()});
+}
+/* ---- Sincronització anònima i recuperació amb codi ---- */
+const SYNC_KEY="hortcloudsession", RECOVERY_KEY="hortrecoverycode";
+function syncSession(){try{return JSON.parse(localStorage.getItem(SYNC_KEY)||"null")}catch(e){return null}}
+function syncStore(x){try{localStorage.setItem(SYNC_KEY,JSON.stringify(x))}catch(e){}}
+async function syncAuth(path,body){const r=await fetch(rurl(RSERV,"/auth/v1/"+path),{method:"POST",headers:Object.assign(rhead(RSERV),{"Content-Type":"application/json"}),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.message||j.error_description||"No s’ha pogut crear la sessió anònima");return j}
+/* Una sola petició de sessió a la vegada: el temps (XEMA) i la sincronització la demanen alhora. */
+let SYNCJOB=null;
+function syncEnsure(){if(!SYNCJOB)SYNCJOB=syncEnsure0().finally(()=>{SYNCJOB=null});return SYNCJOB}
+async function syncEnsure0(){let s=syncSession();if(s&&s.access_token)return syncToken();const j=await syncAuth("signup",{});if(!j.access_token||!j.user)throw new Error("Supabase no ha creat la sessió anònima. Comprova que els accessos anònims estiguin activats.");s={...j,expires_at:Date.now()+(j.expires_in||3600)*1000};syncStore(s);return s}
+async function syncToken(){let s=syncSession();if(!s||!s.access_token)throw new Error("No hi ha cap sessió disponible");if(s.expires_at&&Date.now()<s.expires_at-60000)return s;const j=await syncAuth("token?grant_type=refresh_token",{refresh_token:s.refresh_token});s={...j,expires_at:Date.now()+(j.expires_in||3600)*1000};syncStore(s);return s}
+async function syncFetch(path,opts={}){const s=await syncEnsure(),r=await fetch(rurl(RSERV,"/rest/v1/"+path),{...opts,headers:{...rhead(RSERV),Authorization:"Bearer "+s.access_token,"Content-Type":"application/json",...(opts.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(t.slice(0,220)||"Error de sincronització");return t?JSON.parse(t):null}
+function syncNewCode(){const a=new Uint8Array(24);crypto.getRandomValues(a);const h=Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");return h.match(/.{1,8}/g).join("-").toUpperCase()}
+function syncNormalizeCode(v){return String(v||"").replace(/[^0-9a-f]/gi,"").toLowerCase()}
+async function syncHash(v){const b=new TextEncoder().encode(syncNormalizeCode(v)),d=await crypto.subtle.digest("SHA-256",b);return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,"0")).join("")}
+async function syncUpload(){const s=await syncEnsure(),payload=await buildBackup();let code=localStorage.getItem(RECOVERY_KEY);if(!code){code=syncNewCode();localStorage.setItem(RECOVERY_KEY,code)}const recovery_hash=await syncHash(code);const row={user_id:s.user.id,payload,recovery_hash,updated_at:new Date().toISOString()};await syncFetch("garden_sync?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(row)});toast("Còpia sincronitzada al núvol")}
+/* Recuperació: primer la funció Edge «recover-garden»; si falla al servidor (error intern o no
+   desplegada), la funció SQL «recover_garden» (docs/server/recover-garden-rpc.sql). */
+async function syncRecoverFetch(hash){const s=await syncEnsure(),h={...rhead(RSERV),Authorization:"Bearer "+s.access_token,"Content-Type":"application/json"};
+ const post=async(path,body)=>{const r=await tfetch(rurl(RSERV,path),{method:"POST",headers:h,body:JSON.stringify(body)},30000);return{r,j:await r.json().catch(()=>null)}};
+ const down="No s’ha pogut connectar amb el núvol. Comprova la connexió i torna-ho a provar.";
+ let a=null;try{a=await post("/functions/v1/recover-garden",{recovery_hash:hash})}catch(e){}
+ if(a&&a.r.ok&&a.j&&a.j.payload)return a.j.payload;
+ if(a&&a.r.status<500&&a.j&&a.j.error)throw new Error(a.j.error);
+ let b;try{b=await post("/rest/v1/rpc/recover_garden",{p_hash:hash})}catch(e){throw new Error(down)}
+ if(b.r.ok&&b.j)return b.j;
+ if(b.j&&["P0002","22023","28000"].includes(b.j.code)&&b.j.message)throw new Error(b.j.message);/* respostes pròpies de la funció SQL (un codi inexistent arriba com a HTTP 500) */
+ if(b.r.status==404||b.r.status>=500)throw new Error("El servei de recuperació del núvol no funciona ara mateix. Les dades d’aquest dispositiu no s’han tocat.");
+ throw new Error((b.j&&b.j.message)||"No s’ha pogut recuperar l’hort")}
+async function syncRecover(code){const hash=await syncHash(code),payload=await syncRecoverFetch(hash);if(!backupOk(payload))throw new Error("La còpia recuperada no és vàlida");applyBackup(payload);await restoreBackupPhotos(payload);localStorage.setItem(RECOVERY_KEY,code);toast("Hort recuperat correctament")}
+function syncCard(){const code=localStorage.getItem(RECOVERY_KEY);return `<div class="card"><b>Sincronització entre dispositius</b><div class="mu">Puja el teu hort al núvol sense registrar-te ni facilitar cap dada personal. L’app crea una identitat anònima al dispositiu. La sincronització és manual.</div><div class="row"><button class="b p g1" id="sup">Puja aquest hort i les fotos</button></div>${code?`<div class="cr"><b>El teu codi de recuperació</b><div class="mu">Guarda’l fora del mòbil. El necessitaràs per recuperar l’hort si canvies de dispositiu o esborres les dades del navegador.</div><div class="code" style="font-size:15px;letter-spacing:1px;overflow-wrap:anywhere;font-weight:700">${esc(code)}</div><button class="b" id="scopy">Copia el codi</button></div>`:`<div class="mu">En fer la primera pujada es generarà un codi secret de recuperació. Desa’l en un lloc segur.</div>`}<div class="cr"><b>Recupera el teu hort en aquest dispositiu</b><label for="srcode">Codi de recuperació</label><input id="srcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enganxa aquí el teu codi" style="width:100%"><button class="b g1" id="srecover">Recupera del núvol</button></div><div class="mu" id="smsg" aria-live="polite"></div><div class="mu">El codi és l’única manera de demostrar que l’hort és teu des d’un altre dispositiu. Si el perds, no es podrà recuperar. No comparteixis el codi amb ningú.</div></div>`}
+function syncBind(){const msg=t=>{const e=$("#smsg");if(e)e.textContent=t};const up=$("#sup");if(up)up.onclick=async()=>{up.disabled=true;try{await syncUpload();rCfg()}catch(e){msg(e.message)}finally{const b=$("#sup");if(b)b.disabled=false}};const dn=$("#srecover");if(dn)dn.onclick=async()=>{const field=$("#srcode"),code=field&&field.value.trim();if(syncNormalizeCode(code).length!==48){msg("El codi ha de tenir 48 caràcters hexadecimals.");return}if(!confirm("La còpia del núvol substituirà totes les dades locals d’aquest dispositiu. Vols continuar?"))return;dn.disabled=true;try{await syncRecover(code);rCfg()}catch(e){msg(e.message)}finally{const b=$("#srecover");if(b)b.disabled=false}};const cp=$("#scopy");if(cp)cp.onclick=async()=>{const code=localStorage.getItem(RECOVERY_KEY)||"";try{await navigator.clipboard.writeText(code);toast("Codi copiat")}catch(e){prompt("Copia i desa aquest codi en un lloc segur",code)}}}
+
+function rCfg(){
+ m.innerHTML=`<div class="card"><b>Els meus horts</b><div class="mu" style="margin:4px 0 8px">Pots tenir diversos horts i canviar de l’un a l’altre tocant el nom de dalt de tot.</div><div class="row"><button class="b p" id="mg">Gestiona els horts</button><button class="b" id="mt">Com funciona l’app</button></div></div>
+ <div class="card"><b>Visibilitat</b><div class="mu" style="margin:4px 0 8px">Pensat per usar el mòbil al sol de ple dia: més contrast i lletra més gran. També el trobes al botó de dalt a la dreta.</div><div class="row"><button class="b${IDX.hc?" p":""}" id="hc2">${IDX.hc?"Alt contrast: activat":"Activa l’alt contrast"}</button></div></div>
+ ${radarCfgHtml()}
+ ${syncCard()}
+ <div class="card"><b>Font de dades meteorològiques</b><div class="mu" style="margin:4px 0 8px">La XEMA consulta observacions reals de l’estació més propera mitjançant una funció segura de servidor. Open-Meteo aporta la previsió i cobreix les dades que falten.</div><label for="wxsource">Servei meteorològic</label><select id="wxsource" style="width:100%;margin:6px 0 8px"><option value="openmeteo" ${wxPreference()==="openmeteo"?"selected":""}>Open-Meteo</option><option value="combined" ${wxPreference()==="combined"?"selected":""}>Combinat: XEMA + Open-Meteo</option><option value="xema" ${wxPreference()==="xema"?"selected":""}>XEMA per observacions + Open-Meteo per previsió</option></select><div class="mu" id="wxsourceinfo" aria-live="polite">${wxPreference()==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió."}</div></div>
+ <div class="card"><b>Dimensions de l’hort</b>
+ <div class="dimension-grid">
+  <div class="dimension-field"><label for="gw">Amplada (m)</label><input type="number" id="gw" step="0.5" min="1" max="200" value="${G().w}" inputmode="decimal"></div>
+  <div class="dimension-field"><label for="gh">Llargada (m)</label><input type="number" id="gh" step="0.5" min="1" max="200" value="${G().h}" inputmode="decimal"></div>
+ </div>
+ <div class="mu">Els bancals es mesuren en metres dins d’aquest espai. Si l’encongeixes, els bancals que hi sobrin s’ajusten.</div></div>
+ <div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p></div>
+ <div class="card"><b>Ubicació de l’hort</b><div class="mu">${S.loc?esc(S.loc.name)+" ("+S.loc.lat.toFixed(3)+", "+S.loc.lon.toFixed(3)+")":"Cap ubicació triada"}</div>
+ <div class="row"><input id="q" class="g1" placeholder="Nom del poble"><button class="b p" id="qs">Cerca</button></div>
+ <div class="row"><button class="b" id="gps">Usa la ubicació del mòbil</button></div>
+ <div id="gr">${geo.map((x,i)=>`<div class="hist"><span>${esc(x.name)}${x.admin1?", "+esc(x.admin1):""} (${esc(x.country||"")})</span><button class="b" data-gi="${i}">Tria</button></div>`).join("")}</div>
+ <div class="mu">La pluja ve d’Open-Meteo (gratuït, sense clau d’API).</div></div>
+ <div class="card"><b>Avisos i clima</b><div class="mu">Clima de la zona: ${S.clim?"carregat ("+S.clim.y[0]+"–"+S.clim.y[1]+")":S.loc?"pendent (cal connexió)":"tria primer la ubicació"}. Serveix per a les etapes (GDD), l’agenda i el calendari de plantació.</div><div class="row"><button class="b" id="nt">Activa els avisos</button><button class="b" id="cl">Actualitza el clima</button></div><div class="mu">Els avisos es mostren quan obres l’app; no hi ha servidor per enviar-los en segon pla.</div></div>
+ <div class="card"><b>Fotos dels cultius</b><div class="mu">Les fotos vénen de la Viquipèdia. Descarrega-les un cop amb connexió i després es veuran també sense internet.</div><div class="row"><button class="b" id="ph">Descarrega les fotos</button></div><div class="mu" id="pg"></div></div>
+ <div class="card"><b>Còpia de seguretat</b>
+ <div class="mu" style="margin:6px 0 10px">Les dades es desen al dispositiu. L’app conserva fins a 8 versions anteriors; també pots exportar tots els horts, registres i fotografies comprimides o sincronitzar-los al núvol sense crear un compte.</div><div class="row"><button class="b" id="uhist">Historial i recuperació</button></div>
+ ${IDX.bk?`<div class="mu">Última còpia: ${fmt(IDX.bk)} (${ago(IDX.bk)})</div>`:'<div class="v vw">Encara no has fet cap còpia.</div>'}
+ <div class="cr"><b>1. Desa una còpia</b><div class="mu">Es baixa un fitxer JSON amb tots els horts i les fotografies del diari (pot ocupar força espai).</div><div class="row"><button class="b p" id="ex">Desa una còpia al mòbil</button></div></div>
+ <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>`;
+ const gd=(k,id)=>$(id).onchange=e=>{const v=Math.max(1,Math.min(200,+e.target.value||G()[k]));G()[k]=v;
+  S.beds.forEach(b=>{b.w=Math.min(b.w,G().w);b.h=Math.min(b.h,G().h);b.x=sn(Math.max(0,Math.min(b.x,G().w-b.w)));b.y=sn(Math.max(0,Math.min(b.y,G().h-b.h)))});save();render()};
+ gd("w","#gw");gd("h","#gh");const uh=$("#uhist");if(uh)uh.onclick=openVersionHistory;syncBind();const wxs=$("#wxsource");if(wxs)wxs.onchange=()=>{setWxPreference(wxs.value);const info=$("#wxsourceinfo");if(info)info.textContent=wxs.value==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió.";if(S.loc)fetchWx();};
+ const pick=(name,lat,lon)=>{if(S.demo){alert("Aquest és l’hort demo i el temps és d’exemple. Crea el teu propi hort per triar-ne la ubicació.");return}S.loc={name,lat,lon};S.clim=null;S.tm={};geo=[];save();fetchWx();render()};
+ $("#qs").onclick=async()=>{const q=$("#q").value.trim();if(!q)return;
+  try{const j=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=ca&name="+encodeURIComponent(q))).json();geo=j.results||[];if(!geo.length)alert("No s’ha trobat cap lloc.")}catch(e){alert("No s’ha pogut cercar.")}rCfg()};
+ m.querySelectorAll("[data-gi]").forEach(e=>e.onclick=()=>{const x=geo[+e.dataset.gi];pick(x.name+(x.admin1?", "+x.admin1:""),x.latitude,x.longitude)});
+ $("#gps").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>pick("La meva ubicació",p.coords.latitude,p.coords.longitude),()=>alert("No s’ha pogut obtenir la ubicació.")):alert("Aquest navegador no ho permet.");
+ $("#mg").onclick=openGardens;$("#mt").onclick=()=>openTour(0);$("#hc2").onclick=()=>{toggleHc();rCfg()};radarBind();
+ $("#ex").onclick=doBackup;
+ $("#nt").onclick=async()=>{if(typeof Notification=="undefined"){alert("Aquest navegador no admet notificacions.");return}const r=await Notification.requestPermission();toast(r=="granted"?"Avisos activats":"Avisos no activats");if(r=="granted"){S.nd="";notify()}};
+ $("#cl").onclick=async()=>{S.clim=null;await fetchWx()};
+ $("#ph").onclick=async()=>{const bt=$("#ph"),say=t=>{const x=$("#pg");if(x)x.textContent=t};bt.disabled=true;let n=0,ok=0,offl=false;const todo=CN.filter(k=>k!="Altre"),tot=todo.length;
+  const work=async()=>{while(todo.length&&!offl){const k=todo.shift();if(INFO[k]&&INFO[k].no)delete INFO[k];const i=await getInfo(k);
+   if(i===null){offl=true;return}n++;say("Descarregant "+n+"/"+tot+"…");
+   if(i.img){ok++;try{await fetch(i.img,{mode:"cors"})}catch(e){}}}};
+  await Promise.all([1,2,3,4,5,6].map(work));
+  if(offl){say("Sense connexió. Torna-ho a provar més tard.");bt.disabled=false;return}
+  bt.disabled=false;say("Fet: "+ok+" fotos desades per a ús sense connexió.")};
+ $("#im").onclick=()=>$("#fi").click();
+ $("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();
+  r.onload=async()=>{let j;try{j=JSON.parse(r.result)}catch(x){}
+   if(!backupOk(j)){alert("Aquest fitxer no sembla una còpia del teu hort. Tria el fitxer que vas desar amb «Desa una còpia al mòbil».");return}
+   if(!confirm("Això substituirà TOTES les dades que hi ha ara a l’app per les del fitxer. Vols continuar?"))return;
+   applyBackup(j);await restoreBackupPhotos(j);toast("Còpia recuperada")};
+  r.readAsText(f)}}
+
+/* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */
+let INFO={},cq="",copen=null;try{INFO=JSON.parse(localStorage.getItem("hortinfo")||"{}")}catch(e){}
+let infoT=null;const saveInfo=()=>{if(infoT)return;infoT=setTimeout(()=>{infoT=null;try{localStorage.setItem("hortinfo",JSON.stringify(INFO))}catch(e){}},400)};
+const nz=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+async function getInfo(n){const i=INFO[n];if(i&&(i.img||i.no))return i;
+ for(const t of[CROPS[n][5],n]){if(!t)continue;
+  try{const r=await fetch("https://ca.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));
+   if(!r.ok)continue;const j=await r.json();if(j.type=="disambiguation"||!j.thumbnail)continue;
+   INFO[n]={img:j.thumbnail.source,url:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||""};saveInfo();return INFO[n]}
+  catch(e){return null}}
+ INFO[n]={no:1};saveInfo();return INFO[n]}
+function phImg(e,i){e.innerHTML=`<img src="${esc(i.img)}" alt="" crossorigin="anonymous" loading="lazy" onerror="this.parentNode.innerHTML=this.parentNode.dataset.em">`}
+function fillPh(root){root.querySelectorAll("[data-ph]").forEach(e=>{const n=e.dataset.ph,i=INFO[n];
+ if(i&&i.img){phImg(e,i);return}if(i&&i.no)return;
+ getInfo(n).then(x=>{if(x&&x.img&&e.isConnected)phImg(e,x)})})}
+function cropCard(n){const c=CROPS[n],i=INFO[n]||{};
+ return `<div class="cr" style="cursor:pointer"><div class="row" style="flex-wrap:nowrap"><div class="ph" data-ph="${esc(n)}" data-em="${esc(ico(n,36))}">${ico(n,48)}</div><div class="g1"><b>${esc(n)}</b>${c[5]?`<div class="mu"><i>${esc(c[5])}</i></div>`:""}<div class="mu">${esc(c[3]||"")}</div>${dem(n)===null?"":`<div class="mu">Efecte al sòl: ${DL[dem(n)]}</div>`}${marc(n)}${herbInfo(n)}<div class="mu">${ic("collita",16)} Collita: ${days({crop:n}).join("–")} dies des de la sembra${c[1]>=365?" (cultiu de diversos anys)":""}${days({crop:n}).join()!=days({crop:n,m:"p"}).join()?"<br>Amb plàntula: "+days({crop:n,m:"p"}).join("–")+" dies":""}</div></div></div><div>${esc(c[4])}</div><div class="row"><button class="b p" type="button" data-plantcrop="${esc(n)}">${ic("plus",15)} Afegeix a un bancal</button></div>${plantCal(n)}${i.url?`<div class="mu"><a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--ac)">Més informació a la Viquipèdia</a></div>`:""}</div>`}
+function openPlantCrop(n){if(!S.beds.length){toast("Primer crea un bancal a la secció Hort.");return}
+ const opts=S.beds.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">${ico(n,20)} ${esc(n)}</b><button class="b" id="pcx" aria-label="Tanca">${ic("x",16)}</button></div><p class="mu">A quin bancal vols afegir aquest cultiu?</p><label for="pcb">Bancal</label><select id="pcb" style="width:100%;margin:5px 0 12px">${opts}</select><label for="pcm">Origen</label><select id="pcm" style="width:100%;margin:5px 0 12px"><option value="s">Llavor (sembra)</option><option value="p">Plàntula (trasplantament)</option></select><label for="pcd">Data</label><input id="pcd" type="date" value="${today()}" style="width:100%;margin:5px 0 12px"><div class="row"><button class="b g1" id="pcwant">Vull plantar</button><button class="b p g1" id="pcadd">Ja plantat</button></div>`);
+ o.querySelector("#pcx").onclick=closeOv;
+ const add=(planted)=>{const b=S.beds.find(x=>x.id==o.querySelector("#pcb").value);if(!b)return;if((b.crops||[]).some(c=>c.crop==n)&&!confirm("Aquest cultiu ja és al bancal. Vols afegir-ne un altre?"))return;b.crops=b.crops||[];b.crops.push({crop:n,m:o.querySelector("#pcm").value,sown:planted?(o.querySelector("#pcd").value||today()):""});save();sel=b.id;tab="map";hv="c";sec="cu";goSheet=true;closeOv();render();toast(planted?n+" afegit al bancal":"Cultiu afegit a la llista de pendents")};
+ o.querySelector("#pcwant").onclick=()=>add(false);o.querySelector("#pcadd").onclick=()=>add(true)}
+const SIDX=new Map();
+function rCat(){
+ m.innerHTML=`<div class="section-kicker">Catàleg · ${CN.length-1} cultius</div><div class="row"><input id="cs" class="g1" type="search" aria-label="Cerca cultius" placeholder="Cerca per nom, descripció o família…" value="${esc(cq)}"></div><div class="row"><button class="b${csort=="a"?" p":""}" data-so="a">A–Z</button><button class="b${csort=="f"?" p":""}" data-so="f">Per família</button><button class="b${csort=="v"?" p":""}" data-so="v">Varietats locals</button></div>${csort=="v"?"":`<div class="chips">${[["t","Tots"],["h","Hortalisses"],["a","Aromàtiques i medicinals"],["m","Al meu hort"],["p","Perennes"]].map(([k,l])=>`<button class="chip${cfil==k?" on":""}" data-fl="${k}">${l}</button>`).join("")}</div>`}<div id="cl" aria-live="polite"></div>`;
+ const it=n=>n==copen?cropCard(n):`<div class="hist" data-co="${esc(n)}" style="cursor:pointer;padding:8px 0"><span>${ico(n,18)} ${esc(n)}</span><span class="mu">${esc(csort=="f"?"":(CROPS[n][3]||""))}</span></div>`;
+ const mine=new Set(S.beds.flatMap(b=>(b.crops||[]).map(c=>c.crop)));
+ const draw=()=>{const q0=nz(cq),l=CN.filter(n=>{if(n=="Altre")return false;let sx=SIDX.get(n);if(sx===undefined){sx=nz(n+" "+(ALS[n]||"")+" "+(CROPS[n][3]||"")+" "+(CROPS[n][4]||"")+" "+(HX[n]?.[1]||""));SIDX.set(n,sx)}const searchable=sx.includes(q0);const typeOk=cfil=="t"||(cfil=="a"&&!!HX[n])||(cfil=="h"&&!HX[n])||(cfil=="m"&&mine.has(n))||(cfil=="p"&&CROPS[n][1]>=365);return searchable&&typeOk}),cl=$("#cl");if(csort=="v"){cl.innerHTML=varsHtml();bindVars(cl);return}let h=`<div class="filter-count">${l.length} resultats${cfil=="m"?" · cultius presents als teus bancals":cfil=="p"?" · cultius perennes":""}</div>`;
+  if(csort=="f"){const g={};l.forEach(n=>{const f=CROPS[n][3]||"Altres";(g[f]=g[f]||[]).push(n)});
+   h=Object.keys(g).sort((a,b)=>a.localeCompare(b,"ca")).map(f=>`<div style="margin-top:10px;font-family:var(--ser);font-size:16px;font-weight:600">${esc(f)} <span class="mu">(${g[f].length})</span></div>`+g[f].map(it).join("")).join("")}
+  else h=l.map(it).join("");
+  if(!l.length)h+='<div class="mu">Cap resultat. Prova una altra cerca o canvia el filtre.</div>';cl.innerHTML=h;
+  cl.querySelectorAll("[data-co]").forEach(e=>e.onclick=()=>{copen=e.dataset.co;draw()});
+  cl.querySelectorAll("[data-plantcrop]").forEach(e=>e.onclick=()=>openPlantCrop(e.dataset.plantcrop));
+  const o=cl.querySelector(".cr");if(o){o.onclick=ev=>{if(ev.target.tagName!="A"&&!ev.target.closest("button")){copen=null;draw()}};if(!cq)o.scrollIntoView({block:"center"})}
+  fillPh(cl)};
+ m.querySelectorAll("[data-so]").forEach(e=>e.onclick=()=>{csort=e.dataset.so;rCat()});
+ m.querySelectorAll("[data-fl]").forEach(e=>e.onclick=()=>{cfil=e.dataset.fl;rCat()});
+ $("#cs").oninput=e=>{cq=e.target.value;draw()};draw()}
+
+/* ---- Interacció del croquis ---- */
+function wireMap(){
+ const g=G(),s=SC();
+ m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;render()});
+ $("#add").onclick=()=>{const k=uid(),L=S.beds[S.beds.length-1],gap=.4;let w,h,x,y;
+  if(L){w=L.w;h=L.h;y=L.y;x=sn(L.x+L.w+gap);if(x+w>g.w+1e-6){x=sn(Math.min(...S.beds.map(b=>b.x)));y=sn(L.y+L.h+gap)}}
+  else{w=Math.min(1.2,g.w);h=Math.min(3,g.h);x=.5;y=.5}
+  y=sn(Math.max(0,Math.min(g.h-h,y)));x=sn(Math.max(0,Math.min(g.w-w,x)));
+  S.beds.push({id:k,name:"Bancal "+(S.beds.length+1),x,y,w,h,crops:[],log:[]});sel=k;sec="cu";goSheet=true;save();render()};
+ $("#ed").onclick=()=>{edit=!edit;render()};
+ $("#gl").onclick=e=>{e.preventDefault();tab="cfg";render()};
+ $("#wall").onclick=()=>{const l=S.beds.filter(b=>(b.crops||[]).some(c=>c.sown));
+  if(!l.length){toast("Cap bancal amb cultius sembrats");return}
+  logMany(l.map(b=>b.id),"w")};
+ m.querySelectorAll("#sv g").forEach(e=>{
+  e.onclick=()=>{if(!edit){sel=e.dataset.id;goSheet=false;m.querySelectorAll("#sv g").forEach(g=>{const r=g.querySelector("rect"),bad=g.dataset.bad==="1",active=g.dataset.id===sel;if(r){r.setAttribute("stroke",bad?"var(--er)":active?"var(--ac)":"var(--mu)");r.setAttribute("stroke-width",bad||active?"2.4":".8")}});const b=S.beds.find(x=>x.id===sel),old=$("#bs");if(b){if(old)old.outerHTML=sheet(b);else m.insertAdjacentHTML("beforeend",sheet(b));wireMap()}}};
+  e.onpointerdown=ev=>{if(!edit)return;const b=S.beds.find(x=>x.id==e.dataset.id),sv=$("#sv"),pt=sv.createSVGPoint();
+  const at=v=>{pt.x=v.clientX;pt.y=v.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+  const p0=at(ev),cr=ev.target.dataset?ev.target.dataset.cr:undefined;let mv=false;e.setPointerCapture(ev.pointerId);
+  if(cr!==undefined&&cr!==""){const c=b.crops[+cr],tg=ev.target,X=b.x*s,Y=b.y*s,W=b.w*s,Hh=b.h*s;
+   e.onpointermove=v=>{const p=at(v),dx=p.x-p0.x,dy=p.y-p0.y;if(Math.abs(dx)+Math.abs(dy)>3)mv=true;if(mv)tg.setAttribute("transform","translate("+dx+" "+dy+")")};
+   e.onpointerup=v=>{e.onpointermove=e.onpointerup=null;if(mv){const p=at(v);c.fx=Math.max(.1,Math.min(.9,(p.x-X)/W));c.fy=Math.max(.1,Math.min(.9,(p.y-Y)/Hh));save()}sel=b.id;render()};return}
+  const ox=b.x,oy=b.y;
+  e.onpointermove=v=>{const p=at(v),dx=p.x-p0.x,dy=p.y-p0.y;if(Math.abs(dx)+Math.abs(dy)>4)mv=true;if(!mv)return;
+   b.x=sn(Math.max(0,Math.min(g.w-b.w,ox+dx/s)));b.y=sn(Math.max(0,Math.min(g.h-b.h,oy+dy/s)));
+   e.setAttribute("transform","translate("+(b.x-ox)*s+" "+(b.y-oy)*s+")")};
+  e.onpointerup=()=>{e.onpointermove=e.onpointerup=null;if(mv)save();sel=b.id;render()}}});
+ const b=S.beds.find(x=>x.id==sel);if(!b)return;
+ const setSec=x=>{sec=x;m.querySelectorAll("[data-sc]").forEach(e=>e.hidden=e.dataset.sc!=x);m.querySelectorAll("[data-sg]").forEach(e=>e.classList.toggle("on",e.dataset.sg==x))};
+ m.querySelectorAll("[data-sg]").forEach(e=>e.onclick=()=>setSec(e.dataset.sg));
+ m.querySelectorAll("[data-qa]").forEach(e=>e.onclick=()=>{const q=e.dataset.qa;if(q=="t"){setSec("ce");const pp=$("#pp");if(pp){pp.scrollIntoView({block:"center"});pp.focus()}return}qlog(b,q,q=="w"?"Reg apuntat":"Adob apuntat")});
+ const fin=x=>{const f=x.files&&x.files[0];x.value="";if(f)fotoDialog(b,f)};
+ const ffc=$("#ffc");if(ffc){ffc.onchange=()=>fin(ffc);$("#ffg").onchange=()=>fin($("#ffg"));$("#fcam").onclick=()=>ffc.click();$("#fgal").onclick=()=>$("#ffg").click();loadFotos(b)}
+ const dgb=$("#dg");if(dgb)dgb.onclick=()=>openDiag(b);
+ $("#gv").onclick=()=>{hv="g";gsel=b.id;gact=null;gpanel=null;render();window.scrollTo(0,0)};
+ $("#up").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+ const ia=$("#ia");if(ia)ia.onclick=()=>{b.crops.forEach(c=>{delete c.fx;delete c.fy});save();render()};
+ const pp=$("#pp");if(pp){const upd=()=>{$("#pr").innerHTML=pestRec(pp.value,+$("#pi").value)};pp.onchange=upd;$("#pi").onchange=upd}
+ $("#so").onclick=()=>{csort=csort=="f"?"a":"f";render()};
+ $("#nm").onchange=e=>{b.name=e.target.value;save();render()};
+ $("#bw").onchange=e=>{b.w=Math.max(0.2,Math.min(g.w,sn(+e.target.value||b.w)));b.x=sn(Math.min(b.x,g.w-b.w));save();render()};
+ $("#bh").onchange=e=>{b.h=Math.max(0.2,Math.min(g.h,sn(+e.target.value||b.h)));b.y=sn(Math.min(b.y,g.h-b.h));save();render()};
+ $("#cr").onchange=e=>{const c=e.target.value;$("#addrow").hidden=!c;
+  $("#pv").innerHTML=c?`<div class="mu">${ico(c,18)} ${esc(CROPS[c][4]||"")}</div>`+dline(c)+(b.crops.length?compat(pairs(b.crops.map(x=>x.crop).concat(c),c),"Amb el que ja hi ha: "):'<div class="mu">Primer cultiu del bancal.</div>')+rotPrev(b,c):""};
+ m.querySelectorAll("[data-ad]").forEach(e=>e.onclick=()=>{const c=$("#cr").value;if(!c)return;
+  b.crops.push({crop:c,m:$("#md").value=="p"?"p":"s",sown:e.dataset.ad=="1"?($("#sd").value||today()):""});save();render()});
+ m.querySelectorAll("[data-hr]").forEach(e=>e.onclick=()=>harvestDone(b,+e.dataset.hr));
+ m.querySelectorAll("[data-cd]").forEach(e=>e.onclick=()=>{const i=+e.dataset.cd,c=b.crops[i];if(!c||!confirmCropRemoval(b,c,"Vols retirar "+c.crop+" del bancal?"))return;const n=cropGridCount(b,c);rmCrop(b,i);save();render();if(n)toast(n+" quadres alliberats al croquis")});
+ m.querySelectorAll("[data-ci]").forEach(e=>e.onclick=()=>{cq="";copen=e.dataset.ci;tab="cat";render()});
+ m.querySelectorAll("[data-cm]").forEach(e=>e.onchange=()=>{b.crops[+e.dataset.cm].m=e.value=="p"?"p":"s";save();render()});
+ m.querySelectorAll("[data-cp]").forEach(e=>e.onclick=()=>{b.crops[+e.dataset.cp].sown=today();save();render()});
+ m.querySelectorAll("[data-cs]").forEach(e=>e.onchange=()=>{b.crops[+e.dataset.cs].sown=e.value;save();render()});
+ m.querySelectorAll("[data-cy]").forEach(e=>e.onchange=()=>{b.crops[+e.dataset.cy].days=e.value;save();render()});
+ m.querySelectorAll("[data-lg]").forEach(e=>e.onclick=()=>{const t=e.dataset.lg,pe=(t=="t"&&$("#pp")&&$("#pp").value!=="")?{p:PESTS[+$("#pp").value].n,i:+$("#pi").value}:null;(b.log=b.log||[]).push({k:uid(),t,d:$("#ld").value||today(),n:(t=="t"||t=="f")?$("#tn").value:"",...(t=="t"&&$("#pp").value!==""?{p:PESTS[+$("#pp").value].n,i:+$("#pi").value}:{})});save();render();if(pe)radarOffer("plaga",{pest:pe.p,sev:pe.i,crop:radarCropFor(b,pe.p)})});
+ m.querySelectorAll("[data-rm]").forEach(e=>e.onclick=()=>{b.log=b.log.filter(x=>x.k!=e.dataset.rm);save();render()});
+ const hm=$("#hmore");if(hm)hm.onclick=()=>{HALL=b.id;render()};
+ $("#del").onclick=()=>{if(confirm("Eliminar "+b.name+"?")){fPurge(x=>x.g==IDX.cur&&x.b==b.id);S.beds=S.beds.filter(x=>x!=b);sel=null;save();render()}}}
+document.querySelectorAll("nav button").forEach(e=>e.onclick=()=>{tab=e.dataset.t;if(tab=="cat")copen=null;render()});
+$("#fabQuick").onclick=openQuick;
+load();render();$("#gsw").onclick=openGardens;$("#hcb").onclick=toggleHc;applyHc();updHead();if(!IDX.seen&&IDX.cur=="demo")setTimeout(()=>openTour(0),500);
+if(S.loc&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx();setTimeout(notify,1500);

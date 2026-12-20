@@ -2,9 +2,6 @@
 
 App personal per al mòbil per gestionar l’hort: croquis dels bancals, cultius, regs, tractaments, pluja i collites. Funciona com una app instal·lable (PWA) i, un cop carregada, també **sense connexió**.
 
-- **Repositori Android:** https://github.com/fcoca/hort-apk
-- **Identificador Android:** `cat.elmeuhort.app`
-
 ## Què fa
 
 - **Croquis a escala:** dibuixa els bancals dins de l’hort, amb les dimensions en metres. S’arrosseguen per moure’ls i es poden canviar de mida.
@@ -20,7 +17,7 @@ App personal per al mòbil per gestionar l’hort: croquis dels bancals, cultius
 - **Planificador per quadres:** cada bancal es veu des de dalt amb com a màxim 3 quadres d’amplada, amb la vista «Tot el bancal» o «Detall»; hi assignes cultius i l’app calcula les plantes que hi caben amb el marc de plantació.
 - **Collites:** calcula automàticament quan collir cada cultiu a partir de la data de sembra.
 - **Regs i tractaments:** historial per bancal, botó "Regar tot" i avís 💧! quan un bancal necessita aigua.
-- **Pluja:** consulta automàtica de la pluja i la previsió (Open-Meteo), amb opció d’anotar-la a mà. Opcionalment pots activar una **estació XEMA** del Meteocat, que substitueix la pluja i les temperatures per les mesures reals quan hi ha prou lectures.
+- **Pluja:** consulta automàtica de la pluja i la previsió (Open-Meteo), amb opció d’anotar-la a mà.
 - **Rotació de cultius:** guarda els cultius retirats i avisa si repeteixes família botànica.
 - **Catàleg de cultius:** foto, definició, nom científic, família i dies fins a la collita.
 - **Etapa de creixement (GDD):** calcula en quina etapa és cada cultiu a partir de la temperatura acumulada des de la sembra o el trasplantament.
@@ -28,9 +25,21 @@ App personal per al mòbil per gestionar l’hort: croquis dels bancals, cultius
 - **Alertes:** calor extrema, gelada, pluja forta, risc d’espigolament i moment òptim de collita.
 - **Període ideal de plantació:** calendari anual per a cada cultiu, calculat per a la teva ubicació.
 - **Plagues i rotació:** tractament ecològic recomanat segons la plaga i la intensitat, i valoració de la rotació amb criteri regeneratiu.
-- **Radar comunitari (opcional i anònim):** pots avisar de plagues i de primeres collites per comarca i veure què passa a la teva zona. Sempre et demana confirmació abans d’enviar res i no s’hi envia el nom, la ubicació exacta ni fotos. Només es mostren les plagues amb 3 avisos o més. L’hort demo no hi participa.
-- **Incidències i mapa:** apunta les plagues i problemes que detectes (títol, plaga, cultiu, descripció, enllaç de foto i ubicació) i consulta’ls en un mapa. Només les veus tu. Tot es fa des de l’app: no cal anar a cap altre lloc ni crear cap compte.
-- **Còpia de seguretat:** exportació i importació de totes les dades dels horts en un fitxer JSON. Les fotos i les incidències no hi van incloses.
+- **Còpia de seguretat:** exportació i importació de totes les dades en un fitxer JSON.
+
+## Millores UX (fase 3)
+
+La fase 3 manté l’estètica botànica —colors terra, verds i tipografia editorial— i hi incorpora una jerarquia més contemporània, controls més clars i més espai visual.
+
+- **Avui:** centre de comandament amb accés directe a tasques, alertes i bancals. Les alertes tenen sempre un espai propi, també quan no n’hi ha cap d’activa.
+- **Hort:** croquis i dades de bancals preservats, amb llegenda visual diferenciada per bancals en collita, en creixement i lliures.
+- **Cultius:** es pot afegir un cultiu directament des de la seva fitxa, triant bancal, origen (llavor o plàntula) i data, o deixar-lo com a pendent de plantar.
+- **Accions ràpides:** botó persistent per registrar reg, adob, tractament o collita des de qualsevol secció.
+- **Agenda:** secció pròpia a la navegació amb filtres d’avui, 7 dies i 14 dies, registre de tasques completades i exportació `.ics`.
+- **Accessibilitat:** navegació identificada, focus visible, àrees tàctils àmplies i estat anunciat per a tecnologies d’assistència.
+- **Còpies de seguretat:** es conserva el mecanisme de recordatori existent i l’exportació/importació JSON.
+
+La memòria cau del service worker s’ha incrementat a `hort-v8` perquè els dispositius descarreguin la nova interfície. Es mantenen les claus de `localStorage`, el format de còpia de seguretat, el manifest PWA i el funcionament offline.
 
 ## Instal·lació al mòbil
 
@@ -39,44 +48,100 @@ App personal per al mòbil per gestionar l’hort: croquis dels bancals, cultius
 
 ## Dades i privadesa
 
-Els horts, els cultius, les fotos i la resta de dades es guarden **només al navegador del mòbil**. Fes còpies de tant en tant a **Configuració → Còpia de seguretat → Desa una còpia al mòbil**.
-
-Només hi ha dues funcions que fan servir un servidor (Supabase), totes dues opcionals i sempre amb confirmació prèvia:
-
-- **Radar comunitari:** avisos anònims, sense compte. S’envia el tipus d’avís, la plaga o el cultiu, la intensitat, la comarca i la data. Un cop enviat, un avís no es pot esborrar perquè és anònim.
-- **Incidències:** es creen en un **compte anònim** (sense nom ni correu) i es desen amb les coordenades que triïs. Només el teu compte pot veure-les i esborrar-les. Si esborres les dades del navegador, perds l’accés a les incidències anteriors.
-
-En obrir el mapa es descarreguen la llibreria Leaflet i les peces d’[OpenStreetMap](https://www.openstreetmap.org/copyright), de manera que el seu servidor veu la teva adreça IP. La resta de l’app funciona sense connexió un cop carregada.
-
-## Configuració del servidor (per a qui publica l’app)
-
-Això només ho fa qui publica l’app, una sola vegada. Les persones que la fan servir no han de tocar res d’això.
-
-1. Crea un projecte a [Supabase](https://supabase.com) i posa’n la URL i la clau pública (publishable) a la constant `RSERV` d’`index.html`. **No hi posis mai una clau `service_role`.**
-2. **Radar:** segueix les passes de `RADAR.md` i executa `radar-supabase.sql`.
-3. **Incidències:** executa `incidencies-supabase.sql` i activa **Authentication → Sign In / Providers → Allow anonymous sign-ins**. La taula té RLS activat: cada usuari només accedeix a les seves files.
-
-La clau pública és visible al codi; la seguretat depèn de les polítiques RLS dels fitxers SQL.
+Per defecte, les dades es guarden **al navegador del dispositiu** i l’app funciona sense compte. També pots sincronitzar-les manualment amb Supabase mitjançant una identitat anònima, sense registre ni dades personals; per recuperar-les en un altre dispositiu necessites el codi secret.
 
 ## Fitxers
 
 | Fitxer | Funció |
 |---|---|
-| `index.html` | L’app completa |
-| `sw.js` | Permet l’ús sense connexió |
+| `index.html` | Pàgina de l’app (esquelet, tipografies i enllaços) |
+| `app.js` | Tota la lògica de l’app |
+| `app.css` | Els estils |
+| `sw.js` | Permet l’ús sense connexió a la versió web (l’APK no el fa servir) |
 | `manifest.json` | Dades per instal·lar-la com a app |
-| `RADAR.md` | Guia per posar en marxa el radar comunitari |
-| `radar-supabase.sql` | Taula, polítiques i funció del radar |
-| `incidencies-supabase.sql` | Taula `incidencies` amb RLS |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-180.png` | Icones de l’app |
+| `capacitor.config.json` | Configuració de l’app Android (porta l’app dins, sense web externa) |
+| `RADAR.md`, `radar-supabase.sql` | Guia i SQL del radar comunitari |
+| `sync-supabase.sql`, `recover-garden-rpc.sql` | Sincronització anònima i recuperació amb codi |
+| `incidencies-supabase.sql` | Taula d’incidències pròpies, amb RLS |
+
+## Incidències i mapa
+
+A **Cel** hi ha la targeta **Les meves incidències**: apunta les plagues i problemes (títol, plaga, cultiu, descripció, enllaç de foto i ubicació) i consulta’ls en un mapa. Només les veus tu: la taula té RLS i cada fila queda lligada a la teva identitat anònima, la mateixa que fa servir la sincronització. En obrir el mapa es descarreguen Leaflet i les peces d’[OpenStreetMap](https://www.openstreetmap.org/copyright), de manera que el seu servidor veu la teva adreça IP. Cada incidència té un botó per esborrar-la. Per posar-ho en marxa cal executar `incidencies-supabase.sql` i tenir activats els accessos anònims a Supabase.
 
 ## Crèdits
 
 - Previsió, pluja i clima històric: [Open-Meteo](https://open-meteo.com)
-- Estació meteorològica opcional: [XEMA, Meteocat](https://www.meteo.cat) (dades obertes de la Generalitat de Catalunya)
 - Fotos dels cultius: [Viquipèdia](https://ca.wikipedia.org)
-- Mapa: [Leaflet](https://leafletjs.com) i © [col·laboradors d’OpenStreetMap](https://www.openstreetmap.org/copyright)
-- Servidor del radar i de les incidències: [Supabase](https://supabase.com)
+
+## Fase 4 — Protecció, assistent i sincronització
+
+### 4A · Quadern i protecció de dades
+- L'app desa automàticament fins a 8 versions anteriors de cada hort al mateix dispositiu. Es poden consultar i recuperar des de **Configuració → Còpia de seguretat → Historial i recuperació**.
+- Les còpies JSON són ara de versió 4 i inclouen tots els horts, els registres i les fotografies comprimides del diari fotogràfic (IndexedDB). Les còpies anteriors de versió 3 continuen sent importables.
+- La recuperació d'una còpia completa restaura també les fotografies. Les versions automàtiques són locals i no substitueixen una còpia externa.
+
+### 4B · Assistent agronòmic
+- A la pantalla **Avui** hi ha un assistent que resumeix avisos meteorològics, necessitat de revisar el reg, associacions desfavorables, collites segons GDD i mancances de dades climàtiques.
+- Les pistes són orientatives i depenen de les dades que s'hagin registrat. No són un diagnòstic fitosanitari ni substitueixen l'observació directa de les plantes.
+
+### 4C · Sincronització anònima entre dispositius (fase 5)
+- No cal crear cap compte, introduir correu ni contrasenya. En prémer la pujada, l’app crea una identitat anònima de Supabase al dispositiu.
+- La primera pujada genera un codi secret de recuperació. Cal desar-lo fora del mòbil; serveix per traslladar l’hort a un altre dispositiu o navegador.
+- En el dispositiu nou, es crea una identitat anònima i s’introdueix el codi. La funció `recover-garden` valida la sessió i el hash del codi i transfereix la còpia a la nova identitat.
+- El codi no es desa en clar al servidor: només s’hi desa el seu hash SHA-256. El codi té 192 bits d’entropia i s’ha de tractar com una clau privada.
+- La recuperació substitueix les dades locals i transfereix la còpia remota a la identitat anònima del dispositiu nou. Es manté el mateix codi perquè es pugui tornar a traslladar l’hort.
+- La sincronització és manual i no fusiona canvis. Les fotografies formen part del JSON de còpia i estan subjectes al límit de mida del registre.
+
+**Configuració de Supabase abans de publicar:**
+1. A Authentication → Sign In / Providers, activa **Allow anonymous sign-ins**.
+2. Executa `sync-supabase.sql` al SQL Editor (actualitza la taula existent sense esborrar dades).
+3. Desplega la funció Edge `recover-garden` amb verificació JWT activada. Aquesta versió ja s’ha desplegat al projecte Supabase associat a l’app.
+
+**Important:** si l’usuari perd el codi, esborra les dades del navegador abans de guardar-lo o canvia de dispositiu sense tenir-lo, no hi ha cap mecanisme per identificar-lo ni recuperar-ne la còpia. Recomana guardar-lo en un gestor de contrasenyes o en una còpia impresa segura.
+
+El service worker passa a `hort-v10` per forçar la descàrrega de la nova versió. Es mantenen les claus de dades locals (`hort2g:` i `hortidx`), l’estructura dels horts i la compatibilitat PWA.
+
+
+## Actualització — retirada de cultius i croquis
+
+- En retirar un cultiu perquè ha mort o perquè ja no es manté al bancal, l'app informa de quants quadres del croquis hi ha assignats.
+- Si confirmes la retirada, aquests quadres s'alliberen automàticament i el croquis queda sincronitzat amb els cultius actius.
+- En marcar una collita com a última, es demana la mateixa confirmació abans de retirar la planta.
+- Una collita normal (quan la planta continua viva) no modifica el croquis.
+- La memòria cau PWA s'ha actualitzat a `hort-v11`.
+
+## Fase 6 — preparació de fonts meteorològiques (XEMA + Open-Meteo)
+
+A Configuració > Font de dades meteorològiques es pot desar la preferència entre Open-Meteo, mode combinat o només XEMA. En aquesta entrega, Open-Meteo continua sent la font operativa; les opcions XEMA queden preparades però marcades com a pendents d'activació fins que es configuri la clau API del Meteocat al servidor.
+
+**Seguretat de la clau:** no s'ha d'introduir ni desar al navegador, al localStorage ni al codi JavaScript. Quan es rebi, s'ha de configurar a Supabase Dashboard > Edge Functions > Secrets amb el nom `METEOCAT_API_KEY`. La integració final haurà de consultar Meteocat des d'una Edge Function, amb autenticació de l'usuari, memòria cau i límits de consulta; el navegador només rebrà les dades meteorològiques ja processades. No s'ha desplegat encara cap proxy XEMA ni s'ha fet cap petició autenticada perquè la clau encara no està disponible.
+
+La preferència de font es desa localment per dispositiu i no modifica les dades històriques de pluja ni els registres de l'hort.
+
+
+## Fase 6 — preparació de fonts meteorològiques (XEMA + Open-Meteo)
+
+A Configuració > Font de dades meteorològiques es pot desar la preferència entre Open-Meteo, mode combinat o només XEMA. En aquesta entrega, Open-Meteo continua sent la font operativa; les opcions XEMA queden preparades però marcades com a pendents d'activació fins que es configuri la clau API del Meteocat al servidor.
+
+**Seguretat de la clau:** no s'ha d'introduir ni desar al navegador, al localStorage ni al codi JavaScript. Quan es rebi, s'ha de configurar a Supabase Dashboard > Edge Function Secrets amb el nom `METEOCAT_API_KEY`. La integració final haurà de consultar Meteocat des d'una Edge Function, amb autenticació de l'usuari, memòria cau i límits de consulta; el navegador només rebrà les dades meteorològiques ja processades. No s'ha desplegat encara cap proxy XEMA ni s'ha fet cap petició autenticada perquè la clau encara no està disponible.
+
+La preferència de font es desa localment per dispositiu i no modifica les dades històriques de pluja ni els registres de l'hort.
+
+
+## Fase 6 — Integració meteorològica XEMA + Open-Meteo
+
+- La PWA manté Open-Meteo per a la previsió, la pluja diària i com a font alternativa.
+- S'ha desplegat a Supabase la Edge Function `meteocat-xema`, amb verificació JWT activada. La clau de Meteocat s'utilitza exclusivament al servidor i no forma part del JavaScript de la PWA.
+- La funció consulta les estacions XEMA operatives, selecciona la més propera a les coordenades de l'hort i obté les últimes observacions disponibles de temperatura, humitat relativa, precipitació i velocitat del vent, segons les variables que ofereixi l'estació.
+- La funció manté una memòria cau en memòria de 10 minuts per reduir consultes repetides. La disponibilitat d'aquesta memòria cau depèn de la instància Edge activa.
+- A **Configuració → Font de dades meteorològiques** es pot triar Open-Meteo o el mode combinat. En mode XEMA, les observacions són de Meteocat i la previsió continua sent d'Open-Meteo, perquè la XEMA és una xarxa d'observació, no una font de previsió.
+- Si no hi ha estació propera, la consulta falla o no hi ha dades, l'app conserva Open-Meteo i mostra l'avís corresponent.
+- La funció exigeix una sessió Supabase vàlida. L'accés anònim de Supabase ha d'estar activat perquè l'app pugui obtenir-la sense que l'usuari es registri.
+
+**Nota de credencials:** la clau s'ha incorporat al codi de la funció Edge del projecte Supabase, mai al codi client. Això evita exposar-la als usuaris de la PWA, però els membres amb permisos per consultar el codi de les funcions del projecte poden veure-la. Per a una gestió de credencials més estricta, cal traslladar-la a `METEOCAT_API_KEY` dins de *Edge Function Secrets* i llegir-la amb `Deno.env.get('METEOCAT_API_KEY')`.
+
+**Validació:** el desplegament de `meteocat-xema` a Supabase ha retornat estat `ACTIVE` i `verify_jwt=true`. S'ha comprovat la sintaxi JavaScript de la PWA i la integritat del paquet. No s'ha pogut fer una petició de xarxa de prova des d'aquest entorn; cal validar la primera consulta real des del mòbil amb una ubicació d'hort a Catalunya.
 
 ## Aplicació Android
 L'APK Android es genera amb GitHub Actions. El workflow publica dos artefactes:
