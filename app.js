@@ -1604,11 +1604,15 @@ function rCfg(){
 
 /* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */
 let INFO={},cq="",copen=null;try{INFO=JSON.parse(localStorage.getItem("hortinfo")||"{}")}catch(e){}
+try{if(localStorage.getItem("hortinfo_v")!=="2"){for(const k in INFO)if(INFO[k]&&INFO[k].no)delete INFO[k];localStorage.setItem("hortinfo_v","2")}}catch(e){}
 let infoT=null;const saveInfo=()=>{if(infoT)return;infoT=setTimeout(()=>{infoT=null;try{localStorage.setItem("hortinfo",JSON.stringify(INFO))}catch(e){}},400)};
 const nz=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 async function getInfo(n){const i=INFO[n];if(i&&(i.img||i.no))return i;
- for(const t of[CROPS[n][5],n]){if(!t)continue;
-  try{const r=await fetch("https://ca.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));
+ const sc=CROPS[n][5]||"",sp=sc.split(" ").slice(0,2).join(" "),ts=[];
+ for(const l of["ca","es","en"])for(const t of[sc,sp])if(t&&!ts.some(x=>x[0]==l&&x[1]==t))ts.push([l,t]);
+ ts.push(["ca",n]);
+ for(const[l,t]of ts){
+  try{const r=await fetch("https://"+l+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));
    if(!r.ok)continue;const j=await r.json();if(j.type=="disambiguation"||!j.thumbnail)continue;
    INFO[n]={img:j.thumbnail.source,url:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||""};saveInfo();return INFO[n]}
   catch(e){return null}}
