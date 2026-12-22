@@ -1708,3 +1708,19 @@ document.querySelectorAll("nav button").forEach(e=>e.onclick=()=>{tab=e.dataset.
 $("#fabQuick").onclick=openQuick;
 load();render();$("#gsw").onclick=openGardens;$("#hcb").onclick=toggleHc;applyHc();updHead();if(!IDX.seen&&IDX.cur=="demo")setTimeout(()=>openTour(0),500);
 if(S.loc&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx();setTimeout(notify,1500);
+
+/* ---- Botó Acció arrossegable (la posició es recorda) ---- */
+(function(){const f=document.getElementById("fabQuick");if(!f)return;
+ const K="hortfab";let moved=false,st=null;
+ f.style.touchAction="none";f.style.userSelect="none";f.style.webkitUserSelect="none";
+ const lim=()=>{const n=document.querySelector("nav"),vw=innerWidth,vh=innerHeight,w=f.offsetWidth,h=f.offsetHeight,nt=n?n.getBoundingClientRect().top:vh;return{minX:6,maxX:Math.max(6,vw-w-6),minY:6,maxY:Math.max(6,Math.min(vh,nt||vh)-h-6)}};
+ const put=(x,y)=>{const l=lim();x=Math.min(l.maxX,Math.max(l.minX,x));y=Math.min(l.maxY,Math.max(l.minY,y));f.style.left=x+"px";f.style.top=y+"px";f.style.right="auto";f.style.bottom="auto"};
+ const save=()=>{const r=f.getBoundingClientRect(),l=lim();try{localStorage.setItem(K,JSON.stringify({x:(r.left-l.minX)/((l.maxX-l.minX)||1),y:(r.top-l.minY)/((l.maxY-l.minY)||1)}))}catch(e){}};
+ const restore=()=>{let p=null;try{p=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}if(!p||typeof p.x!="number"||typeof p.y!="number")return;const l=lim();put(l.minX+p.x*(l.maxX-l.minX),l.minY+p.y*(l.maxY-l.minY))};
+ f.addEventListener("pointerdown",e=>{if(e.button)return;const r=f.getBoundingClientRect();st={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top,on:false}});
+ f.addEventListener("pointermove",e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.sx,dy=e.clientY-st.sy;if(!st.on){if(Math.hypot(dx,dy)<8)return;st.on=true;try{f.setPointerCapture(e.pointerId)}catch(x){}}put(st.ox+dx,st.oy+dy);e.preventDefault()});
+ const end=e=>{if(!st||e.pointerId!==st.id)return;if(st.on){moved=true;save();setTimeout(()=>{moved=false},350)}st=null};
+ f.addEventListener("pointerup",end);f.addEventListener("pointercancel",end);
+ document.addEventListener("click",e=>{if(moved&&e.target.closest&&e.target.closest("#fabQuick")){e.stopPropagation();e.preventDefault();moved=false}},true);
+ addEventListener("resize",restore);addEventListener("load",restore);restore();setTimeout(restore,400);
+})();
