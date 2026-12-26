@@ -1,0 +1,26 @@
+name: Prova de connexió Unsplash
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprovar connexió sense exposar credencials
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$UNSPLASH_ACCESS_KEY" ]; then echo "Falta el secret"; exit 1; fi
+          code=$(curl -sS --max-time 25 -o /tmp/unsplash.json -w '%{http_code}' -H "Authorization: Client-ID $UNSPLASH_ACCESS_KEY" "https://api.unsplash.com/search/photos?query=garlic%20garden&per_page=3")
+          echo "HTTP status: $code"
+          [ "$code" = 200 ] || exit 1
+          python - <<'PY'
+          import json
+          with open('/tmp/unsplash.json') as f: data=json.load(f)
+          assert isinstance(data.get('results'),list)
+          print("Connexió correcta; resultats:",len(data['results']))
+          PY
+          rm -f /tmp/unsplash.json
