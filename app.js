@@ -154,7 +154,10 @@ Síndria|🍉|90|115|C|Citrullus lanatus|Fruit gran, refrescant, de polpa vermel
 CROPS.Altre=["🌱",60,90,"",""];
 const CN=Object.keys(CROPS).filter(k=>k!="Altre").sort((a,b)=>a.localeCompare(b,"ca")).concat("Altre");
 const SVGI={"Bleda":"bleda","Bleda de colors":"bledac","Enciam":"enc","Enciam romà":"romana","Enciam iceberg":"iceberg","Enciam fulla de roure":"roure","Enciam cogollo":"cogollo","Escarola":"escarola","Endívia":"endivia","Radicchio":"radicchio","Ruca":"ruca","Canonges":"canonges"};
-const ico=(n,z=18)=>SVGI[n]?`<svg class="ci" width="${z}" height="${z}" aria-hidden="true"><use href="#c-${SVGI[n]}"/></svg>`:(CROPS[n]||CROPS.Altre)[0];
+const cropPhotos=Object.create(null);
+const cropIcon=(n,z)=>SVGI[n]?`<svg class="ci" width="${z}" height="${z}" aria-hidden="true"><use href="#c-${SVGI[n]}"/></svg>`:(CROPS[n]||CROPS.Altre)[0];
+const ico=(n,z=18)=>{const p=cropPhotos[n];if(!p||!/^[-a-z0-9]+\\.webp$/.test(p))return cropIcon(n,z);return `<span class="crop-photo-wrap" style="display:inline-grid;place-items:center;vertical-align:middle;width:${z}px;height:${z}px"><span style="grid-area:1/1">${cropIcon(n,z)}</span><img src="assets/crops/${p}" alt="" loading="lazy" decoding="async" width="${z}" height="${z}" style="grid-area:1/1;width:100%;height:100%;object-fit:cover;border-radius:20%;background:var(--bg,#fff)" onerror="this.remove()"></span>`};
+fetch("assets/crops/manifest.json").then(r=>r.ok?r.json():null).then(m=>{if(!m||typeof m!=="object")return;for(const [n,p] of Object.entries(m))if(CROPS[n]&&typeof p==="string"&&/^[-a-z0-9]+\\.webp$/.test(p))cropPhotos[n]=p;if(typeof render==="function"&&typeof S!=="undefined"&&S)render()}).catch(()=>{});
 /* ---- Icones botàniques generades (una de diferent per a cada hortalissa sense emoji propi) ---- */
 const CL={g1:"#5f7d35",g2:"#7d9440",g3:"#a7b663",g4:"#4a7a4a",g5:"#c9d58c",lm:"#b7cf3d",w:"#efe9d0",wh:"#f8f4e6",y:"#e3b341",o:"#e0883a",r:"#b5473a",p:"#7d3b6a",pk:"#d98aa0",br:"#8a6a4a",tn:"#cdb083",bk:"#3a2f2a",bl:"#5a7fb8"};
 const K=x=>CL[x]||x,TX="var(--tx)";
