@@ -1607,7 +1607,9 @@ async function getInfo(n){const i=INFO[n];if(i&&(i.img||i.no))return i;
   catch(e){return null}}
  INFO[n]={no:1};saveInfo();return INFO[n]}
 function phImg(e,i){e.innerHTML=`<img src="${esc(i.img)}" alt="" crossorigin="anonymous" loading="lazy" onerror="this.parentNode.innerHTML=this.parentNode.dataset.em">`}
+const CROP_PHOTOS={"All":"all","Ceba":"ceba","Carabassa":"carabassa","Carabassó":"carbasso","Tomàquet":"tomaquet","Bleda":"bleda","Albergínia":"alberginia","Enciam":"enciam","Romaní":"romani","Pastanaga":"pastanaga","Patata":"patata"};
 function fillPh(root){root.querySelectorAll("[data-ph]").forEach(e=>{const n=e.dataset.ph,i=INFO[n];
+ const local=CROP_PHOTOS[n];if(local){const img=document.createElement("img");img.src="assets/crops/"+local+".webp";img.alt=n;img.loading="lazy";img.onerror=()=>{e.innerHTML=e.dataset.em};e.replaceChildren(img);return}
  if(i&&i.img){phImg(e,i);return}if(i&&i.no)return;
  getInfo(n).then(x=>{if(x&&x.img&&e.isConnected)phImg(e,x)})})}
 function prodInfo(n){let h="";const ps=PH[n];if(ps)h+=`<div class="mu">Productes i varietats: ${ps.map(p=>{const k=Object.keys(MP).find(x=>MP[x][0]==n&&MP[x][1]==p),q=MP[k];return esc(p)+" ("+q[2]+"–"+q[3]+" dies)"}).join(" · ")}</div>`;
