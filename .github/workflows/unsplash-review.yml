@@ -1,0 +1,40 @@
+name: Galeria Unsplash per revisar
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preparar galeria
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,html
+          from pathlib import Path
+          key=os.environ['UNSPLASH_ACCESS_KEY']
+          crops=[('All tendre','young green garlic fresh spring garlic'),('All madur','garlic bulbs harvest'),('Ceba tendra','spring onions scallions fresh garden'),('Ceba','yellow onion bulbs harvest'),('Carabassa','pumpkin growing vegetable garden'),('Flor de carabassa (producte secundari)','squash blossom yellow flower'),('Carbassó','zucchini growing on plant'),('Tomàquet','ripe tomatoes growing vine'),('Bleda','swiss chard growing garden'),('Romaní','rosemary herb plant')]
+          cards=[]; data=[]
+          for name,q in crops:
+            url='https://api.unsplash.com/search/photos?'+urllib.parse.urlencode({'query':q,'per_page':5,'orientation':'squarish'})
+            req=urllib.request.Request(url,headers={'Authorization':'Client-ID '+key,'User-Agent':'ElMeuHort/1.0'})
+            with urllib.request.urlopen(req,timeout=30) as f: res=json.load(f)
+            data.append({'crop':name,'results':res['results']})
+            cards.append('<h2>'+html.escape(name)+'</h2><section>')
+            for p in res['results']:
+              author=p['user']['name']; link=p['user']['links']['html']+'?utm_source=el_meu_hort&utm_medium=referral'; photo=p['links']['html']+'?utm_source=el_meu_hort&utm_medium=referral'
+              img=p['urls']['small']; desc=p.get('alt_description') or name
+              cards.append('<figure><a href="'+html.escape(photo,quote=True)+'"><img loading="lazy" src="'+html.escape(img,quote=True)+'" alt="'+html.escape(desc,quote=True)+'"></a><figcaption><a href="'+html.escape(link,quote=True)+'">'+html.escape(author)+'</a> · <a href="'+html.escape(photo,quote=True)+'">Unsplash</a><br><small>'+html.escape(desc)+'</small></figcaption></figure>')
+            cards.append('</section>')
+          Path('review').mkdir()
+          Path('review/results.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          Path('review/index.html').write_text('<!doctype html><html lang="ca"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>El meu hort · Unsplash</title><style>body{font:16px system-ui;margin:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}figure{margin:0}img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}figcaption{font-size:13px}</style><h1>El meu hort · Fotografies candidates</h1><p>Tria les fotos correctes. Les imatges es carreguen des d’Unsplash i requereixen Internet.</p>'+''.join(cards),encoding='utf-8')
+          print('Galeria preparada:',len(data),'cerques')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: galeria-unsplash-revisio
+          path: review/
+          if-no-files-found: error
