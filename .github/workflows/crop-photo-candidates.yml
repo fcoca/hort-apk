@@ -1,0 +1,75 @@
+name: Preparar fotografies botàniques (revisió)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/crop-photo-candidates.yml']
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Cercar fotografies amb identificador científic exacte
+        run: |
+          mkdir -p candidate/crops
+          cat > /tmp/crop-photos.mjs <<'EOF'
+          import fs from 'node:fs/promises';
+          import {execFileSync} from 'node:child_process';
+          import crypto from 'node:crypto';
+          const app=await fs.readFile('app.js','utf8');
+          const start=app.indexOf('const CROPS={};`');
+          const end=app.indexOf('`.split("\\n")',start);
+          if(start<0||end<0)throw Error('No es troba el catàleg');
+          const lines=app.slice(start,end).split('\n').map(l=>l.split('|')).filter(a=>a.length>=7&&a[5]);
+          const crops=lines.map(a=>({name:a[0].replace(/^const CROPS=\{\};`/,''),scientific:a[5]}));
+          const query='SELECT ?taxon ?name ?image WHERE { ?taxon wdt:P225 ?name; wdt:P18 ?image. FILTER(?name IN ('+[...new Set(crops.map(c=>c.scientific))].map(s=>JSON.stringify(s)).join(',')+')) }';
+          async function get(url,opts={}){for(let i=0;i<3;i++){try{const r=await fetch(url,{headers:{'User-Agent':'ElMeuHort/2.0 botanical photo research (Wikimedia Commons; educational project)',...opts.headers},...opts});if(r.status===429||r.status>=500){await new Promise(r=>setTimeout(r,2000*(i+1)));continue}if(!r.ok)throw Error(r.status+' '+url);return r}catch(e){if(i===2)throw e;await new Promise(r=>setTimeout(r,1000))}}throw Error('Retry limit')}
+          const wd=await (await get('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(query))).json();
+          const byName=new Map();
+          for(const row of wd.results.bindings){const n=row.name.value;if(!byName.has(n))byName.set(n,[]);byName.get(n).push(row.image.value)}
+          const manifest={},credits=[],review=[],used=new Set();
+          const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+          const clean=s=>String(s||'').replace(/<[^>]*>/g,'').trim();
+          for(const [i,c] of crops.entries()){
+            const images=[...new Set(byName.get(c.scientific)||[])];
+            if(images.length!==1){review.push({...c,status:'pendent',reason:'Imatges Wikidata: '+images.length});continue}
+            try{
+              const original=images[0];
+              const title='File:'+decodeURIComponent(original.split('/').pop()).replaceAll('_',' ');
+              const api='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',titles:title,prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'512',format:'json',origin:'*'});
+              const data=await (await get(api)).json();
+              const page=Object.values(data.query.pages)[0], info=page.imageinfo?.[0], meta=info?.extmetadata||{};
+              const license=clean(meta.LicenseShortName?.value),licenseUrl=meta.LicenseUrl?.value||'';
+              if(!/^(CC0|CC BY|Public domain)/i.test(license)||/BY-SA|ND|NC/i.test(license)){review.push({...c,status:'pendent',reason:'Llicència no inclosa en la política conservadora: '+license});continue}
+              if(!info?.thumburl||!meta.Artist?.value||!licenseUrl){review.push({...c,status:'pendent',reason:'Metadades incompletes'});continue}
+              const hash=crypto.createHash('sha256').update(info.url).digest('hex');
+              if(used.has(hash)){review.push({...c,status:'pendent',reason:'Duplicat'});continue}
+              const slug='crop-'+String(i+1).padStart(3,'0')+'-'+hash.slice(0,8);
+              const buf=Buffer.from(await (await get(info.thumburl)).arrayBuffer());
+              const tmp='/tmp/'+slug;
+              await fs.writeFile(tmp,buf);
+              execFileSync('convert',[tmp,'-auto-orient','-thumbnail','256x256^','-gravity','center','-extent','256x256','-quality','80','candidate/crops/'+slug+'.webp']);
+              used.add(hash);manifest[c.name]=slug+'.webp';
+              credits.push({crop:c.name,scientific:c.scientific,file:page.title,source:info.descriptionurl,author:clean(meta.Artist.value),license,licenseUrl,original:info.url});
+              review.push({...c,status:'candidat',file:slug+'.webp',source:info.descriptionurl,author:clean(meta.Artist.value),license});
+            }catch(e){review.push({...c,status:'pendent',reason:String(e)})}
+          }
+          await fs.writeFile('candidate/crops/manifest.json',JSON.stringify(manifest,null,2));
+          await fs.writeFile('candidate/crops/credits.json',JSON.stringify(credits,null,2));
+          await fs.writeFile('candidate/review.json',JSON.stringify(review,null,2));
+          const cards=review.map(x=>'<article><h2>'+esc(x.name)+'</h2><i>'+esc(x.scientific)+'</i><p>'+esc(x.status)+' — '+esc(x.reason||'')+'</p>'+(x.file?'<img loading="lazy" src="crops/'+esc(x.file)+'"><p>'+esc(x.author)+' — '+esc(x.license)+'</p><a href="'+esc(x.source)+'">Font i drets</a>':'')+'</article>').join('');
+          await fs.writeFile('candidate/index.html','<!doctype html><meta charset="utf-8"><title>Revisió botànica — El meu hort</title><h1>Candidats fotogràfics — revisió humana obligatòria</h1><p>Comproveu espècie, varietat, imatge, autoria i llicència abans de publicar.</p><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:20px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}article{border:1px solid #aaa;border-radius:12px;padding:12px}img{width:100%;border-radius:8px}a{overflow-wrap:anywhere}</style><main>'+cards+'</main>');
+          console.log(JSON.stringify({total:crops.length,candidates:credits.length,pending:crops.length-credits.length}));
+          EOF
+          node /tmp/crop-photos.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biblioteca-botanica-per-revisar
+          path: candidate/
+          retention-days: 30
