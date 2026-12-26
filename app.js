@@ -5,11 +5,9 @@ Albergínia|🍆|90|120|S|Solanum melongena|Fruit morat i carnós de forma allar
 All|🧄|180|240|A|Allium sativum|Bulb dividit en grans, d’olor intensa, base de la cuina mediterrània.
 All elefant|🧄|240|300|A|Allium ampeloprasum|Bulb molt gran, de sabor suau, emparentat amb el porro.
 All tendre|🧄|90|120|A|Allium sativum|All collit jove, abans de formar els grans: tendre i de gust suau.
-Alvocat|🥑|1095|1460|Lauràcies|Persea americana|Arbre de fruit cremós i ric en greixos saludables; no dona collita fins als 3-5 anys.
 Amarant|🌾|60|90|Q|Amaranthus|Planta de fulles comestibles i llavors riques en proteïna.
 Api|🥬|100|130|U|Apium graveolens|Hortalissa de tiges cruixents i aromàtiques, bona crua o en sofregits.
 Api-rave|🌰|150|180|U|Apium graveolens var. rapaceum|Api cultivat per la seva arrel rodona, de sabor intens.
-Arrel de lotus|🌸|150|240|Nelumbonàcies|Nelumbo nucifera|Rizoma cruixent de la flor de lotus, de cultiu aquàtic, amb forats característics.
 Bardana|🌿|120|150|K|Arctium lappa|Planta d’arrel llarga i fosca, de gust terrós (gobo).
 Batata|🍠|120|150|Convolvulàcies|Ipomoea batatas|Tubercle dolç de pell rogenca i polpa taronja o blanca; també dit moniato.
 Bimi|🥦|70|90|B|Brassica oleracea|Híbrid de bròquil i bròquil xinès, de tiges llargues, tendres i dolces.
@@ -47,7 +45,6 @@ Col verda|🥬|70|100|B|Brassica oleracea var. viridis|Col de fulles verdes, ide
 Col xinesa|🥬|60|80|B|Brassica rapa subsp. pekinensis|Col allargada de fulles clares i tendres, suau i cruixent.
 Coliflor|🥦|80|120|B|Brassica oleracea var. botrytis|Inflorescència blanca i compacta, suau, que es menja cuita.
 Col-rave|🥬|60|80|B|Brassica oleracea var. gongylodes|Tija engruixida en forma de bola, cruixent i dolça.
-Créixens|🌿|40|60|B|Nasturtium officinale|Planta aquàtica de fulles picants, per a amanides i sopes.
 Cúrcuma fresca|🟠|240|300|Zingiberàcies|Curcuma longa|Rizoma taronja i aromàtic, usat com a colorant i espècia.
 Daikon|⚪|50|70|B|Raphanus sativus var. longipinnatus|Rave llarg i blanc, suau i sucós, d’origen japonès.
 Dent de lleó|🌼|60|90|K|Taraxacum officinale|Planta de fulles dentades i lleugerament amargues, per a amanides.
@@ -89,7 +86,6 @@ Oca|🥔|180|240|Oxalidàcies|Oxalis tuberosa|Petit tubercle andí de colors viu
 Ocra|🫛|60|90|Malvàcies|Abelmoschus esculentus|Beina verda i allargada, mucilaginosa, que espesseix els guisats.
 Ortiga|🌿|40|60|Urticàcies|Urtica dioica|Planta de fulles urticants que, un cop cuita, és tendra i nutritiva.
 Pak choi|🥬|40|55|B|Brassica rapa subsp. chinensis|Verdura xinesa (també dita bok choy) de penques blanques i fulles verd fosc, de creixement ràpid.
-Palmito|🌴|1095|1825|Arecàcies|Bactris gasipaes|Cor tendre i blanc de certes palmeres, cruixent i suau.
 Pastanaga|🥕|80|120|U|Daucus carota|Arrel taronja i dolça, rica en betacarotè.
 Patata|🥔|90|130|S|Solanum tuberosum|Tubercle farinós, base de l’alimentació a molts països.
 Pebrot|🫑|90|120|S|Capsicum annuum|Fruit buit i carnós, verd, vermell o groc, dolç o picant.
@@ -288,7 +284,6 @@ Col verda|ros|7,5,8,g4,g2
 Col xinesa|ball|2,g5,g2
 Coliflor|flo|1,wh,g3
 Col-rave|bu|4,g5,g1
-Créixens|sp|0,g1,g2
 Daikon|rt|2,wh,g2
 Dent de lleó|lf|5,g3,y
 Escalunya|bu|2,#c78a5a,g2
@@ -726,11 +721,9 @@ Albergínia|50|80
 All|10|25
 All elefant|20|30
 All tendre|8|20
-Alvocat|500|500
 Amarant|20|40
 Api|30|40
 Api-rave|30|40
-Arrel de lotus|100|100
 Bardana|15|40
 Batata|30|90
 Bimi|30|40
@@ -769,7 +762,6 @@ Col verda|40|50
 Col xinesa|35|40
 Coliflor|50|60
 Col-rave|25|30
-Créixens|15|20
 Cúrcuma fresca|25|40
 Daikon|15|30
 Dent de lleó|20|25
@@ -817,7 +809,6 @@ Oca|30|60
 Ocra|40|70
 Ortiga|30|40
 Pak choi|20|30
-Palmito|200|300
 Pastanaga|5|25
 Patata|30|70
 Pebrot|40|60
@@ -1550,10 +1541,33 @@ async function syncRecover(code){const hash=await syncHash(code),payload=await s
 function syncCard(){const code=localStorage.getItem(RECOVERY_KEY);return `<div class="card"><b>Sincronització entre dispositius</b><div class="mu">Puja el teu hort al núvol sense registrar-te ni facilitar cap dada personal. L’app crea una identitat anònima al dispositiu. La sincronització és manual.</div><div class="row"><button class="b p g1" id="sup">Puja aquest hort i les fotos</button></div>${code?`<div class="cr"><b>El teu codi de recuperació</b><div class="mu">Guarda’l fora del mòbil. El necessitaràs per recuperar l’hort si canvies de dispositiu o esborres les dades del navegador.</div><div class="code" style="font-size:15px;letter-spacing:1px;overflow-wrap:anywhere;font-weight:700">${esc(code)}</div><button class="b" id="scopy">Copia el codi</button></div>`:`<div class="mu">En fer la primera pujada es generarà un codi secret de recuperació. Desa’l en un lloc segur.</div>`}<div class="cr"><b>Recupera el teu hort en aquest dispositiu</b><label for="srcode">Codi de recuperació</label><input id="srcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enganxa aquí el teu codi" style="width:100%"><button class="b g1" id="srecover">Recupera del núvol</button></div><div class="mu" id="smsg" aria-live="polite"></div><div class="mu">El codi és l’única manera de demostrar que l’hort és teu des d’un altre dispositiu. Si el perds, no es podrà recuperar. No comparteixis el codi amb ningú.</div></div>`}
 function syncBind(){const msg=t=>{const e=$("#smsg");if(e)e.textContent=t};const up=$("#sup");if(up)up.onclick=async()=>{up.disabled=true;try{await syncUpload();rCfg()}catch(e){msg(e.message)}finally{const b=$("#sup");if(b)b.disabled=false}};const dn=$("#srecover");if(dn)dn.onclick=async()=>{const field=$("#srcode"),code=field&&field.value.trim();if(syncNormalizeCode(code).length!==48){msg("El codi ha de tenir 48 caràcters hexadecimals.");return}if(!confirm("La còpia del núvol substituirà totes les dades locals d’aquest dispositiu. Vols continuar?"))return;dn.disabled=true;try{await syncRecover(code);rCfg()}catch(e){msg(e.message)}finally{const b=$("#srecover");if(b)b.disabled=false}};const cp=$("#scopy");if(cp)cp.onclick=async()=>{const code=localStorage.getItem(RECOVERY_KEY)||"";try{await navigator.clipboard.writeText(code);toast("Codi copiat")}catch(e){prompt("Copia i desa aquest codi en un lloc segur",code)}}}
 
+
+// Assistent local: només observa els registres del bancal i no modifica les dades.
+function seasonAdvice(){
+ const y=new Date().getFullYear();
+ const cards=S.beds.map(b=>{
+  const past=(b.log||[]).filter(e=>e.t==="c"&&e.d&&e.n&&+e.d.slice(0,4)<y);
+  const years=new Set(past.map(e=>e.d.slice(0,4)));
+  const rot=nextCrops(b),notes=[];
+  if(!years.size)notes.push("Encara no hi ha collites de temporades anteriors registrades en aquest bancal.");
+  const by={};past.forEach(e=>(by[e.n]=by[e.n]||[]).push(e.d));
+  Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,3).forEach(([n,ds])=>{
+   const dates=ds.map(d=>+d.slice(5,7)*100 + +d.slice(8,10)).sort((a,b)=>a-b);
+   const mid=dates[Math.floor(dates.length/2)];
+   notes.push(n+": "+ds.length+" collites registrades en "+new Set(ds.map(d=>d.slice(0,4))).size+" temporades; data central "+String(Math.floor(mid/100)).padStart(2,"0")+"/"+String(mid%100).padStart(2,"0")+".");
+  });
+  const ra=rotAnalyze(b);
+  ra.it.filter(x=>x[0]==="e"||x[0]==="w").slice(0,2).forEach(x=>notes.push(x[1]));
+  return `<div class="cr"><b>${esc(b.name)}</b><div class="mu">${years.size} temporades anteriors amb collites registrades</div>${notes.map(n=>`<p style="margin:6px 0">${esc(n)}</p>`).join("")}${rot.length?`<div class="mu">Possibles cultius següents segons rotació: ${rot.map(esc).join(", ")}.</div>`:""}</div>`;
+ }).join("");
+ return `<div class="card"><b>Memòria de temporades i decisions</b><div class="mu" style="margin:6px 0 10px">Aprèn dels registres reals del teu hort: compara temporades, recorda les collites i combina l’historial amb la rotació. No és una predicció garantida ni una IA externa.</div>${cards||'<div class="mu">Afegeix bancals i registra collites per obtenir orientacions.</div>'}</div>`;
+}
+
 function rCfg(){
  m.innerHTML=`<div class="card"><b>Els meus horts</b><div class="mu" style="margin:4px 0 8px">Pots tenir diversos horts i canviar de l’un a l’altre tocant el nom de dalt de tot.</div><div class="row"><button class="b p" id="mg">Gestiona els horts</button><button class="b" id="mt">Com funciona l’app</button></div></div>
  <div class="card"><b>Visibilitat</b><div class="mu" style="margin:4px 0 8px">Pensat per usar el mòbil al sol de ple dia: més contrast i lletra més gran. També el trobes al botó de dalt a la dreta.</div><div class="row"><button class="b${IDX.hc?" p":""}" id="hc2">${IDX.hc?"Alt contrast: activat":"Activa l’alt contrast"}</button></div></div>
  ${radarCfgHtml()}
+ ${seasonAdvice()}
  ${syncCard()}
  <div class="card"><b>Font de dades meteorològiques</b><div class="mu" style="margin:4px 0 8px">La XEMA consulta observacions reals de l’estació més propera mitjançant una funció segura de servidor. Open-Meteo aporta la previsió i cobreix les dades que falten.</div><label for="wxsource">Servei meteorològic</label><select id="wxsource" style="width:100%;margin:6px 0 8px"><option value="openmeteo" ${wxPreference()==="openmeteo"?"selected":""}>Open-Meteo</option><option value="combined" ${wxPreference()==="combined"?"selected":""}>Combinat: XEMA + Open-Meteo</option><option value="xema" ${wxPreference()==="xema"?"selected":""}>XEMA per observacions + Open-Meteo per previsió</option></select><div class="mu" id="wxsourceinfo" aria-live="polite">${wxPreference()==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió."}</div></div>
  <div class="card"><b>Dimensions de l’hort</b>
@@ -1562,7 +1576,6 @@ function rCfg(){
   <div class="dimension-field"><label for="gh">Llargada (m)</label><input type="number" id="gh" step="0.5" min="1" max="200" value="${G().h}" inputmode="decimal"></div>
  </div>
  <div class="mu">Els bancals es mesuren en metres dins d’aquest espai. Si l’encongeixes, els bancals que hi sobrin s’ajusten.</div></div>
- <div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p></div>
  <div class="card"><b>Ubicació de l’hort</b><div class="mu">${S.loc?esc(S.loc.name)+" ("+S.loc.lat.toFixed(3)+", "+S.loc.lon.toFixed(3)+")":"Cap ubicació triada"}</div>
  <div class="row"><input id="q" class="g1" placeholder="Nom del poble"><button class="b p" id="qs">Cerca</button></div>
  <div class="row"><button class="b" id="gps">Usa la ubicació del mòbil</button></div>
@@ -1574,7 +1587,10 @@ function rCfg(){
  <div class="mu" style="margin:6px 0 10px">Les dades es desen al dispositiu. L’app conserva fins a 8 versions anteriors; també pots exportar tots els horts, registres i fotografies comprimides o sincronitzar-los al núvol sense crear un compte.</div><div class="row"><button class="b" id="uhist">Historial i recuperació</button></div>
  ${IDX.bk?`<div class="mu">Última còpia: ${fmt(IDX.bk)} (${ago(IDX.bk)})</div>`:'<div class="v vw">Encara no has fet cap còpia.</div>'}
  <div class="cr"><b>1. Desa una còpia</b><div class="mu">Es baixa un fitxer JSON amb tots els horts i les fotografies del diari (pot ocupar força espai).</div><div class="row"><button class="b p" id="ex">Desa una còpia al mòbil</button></div></div>
- <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>`;
+ <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>
+ <div class="card" style="margin-bottom:16px"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p><p style="margin:12px 0 0"><a href="mailto:fcoca.verdaguer@gmail.com">✉ Escriu al creador</a></p></div>
+`;
+
  const gd=(k,id)=>$(id).onchange=e=>{const v=Math.max(1,Math.min(200,+e.target.value||G()[k]));G()[k]=v;
   S.beds.forEach(b=>{b.w=Math.min(b.w,G().w);b.h=Math.min(b.h,G().h);b.x=sn(Math.max(0,Math.min(b.x,G().w-b.w)));b.y=sn(Math.max(0,Math.min(b.y,G().h-b.h)))});save();render()};
  gd("w","#gw");gd("h","#gh");const uh=$("#uhist");if(uh)uh.onclick=openVersionHistory;syncBind();const wxs=$("#wxsource");if(wxs)wxs.onchange=()=>{setWxPreference(wxs.value);const info=$("#wxsourceinfo");if(info)info.textContent=wxs.value==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió.";if(S.loc)fetchWx();};
