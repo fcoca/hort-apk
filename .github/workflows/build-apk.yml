@@ -33,6 +33,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Instal·la el paquet de fotos locals si és present
+        shell: bash
+        run: |
+          if [ -f assets/crops-pack-01.zip ]; then
+            unzip -tq assets/crops-pack-01.zip
+            unzip -oq assets/crops-pack-01.zip -d assets
+            for f in all ceba carabassa carbasso tomaquet bleda alberginia enciam romani pastanaga patata; do
+              test -s "assets/crops/$f.webp" || exit 1
+            done
+          else
+            echo 'Paquet de fotografies encara no incorporat; s’utilitzaran les icones de reserva.'
+          fi
+
       - name: Build web assets
         run: |
           mkdir -p www
