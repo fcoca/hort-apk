@@ -34,7 +34,10 @@ jobs:
         run: npm ci
 
       - name: Build web assets
-        run: mkdir -p www && cp *.html *.js *.json *.png *.css *.sql *.md www/ 2>/dev/null || true
+        run: |
+          mkdir -p www
+          cp *.html *.js *.json *.png *.css *.sql *.md www/ 2>/dev/null || true
+          if [ -d assets ]; then cp -a assets www/assets; fi
 
       - name: Generate exact circular launcher icons from the supplied image
         run: |
