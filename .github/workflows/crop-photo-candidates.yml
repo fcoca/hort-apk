@@ -29,31 +29,32 @@ jobs:
           const crops=app.slice(start,end).split('\n').map(l=>l.split('|')).filter(a=>a.length>=7&&a[5]).map(a=>({name:a[0].replace(/^const CROPS=\{\};`/,''),scientific:a[5]}));
           if(!crops.length)throw Error('Catàleg buit');
           const pause=ms=>new Promise(r=>setTimeout(r,ms));
-          async function get(url){let last;for(let i=0;i<4;i++){try{const r=await fetch(url,{headers:{'User-Agent':'ElMeuHort/2.0 botanical photo research (Wikimedia Commons; educational project)'},signal:AbortSignal.timeout(25000)});if(r.status===429||r.status>=500){last=Error('HTTP '+r.status);await pause(3000*(i+1));continue}if(!r.ok)throw Error('HTTP '+r.status);return r}catch(e){last=e;await pause(1500*(i+1))}}throw last}
+          async function get(url){let last;for(let i=0;i<4;i++){try{const r=await fetch(url,{headers:{'User-Agent':'ElMeuHort/2.0 (https://github.com/fcoca/hort-apk; Wikimedia Commons botanical research)'},signal:AbortSignal.timeout(25000)});if(r.status===429||r.status>=500){last=Error('HTTP '+r.status);await pause(3000*(i+1));continue}if(!r.ok)throw Error('HTTP '+r.status);return r}catch(e){last=e;await pause(1500*(i+1))}}throw last}
           const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
           const clean=s=>String(s||'').replace(/<[^>]*>/g,'').trim();
           const manifest={},credits=[],review=[],cache=new Map(),used=new Map();
           async function findPhoto(scientific){
-            const api='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',generator:'search',gsrsearch:'"'+scientific+'"',gsrnamespace:'6',gsrlimit:'8',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'512',format:'json',origin:'*'});
+            const api='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',generator:'search',gsrsearch:'"'+scientific+'"',gsrnamespace:'6',gsrlimit:'8',prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'512',format:'json',origin:'*'});
             const data=await (await get(api)).json();
             if(data.error)throw Error(data.error.info||'Error Commons');
             const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+            const rejected=[];
             for(const page of pages){
               const info=page.imageinfo?.[0],meta=info?.extmetadata||{};
               const license=clean(meta.LicenseShortName?.value),licenseUrl=meta.LicenseUrl?.value||'';
-              if(!/^(CC0|CC BY|Public domain)/i.test(license)||/BY-SA|ND|NC/i.test(license))continue;
-              if(!info?.thumburl||!meta.Artist?.value||!licenseUrl)continue;
-              if(!/image\/(jpeg|png|webp)/i.test(info.mime||''))continue;
+              if(!/^(CC0|CC BY|Public domain)/i.test(license)||/BY-SA|ND|NC/i.test(license)){rejected.push('Llicència: '+license);continue}
+              if(!info?.thumburl||!meta.Artist?.value||!licenseUrl){rejected.push('Metadades incompletes');continue}
+              if(!/image\/(jpeg|png|webp)/i.test(info.mime||'')){rejected.push('MIME: '+info.mime);continue}
               return {title:page.title,info,license,licenseUrl,author:clean(meta.Artist.value)};
             }
-            return null;
+            return {failure:pages.length?'Resultats descartats: '+rejected.slice(0,8).join('; '):'Cap resultat Commons'};
           }
           for(const [i,c] of crops.entries()){
             try{
               let candidate;
               if(cache.has(c.scientific))candidate=cache.get(c.scientific);
               else {candidate=await findPhoto(c.scientific);cache.set(c.scientific,candidate);await pause(800)}
-              if(!candidate){review.push({...c,status:'pendent',reason:'Cap resultat amb llicència i metadades admeses'});continue}
+              if(candidate.failure){review.push({...c,status:'pendent',reason:candidate.failure});continue}
               const {info,title,license,licenseUrl,author}=candidate;
               const hash=crypto.createHash('sha256').update(info.url).digest('hex');
               if(used.has(hash)&&used.get(hash)!==c.scientific){review.push({...c,status:'pendent',reason:'Imatge ja assignada a una altra espècie'});continue}
@@ -72,7 +73,7 @@ jobs:
           const cards=[];
           for(const x of review){const img=x.file?'data:image/webp;base64,'+(await fs.readFile('candidate/crops/'+x.file)).toString('base64'):'';cards.push('<article><h2>'+esc(x.name)+'</h2><i>'+esc(x.scientific)+'</i><p>'+esc(x.status)+' — '+esc(x.reason||'')+'</p>'+(img?'<img loading="lazy" src="'+img+'" alt="'+esc(x.name)+'"><p>'+esc(x.author)+' — '+esc(x.license)+'</p><a href="'+esc(x.source)+'">Font i drets</a>':'')+'</article>')}
           await fs.writeFile('candidate/index.html','<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisió botànica — El meu hort</title><h1>Candidats fotogràfics — revisió humana obligatòria</h1><p>'+esc(credits.length)+' de '+esc(crops.length)+' cultius amb candidat. Cerca per nom científic a Wikimedia Commons, no identificació automàtica. Comproveu espècie, varietat, imatge, autoria i llicència abans de publicar.</p><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:16px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}article{border:1px solid #aaa;border-radius:12px;padding:12px}img{width:100%;border-radius:8px}a{overflow-wrap:anywhere}</style><main>'+cards.join('')+'</main>');
-          console.log(JSON.stringify({total:crops.length,candidates:credits.length,pending:crops.length-credits.length}));
+          console.log(JSON.stringify({total:crops.length,candidates:credits.length,pending:crops.length-credits.length,examples:review.slice(0,8)},null,2));
           if(!credits.length)throw Error('Cap candidat obtingut; no es publica una galeria buida');
           EOF
           node /tmp/crop-photos.mjs
