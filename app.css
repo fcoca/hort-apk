@@ -218,3 +218,34 @@ details[open]>summary.more{display:none}
 .dimension-field label{display:block;white-space:normal;line-height:1.35}
 .dimension-field input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
 @media(max-width:360px){.dimension-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* Assistent de plagues: entrada visible al tauler i diagnosi guiada. */
+.pest-agent-card{position:relative;overflow:hidden;margin:0 0 14px;padding:19px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(135deg,var(--v1b),var(--card) 72%);box-shadow:0 5px 18px var(--shd)}
+.pest-agent-card h2{max-width:80%;margin:4px 0 5px;font:600 22px/1.25 var(--ser)}
+.pest-agent-card p{max-width:34em;margin:0 0 12px;color:var(--mu);font-size:14px}
+.pest-agent-mark{position:absolute;top:9px;right:15px;color:var(--ol);font-size:42px;line-height:1}
+.pest-agent-button{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.diag-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.diag-head .section-kicker{margin:0 0 3px}
+.diag-intro{margin:0 0 15px;padding:12px 13px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:14px}
+.diag-label{display:block;margin:12px 0 5px;color:var(--tx);font:600 13px var(--body);letter-spacing:0;text-transform:none}
+.diag-label span{color:var(--mu);font-weight:400}
+.diag-select{width:100%;margin-bottom:3px}
+.diag-question{display:flex;align-items:center;gap:10px;margin:16px 0 7px}
+.diag-question b{font:600 16px var(--ser)}
+.diag-step{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--on);font:700 13px var(--mono)}
+.diag-signs{display:grid;gap:7px}
+.diag-sign{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:500 14px/1.4 var(--body);letter-spacing:0;text-transform:none;cursor:pointer}
+.diag-sign:has(input:checked){border-color:var(--ac);background:var(--v1b);box-shadow:0 0 0 1px var(--ac) inset}
+.diag-sign input{flex:none;width:20px;height:20px;min-height:20px;margin:1px 0 0;accent-color:var(--ac)}
+.diag-note{display:flex;align-items:flex-start;gap:7px;margin:12px 0;padding:10px 11px;border-radius:10px;background:var(--vwb);color:var(--vwc);font-size:13px}
+.diag-note .ic{margin-top:2px}
+.diag-result{margin:10px 0;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.diag-result-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.diag-result-title>div{display:flex;flex-direction:column;gap:3px}
+.diag-result-title b{font:600 18px/1.25 var(--ser)}
+.diag-rank{font:700 10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--ac)}
+.diag-result-title .tag{font-size:10px}
+.diag-follow{margin-top:8px;font-size:13px}
+.diag-result .row{margin-bottom:0}
+@media(max-width:390px){.pest-agent-card{padding:16px}.pest-agent-card h2{font-size:20px}.diag-result-title{align-items:flex-start;flex-direction:column}}

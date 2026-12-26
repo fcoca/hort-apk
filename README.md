@@ -194,6 +194,12 @@ cd android
 
 Sortida: `android/app/build/outputs/apk/release/app-release-unsigned.apk`.
 
+## Actualització — assistent local d'identificació de plagues
+
+La pantalla **Avui** dona accés directe a l'assistent: tria un bancal i un cultiu si els saps, marca els símptomes observats i consulta les coincidències, les observacions que poden ajudar a distingir-les i la prevenció recomanada. Des dels resultats pots afegir símptomes o obrir el tractament ecològic del bancal.
+
+L'assistent compara observacions amb les regles i el catàleg de plagues de l'app; funciona sense connexió i no envia dades ni fotos a cap servei. No és un model d'IA ni analitza imatges: les coincidències són orientatives i no substitueixen la confirmació d'un professional. Les fotos que decideixis desar continuen guardades localment al dispositiu. La memòria cau PWA s'ha actualitzat a `hort-v12`.
+
 ### GitHub Actions
 Workflow: `.github/workflows/build-apk.yml`.
 

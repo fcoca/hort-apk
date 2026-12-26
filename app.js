@@ -992,24 +992,33 @@ function diagScore(sel,crop){if(!sel.length)return[];const out=[];
   const rel=!crop||p.f=="*"||p.f.includes(FAM[crop]);let sc=mt.length/sg.length*.6+mt.length/sel.length*.3+(rel?.1:-.15);
   out.push({i,pct:Math.max(5,Math.min(90,Math.round(sc*100))),mt,rel})});
  return out.sort((a,b)=>b.pct-a.pct).slice(0,3)}
-function openDiag(b){const cs=[...new Set((b.crops||[]).map(c=>c.crop))];
- const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Diagnòstic guiat</b><button class="b" id="dx0" aria-label="Tanca">${ic("x",16)}</button></div>
- <div class="mu">Marca el que veus a la planta i l’app et suggerirà les causes més probables. És una ajuda orientativa, no un diagnòstic professional.</div>
- <div class="row"><select id="dcr" class="g1"><option value="">Quin cultiu està afectat?</option>${cs.map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
- ${DSIGN.map(x=>`<label class="row" style="gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-ds="${x[0]}" style="min-height:0;width:22px;height:22px;flex:none;margin-top:2px"><span>${x[1]}</span></label>`).join("")}
- <div class="row"><button class="b p g1" id="dgo" style="justify-content:center">Veure possibles causes</button></div>`);
+function openDiag(b,previous=[],previousCrop=""){const beds=S.beds||[],initialBed=b===undefined?(beds[0]||null):b;
+ const bedOptions=`<option value="">Tots els bancals / encara no ho sé</option>${beds.map(x=>`<option value="${esc(x.id)}"${initialBed&&x.id==initialBed.id?" selected":""}>${esc(x.name)}</option>`).join("")}`;
+ const cropOptions=bed=>{const crops=bed?(bed.crops||[]).map(c=>c.crop):beds.flatMap(x=>(x.crops||[]).map(c=>c.crop));return [...new Set(crops)].sort((a,z)=>a.localeCompare(z,"ca")).map(n=>`<option${n===previousCrop?" selected":""}>${esc(n)}</option>`).join("")};
+ let activeBed=initialBed;
+ const o=ov(`<div class="diag-head"><div><div class="section-kicker">Assistent local · sense connexió</div><b class="g1" style="font:600 22px var(--ser)">Identifica una plaga</b></div><button class="b" id="dx0" aria-label="Tanca">${ic("x",16)}</button></div>
+ <div class="diag-intro">Explica què observes i compararé els símptomes amb les plagues del catàleg. Les fotos no s’analitzen automàticament ni surten del dispositiu.</div>
+ <label class="diag-label" for="dbed">On ho observes?</label><select id="dbed" class="diag-select">${bedOptions}</select>
+ <label class="diag-label" for="dcr">Quin cultiu està afectat? <span>(opcional)</span></label><select id="dcr" class="diag-select"><option value="">Encara no ho sé</option>${cropOptions(activeBed)}</select>
+ <div class="diag-question"><span class="diag-step">1</span><div><b>Què veus a la planta?</b><div class="mu">Pots marcar més d’un símptoma.</div></div></div>
+ <div class="diag-signs">${DSIGN.map(x=>`<label class="diag-sign"><input type="checkbox" data-ds="${x[0]}"${previous.includes(x[0])?" checked":""}><span>${x[1]}</span></label>`).join("")}</div>
+ <div class="diag-note">${ic("info",16)} Les pistes són orientatives. Revisa també l’anvers de les fulles, les tiges i el substrat.</div>
+ <div class="row"><button class="b p g1" id="dgo" style="justify-content:center">Compara els símptomes</button></div>`);
  o.querySelector("#dx0").onclick=closeOv;
- o.querySelector("#dgo").onclick=()=>{const sel=[...o.querySelectorAll("[data-ds]")].filter(e=>e.checked).map(e=>e.dataset.ds),crop=o.querySelector("#dcr").value;
-  if(!sel.length){toast("Marca almenys un símptoma");return}
-  const R=diagScore(sel,crop),lab=id=>DSIGN.find(x=>x[0]==id)[1];
-  const r=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Possibles causes</b><button class="b" id="dx1" aria-label="Tanca">${ic("x",16)}</button></div>
-  ${R.length?R.map(x=>{const p=PESTS[x.i];return `<div class="cr"><div class="row" style="margin-top:0"><b class="g1">${esc(p.n)}</b><span class="tag">${x.pct>=75?"Molt probable":x.pct>=50?"Probable":"Possible"}</span></div><div class="mu">Coincideix amb: ${x.mt.map(lab).map(esc).join("; ")}</div>${x.rel?"":'<div class="mu">Aquesta plaga és poc habitual en aquest cultiu.</div>'}<div class="mu" style="margin-top:4px">Prevenció: ${esc(p.pre)}</div><div class="row"><button class="b p" data-pp="${x.i}">Veure el tractament ecològic</button></div></div>`}).join(""):'<div class="mu">Cap plaga coincideix amb el que has marcat. Prova amb altres símptomes o consulta un tècnic.</div>'}
-  <div class="mu" style="margin-top:8px">Per confirmar-ho, fes una foto i compara-la amb fotos anteriors al diari del bancal, o consulta el servei tècnic de la teva zona.</div>
-  <div class="row"><button class="b g1" id="dph" style="justify-content:center">${ic("foto",18)} Fes una foto d’aquesta plaga</button><input type="file" id="dfi" accept="image/*" capture="environment" hidden></div>`);
+ o.querySelector("#dbed").onchange=e=>{activeBed=beds.find(x=>x.id===e.target.value)||null;o.querySelector("#dcr").innerHTML=`<option value="">Encara no ho sé</option>${cropOptions(activeBed)}`};
+ o.querySelector("#dgo").onclick=()=>{const symptoms=[...o.querySelectorAll("[data-ds]")].filter(e=>e.checked).map(e=>e.dataset.ds),crop=o.querySelector("#dcr").value;
+  if(!symptoms.length){toast("Marca almenys un símptoma");return}
+  const selectedCrop=crop, R=diagScore(symptoms,crop),lab=id=>DSIGN.find(x=>x[0]==id)[1];
+  const r=ov(`<div class="diag-head"><div><div class="section-kicker">Resultat orientatiu</div><b class="g1" style="font:600 22px var(--ser)">Què podria ser?</b></div><button class="b" id="dx1" aria-label="Tanca">${ic("x",16)}</button></div>
+  <div class="diag-note">${ic("info",16)} Comparació local de símptomes, no és una confirmació ni un diagnòstic professional.</div>
+  ${R.length?R.map((x,i)=>{const p=PESTS[x.i],other=DSIGN.filter(s=>s[2].includes(p.n)&&!symptoms.includes(s[0])).slice(0,2);return `<article class="diag-result"><div class="diag-result-title"><div><span class="diag-rank">${i===0?"Més compatible":"També possible"}</span><b>${esc(p.n)}</b></div><span class="tag">${x.rel?"Cultiu compatible":"Menys habitual"}</span></div><div class="mu">S’hi assembla per: ${x.mt.map(lab).map(esc).join("; ")}</div>${other.length?`<div class="diag-follow"><b>Per afinar-ho, comprova també:</b> ${other.map(s=>esc(s[1])).join("; ")}</div>`:""}${x.rel?"":'<div class="mu" style="margin-top:5px">Aquesta plaga és menys habitual en el cultiu indicat.</div>'}<div class="diag-follow"><b>Prevenció:</b> ${esc(p.pre)}</div><div class="row"><button class="b p" data-pp="${x.i}">Veure tractament ecològic</button></div></article>`}).join(""):'<div class="diag-result"><b>No trobo una coincidència clara</b><div class="mu">Marca altres símptomes o demana orientació al servei tècnic de la teva zona.</div></div>'}
+  <div class="row"><button class="b" id="dref">${ic("rot",16)} Afegeix una observació</button><button class="b" id="dph">${ic("foto",18)} Desa una foto</button><input type="file" id="dfi" accept="image/*" capture="environment" hidden></div>
+  <div class="mu">Les fotos es desen al diari d’aquest dispositiu. L’assistent no les interpreta.</div>`);
   r.querySelector("#dx1").onclick=closeOv;
-  r.querySelectorAll("[data-pp]").forEach(e=>e.onclick=()=>{closeOv();const sb=document.querySelector('[data-sg="ce"]');if(sb)sb.click();const pp=document.getElementById("pp");if(pp){pp.value=e.dataset.pp;if(pp.onchange)pp.onchange();if(pp.scrollIntoView)pp.scrollIntoView({block:"center"})}});
-  r.querySelector("#dph").onclick=()=>r.querySelector("#dfi").click();
-  r.querySelector("#dfi").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)fotoDialog(b,f,{pest:true,crop})}}}
+  r.querySelector("#dref").onclick=()=>{closeOv();openDiag(activeBed,symptoms,selectedCrop)};
+  r.querySelectorAll("[data-pp]").forEach(e=>e.onclick=()=>{if(!activeBed){toast("Tria un bancal abans de consultar el tractament");return}closeOv();sel=activeBed.id;tab="map";render();const sb=document.querySelector('[data-sg="ce"]');if(sb)sb.click();const pp=document.getElementById("pp");if(pp){pp.value=e.dataset.pp;if(pp.onchange)pp.onchange();if(pp.scrollIntoView)pp.scrollIntoView({block:"center"})}});
+  r.querySelector("#dph").onclick=()=>{if(!activeBed){toast("Tria un bancal per desar-hi la foto");return}r.querySelector("#dfi").click()};
+  r.querySelector("#dfi").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f&&activeBed)fotoDialog(activeBed,f,{pest:true,crop:selectedCrop})}}}
 /* ---- Varietats tradicionals catalanes i banc de llavors ---- */
 const VARS=[{n:"Mongeta del ganxet",c:"Mongeta tendra",z:"Vallès Oriental i Maresme",t:"DOP",o:"Mongeta de gra gros i pell fina, molt cremosa."},
  {n:"Fesol de Santa Pau",c:"Mongeta tendra",z:"Garrotxa",t:"IGP",o:"Fesol de gra petit i pell fina, cultivat a la Garrotxa."},
@@ -1467,6 +1476,7 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
  h+=`<div class="card" id="cd-td"><div class="row" style="margin-top:0"><b class="g1">Per fer avui</b><span class="tag">${td.length} ${td.length==1?"tasca":"tasques"}</span></div>${td.length?grp("w")+grp("f")+grp("h"):`<div class="mu">${S.beds.some(b=>(b.crops||[]).some(c=>c.sown))?"Res pendent per avui. Pots revisar els bancals o consultar les alertes.":"Quan sembris o plantis alguna cosa, aquí veuràs què toca fer cada dia."}</div>`}<div class="row"><button class="b g1" data-go="agenda" style="justify-content:center">Obre l’agenda completa ${ic("agenda",16)}</button></div></div>`;
  const alr=a=>`<div class="${AC[a.k]}" style="display:block"><div>${esc(a.t)}</div>${a.act?`<div class="row"><button class="b" data-ak="snz" data-ab="${a.act.b}" data-ac="${a.act.c}">Posposa 3 dies</button><button class="b p" data-ak="done" data-ab="${a.act.b}" data-ac="${a.act.c}">Collit</button></div>`:""}</div>`;
  h+=`<div class="card" id="cd-al"><div class="row" style="margin:0"><b class="g1">Alertes</b><span class="tag">${alertCount}</span></div>${al.length?al.slice(0,3).map(alr).join("")+(al.length>3?`<details data-dk="al"${DO.al?" open":""}><summary class="more">Mostra ${al.length-3} ${al.length-3==1?"alerta":"alertes"} més</summary>${al.slice(3).map(alr).join("")}</details>`:""):`<div class="mu">No hi ha alertes actives. Tot tranquil, però continua revisant els bancals.</div>`}</div>`;
+ h+=`<section class="pest-agent-card" aria-labelledby="pest-agent-title"><div class="pest-agent-mark" aria-hidden="true">✳</div><div class="section-kicker">Assistent local · privat i offline</div><h2 id="pest-agent-title">Has vist alguna cosa estranya?</h2><p>Descriu els símptomes i compara possibles plagues amb els cultius del teu hort.</p><button class="b pest-agent-button" id="pest-agent-open">${ic("info",18)} Identifica una plaga</button></section>`;
  h+=strip()+adviceCard();
  const pn=plantNow();if(pn)h+=dtl("n","Plantar aquest mes",pn.replace('<div class="card"><b>Plantar aquest mes</b>','').replace(/<\/div>$/,''));
  const l=[];S.beds.forEach(b=>(b.crops||[]).forEach((c,ci)=>{const s=span(c);if(s){const st=stageOf(c);let d=(st&&st.harv)||s[0];if(c.snz&&d<c.snz)d=c.snz;l.push({b,c,ci,s,st,d})}}));l.sort((a,c)=>a.d<c.d?-1:1);
@@ -1477,6 +1487,7 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
  m.innerHTML=h;
  m.querySelectorAll("details[data-dk]").forEach(e=>e.ontoggle=()=>{DO[e.dataset.dk]=e.open});
  m.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>{tab=e.dataset.go;render()});
+ const pestAgent=$("#pest-agent-open");if(pestAgent)pestAgent.onclick=()=>openDiag(null);
  m.querySelectorAll("[data-gs]").forEach(e=>e.onclick=()=>{const i=+e.dataset.gs;if(!IDX.tut.includes(i)){IDX.tut.push(i);saveIdx()}GUIDE[i][2]()});
  m.querySelectorAll("[data-scr]").forEach(e=>e.onclick=()=>{const x=document.getElementById(e.dataset.scr);if(x)x.scrollIntoView({behavior:"smooth",block:"start"})});
  m.querySelectorAll("[data-tk]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.bd);if(b)qlog(b,e.dataset.tk,e.dataset.tk=="w"?"Reg apuntat":"Adob apuntat")});
