@@ -1,15 +1,16 @@
 const F={S:"Solanàcies",C:"Cucurbitàcies",L:"Lleguminoses",B:"Crucíferes",U:"Umbel·líferes",A:"Al·liàcies",Q:"Amarantàcies",K:"Asteràcies",M:"Lamiàcies",R:"Rosàcies"};
-const RN={"Carbassó":"Carabassó","Carbassa":"Carabassa","Espinacs":"Espinac","Mongeta":"Mongeta tendra","Bok choy":"Pak choi"};
+const RN={"Carbassó":"Carabassó","Carbassa":"Carabassa","Espinacs":"Espinac","Mongeta":"Mongeta tendra","Bok choy":"Pak choi","Batata":"Moniato","Ravenet":"Rave"};
+const MP={"Flor de carabassa":["Carabassa","flor",50,70,"Flor groga comestible, que es menja arrebossada o farcida."],"Flor de carabassó":["Carabassó","flor",45,60,"Flor groga comestible del carabassó, delicada i de sabor suau."],"All tendre":["All","all tendre",90,120,"All collit jove, abans de formar els grans: tendre i de gust suau."],"Fava tendra":["Fava","fava tendra",120,150,"Faves collides verdes, amb la beina i el gra tendres."],"Brots de soja":["Soja verda","germinats",3,6,"Germinats de soja, tendres i cruixents, molt usats en cuina asiàtica."],"Brots de rave":["Rave","germinats",6,10,"Germinats picants de rave, que es mengen crus."],"Brots de bròquil":["Bròquil","germinats",5,8,"Germinats de bròquil, rics en sulforafà, per menjar crus."],"Brots de ceba":["Ceba","ceba tendra",20,30,"Fulles verdes i tendres de ceba collides joves, de sabor suau."],"Nabiza":["Nap","nabiza",40,60,"Fulles tendres del nap, que es mengen bullides o saltades."],"Grelo":["Nap","grelo",60,90,"Fulles i inflorescències tendres del nap, de sabor lleugerament amarg."],"Bleda de colors":["Bleda","de colors",60,80,"Bleda de penques vermelles, grogues o rosades, tan ornamental com comestible."]},PD={},PH={};for(const k in MP){const q=MP[k];PD[q[0]+"|"+q[1]]=[q[2],q[3]];(PH[q[0]]=PH[q[0]]||[]).push(q[1])}
 const CROPS={};`Agrella|🌿|50|70|Poligonàcies|Rumex acetosa|Herba perenne de fulles verdes i àcides, de gust llimonós, per a amanides i salses.
 Albergínia|🍆|90|120|S|Solanum melongena|Fruit morat i carnós de forma allargada, que es menja sempre cuit.
 All|🧄|180|240|A|Allium sativum|Bulb dividit en grans, d’olor intensa, base de la cuina mediterrània.
 All elefant|🧄|240|300|A|Allium ampeloprasum|Bulb molt gran, de sabor suau, emparentat amb el porro.
-All tendre|🧄|90|120|A|Allium sativum|All collit jove, abans de formar els grans: tendre i de gust suau.
+Alvocat|🥑|1095|1460|Lauràcies|Persea americana|Arbre de fruit cremós i ric en greixos saludables; no dona collita fins als 3-5 anys.
 Amarant|🌾|60|90|Q|Amaranthus|Planta de fulles comestibles i llavors riques en proteïna.
 Api|🥬|100|130|U|Apium graveolens|Hortalissa de tiges cruixents i aromàtiques, bona crua o en sofregits.
 Api-rave|🌰|150|180|U|Apium graveolens var. rapaceum|Api cultivat per la seva arrel rodona, de sabor intens.
+Arrel de lotus|🌸|150|240|Nelumbonàcies|Nelumbo nucifera|Rizoma cruixent de la flor de lotus, de cultiu aquàtic, amb forats característics.
 Bardana|🌿|120|150|K|Arctium lappa|Planta d’arrel llarga i fosca, de gust terrós (gobo).
-Batata|🍠|120|150|Convolvulàcies|Ipomoea batatas|Tubercle dolç de pell rogenca i polpa taronja o blanca; també dit moniato.
 Bimi|🥦|70|90|B|Brassica oleracea|Híbrid de bròquil i bròquil xinès, de tiges llargues, tendres i dolces.
 Blat de moro dolç|🌽|80|100|Poàcies|Zea mays|Panotxa de grans tendres i dolços que es mengen bullits o a la brasa.
 Bleda|🥬|55|75|Q|Beta vulgaris|Hortalissa de fulles grosses i penca blanca, molt present a la cuina catalana.
@@ -18,11 +19,7 @@ Bròquil|🥦|75|100|B|Brassica oleracea var. italica|Inflorescència verda i co
 Bròquil xinès|🥦|50|70|B|Brassica oleracea var. alboglabra|Hortalissa de tiges i fulles verdes, lleugerament amargant (gai lan).
 Brots d’alfals|🌱|5|7|L|Medicago sativa|Germinats tendres i cruixents d’alfals, per a amanides i entrepans.
 Brots de bambú|🎍|365|1095|Poàcies|Bambusoideae|Brots tendres de bambú, cruixents, típics de la cuina asiàtica.
-Brots de bròquil|🌱|5|8|B|Brassica oleracea var. italica|Germinats de bròquil, rics en sulforafà, per menjar crus.
-Brots de ceba|🌱|20|30|A|Allium cepa|Fulles verdes i tendres de ceba collides joves, de sabor suau.
 Brots de falguera|🌿|365|730|Onocleàcies|Matteuccia struthiopteris|Brots enrotllats de falguera abans de desplegar-se, comestibles només cuits.
-Brots de rave|🌱|6|10|B|Raphanus sativus|Germinats picants de rave, que es mengen crus.
-Brots de soja|🌱|3|6|L|Glycine max|Germinats de soja, tendres i cruixents, molt usats en cuina asiàtica.
 Calçot|🧅|150|210|A|Allium cepa|Ceba tendra i allargada que es crema a la brasa i es menja amb salsa romesco.
 Canonges|🥬|40|60|Valerianàcies|Valerianella locusta|Fulles petites i tendres, de gust suau, pròpies de l’hivern.
 Caputxina|🌼|60|90|Tropeolàcies|Tropaeolum majus|Planta de flors i fulles comestibles, de gust picant semblant al dels créixens.
@@ -45,6 +42,7 @@ Col verda|🥬|70|100|B|Brassica oleracea var. viridis|Col de fulles verdes, ide
 Col xinesa|🥬|60|80|B|Brassica rapa subsp. pekinensis|Col allargada de fulles clares i tendres, suau i cruixent.
 Coliflor|🥦|80|120|B|Brassica oleracea var. botrytis|Inflorescència blanca i compacta, suau, que es menja cuita.
 Col-rave|🥬|60|80|B|Brassica oleracea var. gongylodes|Tija engruixida en forma de bola, cruixent i dolça.
+Créixens|🌿|40|60|B|Nasturtium officinale|Planta aquàtica de fulles picants, per a amanides i sopes.
 Cúrcuma fresca|🟠|240|300|Zingiberàcies|Curcuma longa|Rizoma taronja i aromàtic, usat com a colorant i espècia.
 Daikon|⚪|50|70|B|Raphanus sativus var. longipinnatus|Rave llarg i blanc, suau i sucós, d’origen japonès.
 Dent de lleó|🌼|60|90|K|Taraxacum officinale|Planta de fulles dentades i lleugerament amargues, per a amanides.
@@ -58,14 +56,10 @@ Espinac|🥬|35|55|Q|Spinacia oleracea|Fulles verd fosc riques en ferro, que es 
 Espinac de Malabar|🥬|50|70|Basel·làcies|Basella alba|Enfiladissa tropical de fulles carnoses i mucilaginoses.
 Espinac de Nova Zelanda|🥬|55|75|Aizoàcies|Tetragonia tetragonioides|Planta rastrera de fulles carnoses que resisteix bé la calor.
 Fava|🫛|140|180|L|Vicia faba|Llegum de gra gros, tendre quan és verd i sec quan madura.
-Fava tendra|🫛|120|150|L|Vicia faba|Faves collides verdes, amb la beina i el gra tendres.
 Fisalis|🟡|100|130|S|Physalis peruviana|Baia petita de gust dolç i àcid, dins d’un calze de paper.
-Flor de carabassa|🌼|50|70|C|Cucurbita maxima|Flor groga comestible, que es menja arrebossada o farcida.
-Flor de carabassó|🌼|45|60|C|Cucurbita pepo|Flor groga comestible del carabassó, delicada i de sabor suau.
 Fonoll|🌿|80|110|U|Foeniculum vulgare|Bulb carnós i aromàtic de sabor anisat.
 Fulles de mostassa|🥬|25|40|B|Brassica juncea|Fulles verdes de sabor picant, que s’usen crues o saltades.
 Gingebre|🟤|240|300|Zingiberàcies|Zingiber officinale|Rizoma picant i aromàtic, fresc o sec.
-Grelo|🥬|60|90|B|Brassica rapa subsp. rapa|Fulles i inflorescències tendres del nap, de sabor lleugerament amarg.
 Iuca|🥔|240|360|Euforbiàcies|Manihot esculenta|Arrel farinosa i rica en midó; s’ha de cuinar sempre.
 Jícama|🥔|150|180|L|Pachyrhizus erosus|Arrel cruixent i dolça, amb un sabor semblant al de la poma.
 Komatsuna|🥬|30|45|B|Brassica rapa var. perviridis|Verdura de fulles verdes d’origen japonès, suau i de creixement ràpid.
@@ -76,7 +70,6 @@ Meló amarg|🥒|70|100|C|Momordica charantia|Fruit verd i arrugat de sabor molt
 Mizuna|🥬|30|45|B|Brassica rapa var. nipposinica|Fulles verdes en forma de ploma, de sabor lleugerament picant.
 Mongeta tendra|🫛|55|75|L|Phaseolus vulgaris|Llegum que es menja amb tota la beina, verd i tendre.
 Moniato|🍠|120|150|Convolvulàcies|Ipomoea batatas|Tubercle dolç de polpa taronja, blanca o morada, que es menja cuit.
-Nabiza|🥬|40|60|B|Brassica rapa subsp. rapa|Fulles tendres del nap, que es mengen bullides o saltades.
 Nap|⚪|50|70|B|Brassica rapa subsp. rapa|Arrel rodona, blanca i morada, de sabor lleugerament picant.
 Napicol|⚪|90|120|B|Brassica napus var. napobrassica|Arrel gran, semblant al nap però més dolça i carnosa.
 Nopal|🌵|365|730|Cactàcies|Opuntia ficus-indica|Penca tendra de figuera de moro, que es menja cuita.
@@ -86,6 +79,7 @@ Oca|🥔|180|240|Oxalidàcies|Oxalis tuberosa|Petit tubercle andí de colors viu
 Ocra|🫛|60|90|Malvàcies|Abelmoschus esculentus|Beina verda i allargada, mucilaginosa, que espesseix els guisats.
 Ortiga|🌿|40|60|Urticàcies|Urtica dioica|Planta de fulles urticants que, un cop cuita, és tendra i nutritiva.
 Pak choi|🥬|40|55|B|Brassica rapa subsp. chinensis|Verdura xinesa (també dita bok choy) de penques blanques i fulles verd fosc, de creixement ràpid.
+Palmito|🌴|1095|1825|Arecàcies|Bactris gasipaes|Cor tendre i blanc de certes palmeres, cruixent i suau.
 Pastanaga|🥕|80|120|U|Daucus carota|Arrel taronja i dolça, rica en betacarotè.
 Patata|🥔|90|130|S|Solanum tuberosum|Tubercle farinós, base de l’alimentació a molts països.
 Pebrot|🫑|90|120|S|Capsicum annuum|Fruit buit i carnós, verd, vermell o groc, dolç o picant.
@@ -94,7 +88,6 @@ Porro|🧅|150|210|A|Allium ampeloprasum|Tija blanca i llarga de sabor suau, per
 Radicchio|🥬|90|110|K|Cichorium intybus|Xicoira vermella de fulles amargants i cruixents.
 Rave|🌰|22|35|B|Raphanus sativus|Arrel petita, vermella i picant, de creixement molt ràpid.
 Rave picant|🌰|240|365|B|Armoracia rusticana|Arrel blanca de sabor fort i picant, que es ratlla com a condiment.
-Ravenet|🌰|22|35|B|Raphanus sativus|Rave petit i rodó, cruixent i lleugerament picant.
 Remolatxa|🟣|55|80|Q|Beta vulgaris|Arrel dolça de color vermell intens, crua o cuita.
 Romanesco|🥦|80|100|B|Brassica oleracea var. botrytis|Inflorescència verda en espiral fractal, de sabor suau entre coliflor i bròquil.
 Ruca|🥬|30|45|B|Eruca vesicaria|Fulles verdes de sabor picant i lleugerament amarg.
@@ -112,7 +105,6 @@ Enciam romà|🥬|55|75|K|Lactuca sativa var. longifolia|Enciam allargat de full
 Enciam iceberg|🥬|70|90|K|Lactuca sativa var. capitata|Enciam de cabdell rodó i compacte, de fulles cruixents i suaus.
 Enciam fulla de roure|🥬|45|65|K|Lactuca sativa var. crispa|Enciam de fulles lobulades com les del roure, tendres i de gust suau.
 Enciam cogollo|🥬|50|70|K|Lactuca sativa|Cabdell petit i compacte de fulles tendres i dolces, ideal per a amanides.
-Bleda de colors|🥬|60|80|Q|Beta vulgaris|Bleda de penques vermelles, grogues o rosades, tan ornamental com comestible.
 Menta|🌿|70|100|M|Mentha spicata|Herba perenne de fulles fresques i aromàtiques, per a infusions, postres i cuina.
 Romaní|🌿|90|120|M|Salvia rosmarinus|Arbust aromàtic de fulles com agulles, de la cuina i les infusions.
 Farigola|🌿|60|90|M|Thymus vulgaris|Mata baixa de fulles petites, imprescindible a la cuina mediterrània.
@@ -154,10 +146,7 @@ Síndria|🍉|90|115|C|Citrullus lanatus|Fruit gran, refrescant, de polpa vermel
 CROPS.Altre=["🌱",60,90,"",""];
 const CN=Object.keys(CROPS).filter(k=>k!="Altre").sort((a,b)=>a.localeCompare(b,"ca")).concat("Altre");
 const SVGI={"Bleda":"bleda","Bleda de colors":"bledac","Enciam":"enc","Enciam romà":"romana","Enciam iceberg":"iceberg","Enciam fulla de roure":"roure","Enciam cogollo":"cogollo","Escarola":"escarola","Endívia":"endivia","Radicchio":"radicchio","Ruca":"ruca","Canonges":"canonges"};
-const cropPhotos=Object.create(null);
-const cropIcon=(n,z)=>SVGI[n]?`<svg class="ci" width="${z}" height="${z}" aria-hidden="true"><use href="#c-${SVGI[n]}"/></svg>`:(CROPS[n]||CROPS.Altre)[0];
-const ico=(n,z=18)=>{const p=cropPhotos[n];if(!p||!/^[-a-z0-9]+\\.webp$/.test(p))return cropIcon(n,z);return `<span class="crop-photo-wrap" style="display:inline-grid;place-items:center;vertical-align:middle;width:${z}px;height:${z}px"><span style="grid-area:1/1">${cropIcon(n,z)}</span><img src="assets/crops/${p}" alt="" loading="lazy" decoding="async" width="${z}" height="${z}" style="grid-area:1/1;width:100%;height:100%;object-fit:cover;border-radius:20%;background:var(--bg,#fff)" onerror="this.remove()"></span>`};
-fetch("assets/crops/manifest.json").then(r=>r.ok?r.json():null).then(m=>{if(!m||typeof m!=="object")return;for(const [n,p] of Object.entries(m))if(CROPS[n]&&typeof p==="string"&&/^[-a-z0-9]+\\.webp$/.test(p))cropPhotos[n]=p;if(typeof render==="function"&&typeof S!=="undefined"&&S)render()}).catch(()=>{});
+const ico=(n,z=18)=>SVGI[n]?`<svg class="ci" width="${z}" height="${z}" aria-hidden="true"><use href="#c-${SVGI[n]}"/></svg>`:(CROPS[n]||CROPS.Altre)[0];
 /* ---- Icones botàniques generades (una de diferent per a cada hortalissa sense emoji propi) ---- */
 const CL={g1:"#5f7d35",g2:"#7d9440",g3:"#a7b663",g4:"#4a7a4a",g5:"#c9d58c",lm:"#b7cf3d",w:"#efe9d0",wh:"#f8f4e6",y:"#e3b341",o:"#e0883a",r:"#b5473a",p:"#7d3b6a",pk:"#d98aa0",br:"#8a6a4a",tn:"#cdb083",bk:"#3a2f2a",bl:"#5a7fb8"};
 const K=x=>CL[x]||x,TX="var(--tx)";
@@ -287,6 +276,7 @@ Col verda|ros|7,5,8,g4,g2
 Col xinesa|ball|2,g5,g2
 Coliflor|flo|1,wh,g3
 Col-rave|bu|4,g5,g1
+Créixens|sp|0,g1,g2
 Daikon|rt|2,wh,g2
 Dent de lleó|lf|5,g3,y
 Escalunya|bu|2,#c78a5a,g2
@@ -520,7 +510,7 @@ function applyBackup(j){if(j.gardens){IDX.list.forEach(g=>{try{localStorage.remo
   if(!IDX.list.find(g=>g.id==IDX.cur))IDX.cur=IDX.list[0].id;saveIdx();S=loadG(IDX.cur);mig();if(S.demo)refreshDemo()}
  else{S=Object.assign(blank(),j);mig();save()}
  resetView();render();updHead()}
-function mn(){S.beds.forEach(b=>{(b.crops||[]).forEach(c=>c.crop=RN[c.crop]||c.crop);(b.log||[]).forEach(x=>{if(x.t=="h"&&x.n)x.n=RN[x.n]||x.n})})}
+function mn(){S.beds.forEach(b=>{(b.crops||[]).forEach(c=>{c.crop=RN[c.crop]||c.crop;const p=MP[c.crop];if(p){c.crop=p[0];c.prod=p[1]}});(b.log||[]).forEach(x=>{if((x.t=="h"||x.t=="c")&&x.n){x.n=RN[x.n]||x.n;const p=MP[x.n];if(p){x.n=p[0];x.prod=p[1]}}})})}
 function mig(){mn();S.tm=S.tm||{};if(!S.garden){S.garden={w:9,h:10};S.beds.forEach(b=>["x","y","w","h"].forEach(k=>b[k]=Math.round(b[k]/40*10)/10))}}
 function load(){initStore()}
 const G=()=>S.garden,SC=()=>360/G().w,sn=v=>Math.round(v*10)/10;
@@ -577,6 +567,7 @@ const SEEDX={"Romaní":120,"Farigola":60,"Orenga":45,"Marduix":40,"Sàlvia":60,"
 function off(n){const o=OFFC[n];if(o!==undefined)return o;const f=(CROPS[n]||[])[3];return OFFF[f]!==undefined?OFFF[f]:21}
 function days(c){const e=CROPS[c.crop]||CROPS.Altre;
  if(c.crop=="Altre"&&c.days)return[+c.days,+c.days+20];
+  const pd=c.prod&&PD[c.crop+"|"+c.prod];if(pd)return pd.slice();
  if(SEEDX[c.crop]!==undefined){const x=c.m=="p"?0:SEEDX[c.crop];return[e[1]+x,e[2]+x]}
  if(c.m!="p")return[e[1],e[2]];
  const o=off(c.crop);if(!o)return[e[1],e[2]];const a=Math.max(10,e[1]-o);return[a,Math.max(a+10,e[2]-o)]}
@@ -724,9 +715,11 @@ Albergínia|50|80
 All|10|25
 All elefant|20|30
 All tendre|8|20
+Alvocat|500|500
 Amarant|20|40
 Api|30|40
 Api-rave|30|40
+Arrel de lotus|100|100
 Bardana|15|40
 Batata|30|90
 Bimi|30|40
@@ -765,6 +758,7 @@ Col verda|40|50
 Col xinesa|35|40
 Coliflor|50|60
 Col-rave|25|30
+Créixens|15|20
 Cúrcuma fresca|25|40
 Daikon|15|30
 Dent de lleó|20|25
@@ -812,6 +806,7 @@ Oca|30|60
 Ocra|40|70
 Ortiga|30|40
 Pak choi|20|30
+Palmito|200|300
 Pastanaga|5|25
 Patata|30|70
 Pebrot|40|60
@@ -1162,16 +1157,16 @@ function harvestDone(b,i){const c=b.crops[i];if(!c)return;
  const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">Collita de ${esc(c.crop)}</b><button class="b" id="hx" aria-label="Tanca">${ic("x",16)}</button></div><div class="mu">Apunta quant has collit (opcional) per veure el balanç de la temporada.</div><div class="row"><input type="number" id="hq" min="0" step="0.1" inputmode="decimal" placeholder="Quantitat" style="width:130px"><select id="hu"><option value="kg">kg</option><option value="g">g</option><option value="u">unitats</option></select></div><label class="row" style="gap:10px"><input type="checkbox" id="hl" style="min-height:0;width:22px;height:22px"> Era l’última collita: retira el cultiu del bancal</label><div class="row"><button class="b p g1" id="hok" style="justify-content:center">Desa la collita</button></div>`);
  o.querySelector("#hx").onclick=closeOv;
  o.querySelector("#hok").onclick=()=>{const q=parseFloat(o.querySelector("#hq").value);if(harvestSave(b,i,isNaN(q)?null:q,o.querySelector("#hu").value,o.querySelector("#hl").checked))closeOv()}}
-function harvestSave(b,i,q,u,last){const c=b.crops[i];if(!c)return;if(last&&!confirmCropRemoval(b,c,`Has indicat que aquesta és l’última collita de ${c.crop}. Vols retirar la planta del bancal?`))return false;const removedCells=last?cropGridCount(b,c):0;const cname=c.crop,firstYr=!S.beds.some(bb=>(bb.log||[]).some(x=>x.t=="c"&&x.n==cname&&(x.d||"").slice(0,4)==today().slice(0,4)));c.id=c.id||uid();const e={k:uid(),t:"c",d:today(),n:c.crop,ci:c.id,a:Math.round(cropAreaNow(b,c)*100)/100};if(q!=null&&q>=0){e.q=q;e.u=u}(b.log=b.log||[]).push(e);
- if(last){b.log.push({k:uid(),t:"h",d:today(),n:c.crop,s:c.sown,m:c.m||"s"});dropCells(b,c.id);b.crops.splice(i,1);toast(c.crop+" collit i retirat"+(removedCells?" · "+removedCells+" quadres alliberats al croquis":""))}
+function harvestSave(b,i,q,u,last){const c=b.crops[i];if(!c)return;if(last&&!confirmCropRemoval(b,c,`Has indicat que aquesta és l’última collita de ${c.crop}. Vols retirar la planta del bancal?`))return false;const removedCells=last?cropGridCount(b,c):0;const cname=c.crop,firstYr=!S.beds.some(bb=>(bb.log||[]).some(x=>x.t=="c"&&x.n==cname&&(x.d||"").slice(0,4)==today().slice(0,4)));c.id=c.id||uid();const e={k:uid(),t:"c",d:today(),n:c.crop,ci:c.id,a:Math.round(cropAreaNow(b,c)*100)/100};if(c.prod)e.prod=c.prod;if(q!=null&&q>=0){e.q=q;e.u=u}(b.log=b.log||[]).push(e);
+ if(last){b.log.push({k:uid(),t:"h",d:today(),n:c.crop,s:c.sown,m:c.m||"s",prod:c.prod});dropCells(b,c.id);b.crops.splice(i,1);toast(c.crop+" collit i retirat"+(removedCells?" · "+removedCells+" quadres alliberats al croquis":""))}
  else{c.snz=add(today(),7);toast("Collita apuntada; avís silenciat 7 dies")}
  save();render();if(firstYr)radarOffer("collita",{crop:cname});return true}
-function harvStats(y){const R={};S.beds.forEach(b=>(b.log||[]).forEach(e=>{if(e.t!="c"||(e.d||"").slice(0,4)!=String(y))return;const r=R[e.n]=R[e.n]||{kg:0,u:0,n:0,ar:{}};r.n++;if(e.q!=null){if(e.u=="u")r.u+=e.q;else r.kg+=e.u=="g"?e.q/1000:e.q}if(e.a)r.ar[b.id+"|"+(e.ci||"")]=e.a}));
- return Object.keys(R).map(n=>{const r=R[n];return{n,kg:r.kg,u:r.u,ev:r.n,ar:Object.values(r.ar).reduce((a,v)=>a+v,0)}}).sort((a,b)=>b.kg-a.kg)}
+function harvStats(y){const R={};S.beds.forEach(b=>(b.log||[]).forEach(e=>{if(e.t!="c"||(e.d||"").slice(0,4)!=String(y))return;const kk=e.n+(e.prod?"|"+e.prod:"");const r=R[kk]=R[kk]||{kg:0,u:0,n:0,ar:{}};r.n++;if(e.q!=null){if(e.u=="u")r.u+=e.q;else r.kg+=e.u=="g"?e.q/1000:e.q}if(e.a)r.ar[b.id+"|"+(e.ci||"")]=e.a}));
+ return Object.keys(R).map(k=>{const r=R[k],q=k.split("|"),n=q[0];return{n,p:q[1]||"",kg:r.kg,u:r.u,ev:r.n,ar:Object.values(r.ar).reduce((a,v)=>a+v,0)}}).sort((a,b)=>b.kg-a.kg)}
 const n2=x=>(Math.round(x*100)/100).toString().replace(".",",");
 function harvCard(){const years=new Set([new Date().getFullYear()]);S.beds.forEach(b=>(b.log||[]).forEach(e=>{if(e.t=="c"&&e.d)years.add(+e.d.slice(0,4))}));
  const ys=[...years].sort((a,b)=>b-a),L=harvStats(hy),tk=L.reduce((a,x)=>a+x.kg,0),tu=L.reduce((a,x)=>a+x.u,0);
- const body=`<div class="row">${ys.map(y=>`<button class="b${y==hy?" p":""}" data-hy="${y}">${y}</button>`).join("")}</div>`+(L.length?L.map(x=>`<div class="hist" style="display:block"><div>${ico(x.n,18)} <b>${esc(x.n)}</b> <span class="mu">· ${x.ev} ${x.ev==1?"collita":"collites"}</span></div><div class="mu">${x.kg?n2(x.kg)+" kg":""}${x.kg&&x.u?" + ":""}${x.u?n2(x.u)+" unitats":""}${!x.kg&&!x.u?"sense pes apuntat":""}${x.kg&&x.ar?" · "+n2(x.kg/x.ar)+" kg/m² ("+n2(x.ar)+" m²)":""}</div></div>`).join("")+`<div class="hist"><b>Total ${hy}</b><span>${n2(tk)} kg${tu?" + "+n2(tu)+" unitats":""}</span></div>`:'<div class="mu">Encara no hi ha collites apuntades. Quan collis, toca «Collit» (o el botó de la cistella a la fitxa del bancal) i apunta el pes.</div>');
+ const body=`<div class="row">${ys.map(y=>`<button class="b${y==hy?" p":""}" data-hy="${y}">${y}</button>`).join("")}</div>`+(L.length?L.map(x=>`<div class="hist" style="display:block"><div>${ico(x.n,18)} <b>${esc(x.n)}</b>${x.p?` <span class="mu">(${esc(x.p)})</span>`:""} <span class="mu">· ${x.ev} ${x.ev==1?"collita":"collites"}</span></div><div class="mu">${x.kg?n2(x.kg)+" kg":""}${x.kg&&x.u?" + ":""}${x.u?n2(x.u)+" unitats":""}${!x.kg&&!x.u?"sense pes apuntat":""}${x.kg&&x.ar?" · "+n2(x.kg/x.ar)+" kg/m² ("+n2(x.ar)+" m²)":""}</div></div>`).join("")+`<div class="hist"><b>Total ${hy}</b><span>${n2(tk)} kg${tu?" + "+n2(tu)+" unitats":""}</span></div>`:'<div class="mu">Encara no hi ha collites apuntades. Quan collis, toca «Collit» (o el botó de la cistella a la fitxa del bancal) i apunta el pes.</div>');
  return `<details class="card" data-dk="b"${DO.b?" open":""}><summary>Balanç de collita</summary>${body}</details>`}
 /* ---- Aigua i reg ---- */
 function waterStats(days){const t=today(),from=add(t,-(days-1)),L=S.lpm2||8;let applied=0,saved=0,act=0,rainL=0,area=0,elig=0;
@@ -1265,7 +1260,7 @@ function sheet(b){
  b.crops=b.crops||[];const lg=(b.log||[]).slice().sort((p,q)=>p.d<q.d?1:-1),t=today();
  const rows=b.crops.map((c,i)=>{const s=span(c),e=CROPS[c.crop];
   const msg=s?(t<s[0]?"d’aquí "+diff(t,s[0])+" dies":t<=s[1]?"ja es pot collir":"collita passada"):"";
-  return `<div class="cr"><div class="row"><b class="g1">${ico(c.crop,20)} ${esc(c.crop)}</b><button class="b" data-ci="${esc(c.crop)}" aria-label="Fitxa del cultiu">${ic("info",16)}</button>${c.sown?`<button class="b" data-hr="${i}" aria-label="Apunta una collita">${ic("collita",16)}</button>`:""}<button class="b d" data-cd="${i}">${ic("x",14)}</button></div>${dem(c.crop)===null?"":`<div class="mu">Efecte al sòl: ${DL[dem(c.crop)]}</div>`}${cinfo(b,c)}<div class="row"><label>Origen</label><select data-cm="${i}" class="g1"><option value="s"${c.m=="p"?"":" selected"}>Llavor (sembra)</option><option value="p"${c.m=="p"?" selected":""}>Plàntula (trasplantament)</option></select></div>`+
+  return `<div class="cr"><div class="row"><b class="g1">${ico(c.crop,20)} ${esc(c.crop)}${c.prod?` <span class="mu">(${esc(c.prod)})</span>`:""}</b><button class="b" data-ci="${esc(c.crop)}" aria-label="Fitxa del cultiu">${ic("info",16)}</button>${c.sown?`<button class="b" data-hr="${i}" aria-label="Apunta una collita">${ic("collita",16)}</button>`:""}<button class="b d" data-cd="${i}">${ic("x",14)}</button></div>${dem(c.crop)===null?"":`<div class="mu">Efecte al sòl: ${DL[dem(c.crop)]}</div>`}${cinfo(b,c)}<div class="row"><label>Origen</label><select data-cm="${i}" class="g1"><option value="s"${c.m=="p"?"":" selected"}>Llavor (sembra)</option><option value="p"${c.m=="p"?" selected":""}>Plàntula (trasplantament)</option></select></div>`+
   (c.sown?`<div class="row"><label>${c.m=="p"?"Trasplantat el":"Sembrat el"}</label><input type="date" data-cs="${i}" value="${c.sown}"><span class="mu">${ago(c.sown)}</span></div>`+
    (c.crop=="Altre"?`<div class="row"><label>Dies fins a collir</label><input type="number" data-cy="${i}" value="${c.days||""}" style="width:90px"></div>`:"")+
    (s?`<div>${ic("collita",16)} ${fmt(s[0])} – ${fmt(s[1])} <span class="mu">· ${msg}</span></div>${stg(c)}`:"")
@@ -1544,33 +1539,10 @@ async function syncRecover(code){const hash=await syncHash(code),payload=await s
 function syncCard(){const code=localStorage.getItem(RECOVERY_KEY);return `<div class="card"><b>Sincronització entre dispositius</b><div class="mu">Puja el teu hort al núvol sense registrar-te ni facilitar cap dada personal. L’app crea una identitat anònima al dispositiu. La sincronització és manual.</div><div class="row"><button class="b p g1" id="sup">Puja aquest hort i les fotos</button></div>${code?`<div class="cr"><b>El teu codi de recuperació</b><div class="mu">Guarda’l fora del mòbil. El necessitaràs per recuperar l’hort si canvies de dispositiu o esborres les dades del navegador.</div><div class="code" style="font-size:15px;letter-spacing:1px;overflow-wrap:anywhere;font-weight:700">${esc(code)}</div><button class="b" id="scopy">Copia el codi</button></div>`:`<div class="mu">En fer la primera pujada es generarà un codi secret de recuperació. Desa’l en un lloc segur.</div>`}<div class="cr"><b>Recupera el teu hort en aquest dispositiu</b><label for="srcode">Codi de recuperació</label><input id="srcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enganxa aquí el teu codi" style="width:100%"><button class="b g1" id="srecover">Recupera del núvol</button></div><div class="mu" id="smsg" aria-live="polite"></div><div class="mu">El codi és l’única manera de demostrar que l’hort és teu des d’un altre dispositiu. Si el perds, no es podrà recuperar. No comparteixis el codi amb ningú.</div></div>`}
 function syncBind(){const msg=t=>{const e=$("#smsg");if(e)e.textContent=t};const up=$("#sup");if(up)up.onclick=async()=>{up.disabled=true;try{await syncUpload();rCfg()}catch(e){msg(e.message)}finally{const b=$("#sup");if(b)b.disabled=false}};const dn=$("#srecover");if(dn)dn.onclick=async()=>{const field=$("#srcode"),code=field&&field.value.trim();if(syncNormalizeCode(code).length!==48){msg("El codi ha de tenir 48 caràcters hexadecimals.");return}if(!confirm("La còpia del núvol substituirà totes les dades locals d’aquest dispositiu. Vols continuar?"))return;dn.disabled=true;try{await syncRecover(code);rCfg()}catch(e){msg(e.message)}finally{const b=$("#srecover");if(b)b.disabled=false}};const cp=$("#scopy");if(cp)cp.onclick=async()=>{const code=localStorage.getItem(RECOVERY_KEY)||"";try{await navigator.clipboard.writeText(code);toast("Codi copiat")}catch(e){prompt("Copia i desa aquest codi en un lloc segur",code)}}}
 
-
-// Assistent local: només observa els registres del bancal i no modifica les dades.
-function seasonAdvice(){
- const y=new Date().getFullYear();
- const cards=S.beds.map(b=>{
-  const past=(b.log||[]).filter(e=>e.t==="c"&&e.d&&e.n&&+e.d.slice(0,4)<y);
-  const years=new Set(past.map(e=>e.d.slice(0,4)));
-  const rot=nextCrops(b),notes=[];
-  if(!years.size)notes.push("Encara no hi ha collites de temporades anteriors registrades en aquest bancal.");
-  const by={};past.forEach(e=>(by[e.n]=by[e.n]||[]).push(e.d));
-  Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,3).forEach(([n,ds])=>{
-   const dates=ds.map(d=>+d.slice(5,7)*100 + +d.slice(8,10)).sort((a,b)=>a-b);
-   const mid=dates[Math.floor(dates.length/2)];
-   notes.push(n+": "+ds.length+" collites registrades en "+new Set(ds.map(d=>d.slice(0,4))).size+" temporades; data central "+String(Math.floor(mid/100)).padStart(2,"0")+"/"+String(mid%100).padStart(2,"0")+".");
-  });
-  const ra=rotAnalyze(b);
-  ra.it.filter(x=>x[0]==="e"||x[0]==="w").slice(0,2).forEach(x=>notes.push(x[1]));
-  return `<div class="cr"><b>${esc(b.name)}</b><div class="mu">${years.size} temporades anteriors amb collites registrades</div>${notes.map(n=>`<p style="margin:6px 0">${esc(n)}</p>`).join("")}${rot.length?`<div class="mu">Possibles cultius següents segons rotació: ${rot.map(esc).join(", ")}.</div>`:""}</div>`;
- }).join("");
- return `<div class="card"><b>Memòria de temporades i decisions</b><div class="mu" style="margin:6px 0 10px">Aprèn dels registres reals del teu hort: compara temporades, recorda les collites i combina l’historial amb la rotació. No és una predicció garantida ni una IA externa.</div>${cards||'<div class="mu">Afegeix bancals i registra collites per obtenir orientacions.</div>'}</div>`;
-}
-
 function rCfg(){
  m.innerHTML=`<div class="card"><b>Els meus horts</b><div class="mu" style="margin:4px 0 8px">Pots tenir diversos horts i canviar de l’un a l’altre tocant el nom de dalt de tot.</div><div class="row"><button class="b p" id="mg">Gestiona els horts</button><button class="b" id="mt">Com funciona l’app</button></div></div>
  <div class="card"><b>Visibilitat</b><div class="mu" style="margin:4px 0 8px">Pensat per usar el mòbil al sol de ple dia: més contrast i lletra més gran. També el trobes al botó de dalt a la dreta.</div><div class="row"><button class="b${IDX.hc?" p":""}" id="hc2">${IDX.hc?"Alt contrast: activat":"Activa l’alt contrast"}</button></div></div>
  ${radarCfgHtml()}
- ${seasonAdvice()}
  ${syncCard()}
  <div class="card"><b>Font de dades meteorològiques</b><div class="mu" style="margin:4px 0 8px">La XEMA consulta observacions reals de l’estació més propera mitjançant una funció segura de servidor. Open-Meteo aporta la previsió i cobreix les dades que falten.</div><label for="wxsource">Servei meteorològic</label><select id="wxsource" style="width:100%;margin:6px 0 8px"><option value="openmeteo" ${wxPreference()==="openmeteo"?"selected":""}>Open-Meteo</option><option value="combined" ${wxPreference()==="combined"?"selected":""}>Combinat: XEMA + Open-Meteo</option><option value="xema" ${wxPreference()==="xema"?"selected":""}>XEMA per observacions + Open-Meteo per previsió</option></select><div class="mu" id="wxsourceinfo" aria-live="polite">${wxPreference()==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió."}</div></div>
  <div class="card"><b>Dimensions de l’hort</b>
@@ -1579,6 +1551,7 @@ function rCfg(){
   <div class="dimension-field"><label for="gh">Llargada (m)</label><input type="number" id="gh" step="0.5" min="1" max="200" value="${G().h}" inputmode="decimal"></div>
  </div>
  <div class="mu">Els bancals es mesuren en metres dins d’aquest espai. Si l’encongeixes, els bancals que hi sobrin s’ajusten.</div></div>
+ <div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p></div>
  <div class="card"><b>Ubicació de l’hort</b><div class="mu">${S.loc?esc(S.loc.name)+" ("+S.loc.lat.toFixed(3)+", "+S.loc.lon.toFixed(3)+")":"Cap ubicació triada"}</div>
  <div class="row"><input id="q" class="g1" placeholder="Nom del poble"><button class="b p" id="qs">Cerca</button></div>
  <div class="row"><button class="b" id="gps">Usa la ubicació del mòbil</button></div>
@@ -1590,10 +1563,7 @@ function rCfg(){
  <div class="mu" style="margin:6px 0 10px">Les dades es desen al dispositiu. L’app conserva fins a 8 versions anteriors; també pots exportar tots els horts, registres i fotografies comprimides o sincronitzar-los al núvol sense crear un compte.</div><div class="row"><button class="b" id="uhist">Historial i recuperació</button></div>
  ${IDX.bk?`<div class="mu">Última còpia: ${fmt(IDX.bk)} (${ago(IDX.bk)})</div>`:'<div class="v vw">Encara no has fet cap còpia.</div>'}
  <div class="cr"><b>1. Desa una còpia</b><div class="mu">Es baixa un fitxer JSON amb tots els horts i les fotografies del diari (pot ocupar força espai).</div><div class="row"><button class="b p" id="ex">Desa una còpia al mòbil</button></div></div>
- <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>
- <div class="card" style="margin-bottom:16px"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p><p style="margin:12px 0 0"><a href="mailto:fcoca.verdaguer@gmail.com">✉ Escriu al creador</a></p></div>
-`;
-
+ <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>`;
  const gd=(k,id)=>$(id).onchange=e=>{const v=Math.max(1,Math.min(200,+e.target.value||G()[k]));G()[k]=v;
   S.beds.forEach(b=>{b.w=Math.min(b.w,G().w);b.h=Math.min(b.h,G().h);b.x=sn(Math.max(0,Math.min(b.x,G().w-b.w)));b.y=sn(Math.max(0,Math.min(b.y,G().h-b.h)))});save();render()};
  gd("w","#gw");gd("h","#gh");const uh=$("#uhist");if(uh)uh.onclick=openVersionHistory;syncBind();const wxs=$("#wxsource");if(wxs)wxs.onchange=()=>{setWxPreference(wxs.value);const info=$("#wxsourceinfo");if(info)info.textContent=wxs.value==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió.";if(S.loc)fetchWx();};
@@ -1640,13 +1610,15 @@ function phImg(e,i){e.innerHTML=`<img src="${esc(i.img)}" alt="" crossorigin="an
 function fillPh(root){root.querySelectorAll("[data-ph]").forEach(e=>{const n=e.dataset.ph,i=INFO[n];
  if(i&&i.img){phImg(e,i);return}if(i&&i.no)return;
  getInfo(n).then(x=>{if(x&&x.img&&e.isConnected)phImg(e,x)})})}
+function prodInfo(n){let h="";const ps=PH[n];if(ps)h+=`<div class="mu">Productes i varietats: ${ps.map(p=>{const k=Object.keys(MP).find(x=>MP[x][0]==n&&MP[x][1]==p),q=MP[k];return esc(p)+" ("+q[2]+"–"+q[3]+" dies)"}).join(" · ")}</div>`;
+ const sp=((CROPS[n]||[])[5]||"").split(" ").slice(0,2).join(" ");if(sp){const o=CN.filter(x=>x!=n&&x!="Altre"&&((CROPS[x]||[])[5]||"").split(" ").slice(0,2).join(" ")==sp);if(o.length)h+=`<div class="mu">Mateixa espècie que: ${o.slice(0,6).map(esc).join(", ")}${o.length>6?"…":""}</div>`}return h}
 function cropCard(n){const c=CROPS[n],i=INFO[n]||{};
- return `<div class="cr" style="cursor:pointer"><div class="row" style="flex-wrap:nowrap"><div class="ph" data-ph="${esc(n)}" data-em="${esc(ico(n,36))}">${ico(n,48)}</div><div class="g1"><b>${esc(n)}</b>${c[5]?`<div class="mu"><i>${esc(c[5])}</i></div>`:""}<div class="mu">${esc(c[3]||"")}</div>${dem(n)===null?"":`<div class="mu">Efecte al sòl: ${DL[dem(n)]}</div>`}${marc(n)}${herbInfo(n)}<div class="mu">${ic("collita",16)} Collita: ${days({crop:n}).join("–")} dies des de la sembra${c[1]>=365?" (cultiu de diversos anys)":""}${days({crop:n}).join()!=days({crop:n,m:"p"}).join()?"<br>Amb plàntula: "+days({crop:n,m:"p"}).join("–")+" dies":""}</div></div></div><div>${esc(c[4])}</div><div class="row"><button class="b p" type="button" data-plantcrop="${esc(n)}">${ic("plus",15)} Afegeix a un bancal</button></div>${plantCal(n)}${i.url?`<div class="mu"><a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--ac)">Més informació a la Viquipèdia</a></div>`:""}</div>`}
+ return `<div class="cr" style="cursor:pointer"><div class="row" style="flex-wrap:nowrap"><div class="ph" data-ph="${esc(n)}" data-em="${esc(ico(n,36))}">${ico(n,48)}</div><div class="g1"><b>${esc(n)}</b>${c[5]?`<div class="mu"><i>${esc(c[5])}</i></div>`:""}<div class="mu">${esc(c[3]||"")}</div>${dem(n)===null?"":`<div class="mu">Efecte al sòl: ${DL[dem(n)]}</div>`}${marc(n)}${herbInfo(n)}${prodInfo(n)}<div class="mu">${ic("collita",16)} Collita: ${days({crop:n}).join("–")} dies des de la sembra${c[1]>=365?" (cultiu de diversos anys)":""}${days({crop:n}).join()!=days({crop:n,m:"p"}).join()?"<br>Amb plàntula: "+days({crop:n,m:"p"}).join("–")+" dies":""}</div></div></div><div>${esc(c[4])}</div><div class="row"><button class="b p" type="button" data-plantcrop="${esc(n)}">${ic("plus",15)} Afegeix a un bancal</button></div>${plantCal(n)}${i.url?`<div class="mu"><a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--ac)">Més informació a la Viquipèdia</a></div>`:""}</div>`}
 function openPlantCrop(n){if(!S.beds.length){toast("Primer crea un bancal a la secció Hort.");return}
  const opts=S.beds.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
- const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">${ico(n,20)} ${esc(n)}</b><button class="b" id="pcx" aria-label="Tanca">${ic("x",16)}</button></div><p class="mu">A quin bancal vols afegir aquest cultiu?</p><label for="pcb">Bancal</label><select id="pcb" style="width:100%;margin:5px 0 12px">${opts}</select><label for="pcm">Origen</label><select id="pcm" style="width:100%;margin:5px 0 12px"><option value="s">Llavor (sembra)</option><option value="p">Plàntula (trasplantament)</option></select><label for="pcd">Data</label><input id="pcd" type="date" value="${today()}" style="width:100%;margin:5px 0 12px"><div class="row"><button class="b g1" id="pcwant">Vull plantar</button><button class="b p g1" id="pcadd">Ja plantat</button></div>`);
+ const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 21px var(--ser)">${ico(n,20)} ${esc(n)}</b><button class="b" id="pcx" aria-label="Tanca">${ic("x",16)}</button></div><p class="mu">A quin bancal vols afegir aquest cultiu?</p><label for="pcb">Bancal</label><select id="pcb" style="width:100%;margin:5px 0 12px">${opts}</select>${PH[n]?`<label for="pcp">Producte</label><select id="pcp" style="width:100%;margin:5px 0 12px"><option value="">Principal</option>${PH[n].map(p=>`<option>${esc(p)}</option>`).join("")}</select>`:""}<label for="pcm">Origen</label><select id="pcm" style="width:100%;margin:5px 0 12px"><option value="s">Llavor (sembra)</option><option value="p">Plàntula (trasplantament)</option></select><label for="pcd">Data</label><input id="pcd" type="date" value="${today()}" style="width:100%;margin:5px 0 12px"><div class="row"><button class="b g1" id="pcwant">Vull plantar</button><button class="b p g1" id="pcadd">Ja plantat</button></div>`);
  o.querySelector("#pcx").onclick=closeOv;
- const add=(planted)=>{const b=S.beds.find(x=>x.id==o.querySelector("#pcb").value);if(!b)return;if((b.crops||[]).some(c=>c.crop==n)&&!confirm("Aquest cultiu ja és al bancal. Vols afegir-ne un altre?"))return;b.crops=b.crops||[];b.crops.push({crop:n,m:o.querySelector("#pcm").value,sown:planted?(o.querySelector("#pcd").value||today()):""});save();sel=b.id;tab="map";hv="c";sec="cu";goSheet=true;closeOv();render();toast(planted?n+" afegit al bancal":"Cultiu afegit a la llista de pendents")};
+ const add=(planted)=>{const b=S.beds.find(x=>x.id==o.querySelector("#pcb").value);if(!b)return;if((b.crops||[]).some(c=>c.crop==n)&&!confirm("Aquest cultiu ja és al bancal. Vols afegir-ne un altre?"))return;b.crops=b.crops||[];const pr=(o.querySelector("#pcp")||{}).value;b.crops.push(Object.assign({crop:n,m:o.querySelector("#pcm").value,sown:planted?(o.querySelector("#pcd").value||today()):""},pr?{prod:pr}:{}));save();sel=b.id;tab="map";hv="c";sec="cu";goSheet=true;closeOv();render();toast(planted?n+" afegit al bancal":"Cultiu afegit a la llista de pendents")};
  o.querySelector("#pcwant").onclick=()=>add(false);o.querySelector("#pcadd").onclick=()=>add(true)}
 const SIDX=new Map();
 function rCat(){
