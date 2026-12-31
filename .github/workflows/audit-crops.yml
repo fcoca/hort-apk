@@ -30,11 +30,28 @@ jobs:
                       s=ImageStat.Stat(im.crop(box))
                       return min(s.mean)>235 and max(s.stddev)<25
                   l=t=0;r=w;b=h
-                  limit=min(24,w//20,h//20)
+                  limit=min(48,w//10,h//10)
+                  # Detect separator bands inside tile edges.
+                  for yy in range(max(1,h-limit),h-1):
+                      if light((0,yy,w,yy+1)):
+                          b=min(b,yy)
+                          break
+                  for yy in range(min(limit,h-2),0,-1):
+                      if light((0,yy,w,yy+1)):
+                          t=max(t,yy+1)
+                          break
+                  for xx in range(max(1,w-limit),w-1):
+                      if light((xx,0,xx+1,h)):
+                          r=min(r,xx)
+                          break
+                  for xx in range(min(limit,w-2),0,-1):
+                      if light((xx,0,xx+1,h)):
+                          l=max(l,xx+1)
+                          break
                   while l<limit and light((l,0,l+1,h)): l+=1
-                  while w-r<limit and light((r-1,0,r,h)): r-=1
-                  while t<limit and light((l,t,r,t+1)): t+=1
-                  while h-b<limit and light((l,b-1,r,b)): b-=1
+                  while r>l and w-r<limit and light((r-1,0,r,h)): r-=1
+                  while t<b and t<limit and light((l,t,r,t+1)): t+=1
+                  while b>t and h-b<limit and light((l,b-1,r,b)): b-=1
                   if not (l or t or r<w or b<h): continue
                   if l==limit or t==limit or w-r==limit or h-b==limit: continue
                   side=min(r-l,b-t)
