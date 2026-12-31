@@ -386,3 +386,71 @@ summary.more{color:var(--ac);min-height:44px}
  #cl{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
  .card{padding:24px}
 }
+
+
+/* Stitch 0.1.3 · tokens canònics del fitxer el_meu_hort_design_system.md */
+:root{
+ --bg:#FFF8F2;--card:#FFFFFF;--tx:#211B0E;--mu:#414942;
+ --ac:#144226;--on:#FFFFFF;--ol:#4D6623;--te:#B8522E;--bd:#C1C9BF;
+ --soil:#D1C5B1;--grow:#CCEA97;--rdy:#FFB197;--er:#BA1A1A;
+ --v2b:#DDE5DB;--v2c:#414942;--v1b:#CCEA97;--v1c:#516B26;
+ --vxb:#FFDAD6;--vxc:#93000A;--vwb:#FAECD7;--vwc:#6D1E00;
+ --st-primary-container:#2D5A3C;--st-on-primary-container:#9ED0AA;
+ --st-surface-low:#FFF2DF;--st-surface:#FFF8F2;--st-surface-container:#FAECD7;
+ --st-surface-high:#F4E6D2;--st-surface-highest:#EEE1CC;
+ --st-outline:#717971;--st-secondary:#4D6623;--st-tertiary:#6D1E00;
+ --ser:"Crimson Pro",Georgia,serif;--body:Lato,system-ui,sans-serif;
+ --mono:"Source Code Pro",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#181307;--card:#130D04;--tx:#EEE1CC;--mu:#C1C9BF;
+ --ac:#A1D2AC;--on:#07381D;--ol:#B3D180;--te:#FFB59D;--bd:#414942;
+ --soil:#414942;--grow:#364E0B;--rdy:#8E3311;--er:#FFB4AB;
+ --v2b:#414942;--v2c:#C1C9BF;--v1b:#364E0B;--v1c:#A2BF71;
+ --vxb:#93000A;--vxc:#FFDAD6;--vwb:#251F12;--vwc:#FFB197;
+ --st-primary-container:#2D5A3C;--st-on-primary-container:#9ED0AA;
+ --st-surface-low:#211B0E;--st-surface:#181307;--st-surface-container:#251F12;
+ --st-surface-high:#30291C;--st-surface-highest:#3B3426;
+ --st-outline:#8B938A;--st-secondary:#B3D180;--st-tertiary:#FFB59D}
+}
+body{background:var(--st-surface);font:400 16px/24px var(--body);-webkit-font-smoothing:antialiased}
+header{padding:16px;gap:8px;min-height:77px;background:var(--st-surface);margin-bottom:0}
+header>svg.ic{width:32px;height:32px;padding:4px;border-radius:50%;background:var(--ac);color:var(--on);margin-right:0}
+#gsw{gap:8px;padding:0 8px;min-height:44px}
+#gname{font:600 22px/28px var(--ser)}
+#hcb{width:44px;height:44px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+main{padding:16px;max-width:448px}
+h1{font:600 28px/34px var(--ser);letter-spacing:-.2px;margin:0 0 4px}
+h2,.card>b,.cr b{font:600 22px/28px var(--ser)}
+.mu{font:400 14px/20px var(--body);color:var(--mu);font-style:normal}
+.card{padding:16px;border-radius:16px;margin-bottom:12px;background:var(--card)}
+.card summary,details.card>summary{font:600 22px/28px var(--ser)}
+.b,select,input,textarea{font:400 16px/24px var(--body);border-radius:12px}
+.b{font-weight:700}
+.dt,.statbox strong{font-family:var(--mono);font-variant-numeric:tabular-nums}
+nav button{font:700 12px/16px var(--body);letter-spacing:0;text-transform:none;min-height:64px;border:0;border-radius:12px;padding:8px 0}
+nav button.on{background:var(--v1b);color:var(--v1c)}
+nav button span{font-size:12px;line-height:16px}
+.chip{border-radius:9999px;font:700 12px/16px var(--body);min-height:44px;padding:8px 16px}
+.chip.on{background:var(--ac);color:var(--on)}
+.sg{background:var(--st-surface-low);border-radius:16px;padding:4px}
+.sg button{font:700 12px/16px var(--body);min-height:44px}
+.sg button.on{background:var(--ac);color:var(--on)}
+.statbox{border-radius:16px;padding:12px 8px}
+.statbox strong{font:600 22px/28px var(--ser)}
+.statbox span{font:700 12px/14px var(--body);letter-spacing:.3px;text-transform:uppercase}
+#cs{padding:0;background:transparent}
+#cl{display:flex;flex-direction:column;gap:8px;margin:0}
+#cl>.hist{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:0;padding:16px!important;margin:0;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
+#cl>.hist>span{width:auto}
+#cl>.hist>span:first-child{display:flex;align-items:center;gap:8px;font:700 16px/22px var(--body)}
+#cl>.hist>span:last-child{text-align:right;font:400 14px/20px var(--body);color:var(--mu)}
+#cl>.filter-count{padding:0;margin:0 0 8px;font:500 12px/14px var(--mono)}
+#cl>.cr{padding:16px;border-radius:16px;margin:8px 0 16px}
+#cl>.cr .ph{width:96px;height:96px;border-radius:12px}
+.agenda-day h3{font:600 22px/28px var(--ser)}
+.sheet{border-radius:20px 20px 0 0}
+.fab-quick{min-height:48px;border-radius:9999px;background:var(--te);color:#fff;font:700 14px/20px var(--body)}
+@media(max-width:359px){main{padding:16px}#cl>.hist{min-height:0}nav button span{font-size:10px}}
+@media(min-width:560px){#cl{display:flex;flex-direction:column}#cl>.hist{min-height:0}}
+@media(min-width:760px){main{padding:16px;max-width:448px}.card{padding:16px}}
