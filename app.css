@@ -639,3 +639,21 @@ main:has(#cl) .catalog-heading{margin:0 0 16px}
 main:has(.agenda-heading) .agenda-day{padding:14px 0 6px}
 main:has(.agenda-heading) .agenda-day:first-child{padding-top:0}
 main:has(.agenda-heading) .agenda-day h3{margin:0 0 8px}
+
+/* Stitch 0.1.3 · Cel: resum meteorològic compacte */
+.cel-hero{background:var(--v1b);padding:18px 16px 14px}
+.cel-greeting{font:500 11px/16px var(--mono);letter-spacing:.55px;text-transform:uppercase;color:var(--mu)}
+.cel-weather-main{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:132px}
+.cel-weather-main>div:first-child{min-width:0}
+.cel-weather-main .cel-temperature{margin:8px 0 0;font-size:58px;line-height:1;color:var(--tx)}
+.cel-weather-main .cel-condition{margin:0;font:600 20px/26px var(--ser);color:var(--tx)}
+.cel-weather-main>.wi{width:90px;height:90px;flex:none}
+.cel-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 10px;padding-top:12px;border-top:1px solid var(--bd)}
+.cel-metrics>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+.cel-metrics strong{font:600 15px/20px var(--mono);white-space:normal;overflow-wrap:anywhere}
+.cel-metrics span{font:400 11px/15px var(--body);color:var(--mu)}
+.cel-hero-foot{font-size:10px;line-height:15px}
+.cel-hero-actions{margin-top:8px}
+.cel-hero-actions .b{min-height:38px;padding:6px 10px;font-size:12px;background:transparent;color:var(--ac);border-color:var(--ac)}
+@media(prefers-color-scheme:dark){.cel-hero{background:var(--st-surface-container)}}
+@media(max-width:359px){.cel-hero{padding:16px 12px 12px}.cel-weather-main{min-height:116px}.cel-weather-main .cel-temperature{font-size:52px}.cel-weather-main>.wi{width:72px;height:72px}.cel-metrics{gap:5px}.cel-metrics strong{font-size:12px;line-height:16px}.cel-metrics span{font-size:10px}}
