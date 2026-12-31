@@ -1298,12 +1298,25 @@ function rRain(){
  let since="";if(r){const n=diff(r.d,t);since=n>0?` · sense pluja des del ${fmt(r.d)} (${n} dies)`:""}
  const k0=cur&&cur.wc!=null?wxKey(cur.wc,f0?f0.mm:0,cur.day===0):f0?wxKey(f0.wc,f0.mm,false):null;
  const dn=(x,i)=>i==0?"Avui":x.d==add(t,1)?"Demà":(w=>w.charAt(0).toUpperCase()+w.slice(1))(new Date(P(x.d)).toLocaleDateString("ca",{weekday:"long"}));
- m.innerHTML=`<div class="card"><div class="row" style="flex-wrap:nowrap;margin:0">${k0?wxi(k0,54):""}<div class="g1"><b style="font-size:19px">${S.loc?esc(S.loc.name):"Sense ubicació"}</b><div class="mu">${k0?WXL[k0]+(cur&&cur.tp!=null?" · "+Math.round(cur.tp)+" °C":""):"Sense dades del temps"}</div></div><button class="b p" id="wx">Actualitza</button></div>
- ${S.loc?"":'<div class="mu" style="margin-top:6px">Tria la teva ubicació a Configuració per veure el temps.</div>'}
- <div class="mu" style="margin-top:6px">${rainLine()}<span>${since}</span></div>
- ${S.demo?'<div class="mu">Hort demo: el temps és d’exemple.</div>':wxMsg?`<div class="mu">${esc(wxMsg)}</div>`:S.wx?`<div class="mu">${esc(S.wx.source||"Open-Meteo")} · actualitzat a les ${new Date(S.wx.t).toTimeString().slice(0,5)}</div>`:""}
- ${S.wx?.xema?.station?`<div class="mu">Estació XEMA: ${esc(S.wx.xema.station.name)} (${esc(S.wx.xema.station.county||S.wx.xema.station.municipality||"")}), a ${S.wx.xema.station.distance_km} km. ${S.wx.xema.observations?.temperature?`Temperatura observada: ${S.wx.xema.observations.temperature.value} °C.`:""} ${S.wx.xema.observations?.humidity?`Humitat: ${S.wx.xema.observations.humidity.value}%.`:""} ${S.wx.xema.observations?.precipitation?`Precipitació: ${S.wx.xema.observations.precipitation.value} mm.`:""}</div>`:""}</div>
- ${fc.length?`<div class="card"><b>Previsió</b>${fc.map((x,i)=>{const k=wxKey(x.wc,x.mm,false);return `<div class="fr">${wxi(k,38)}<div class="g1"><div><b>${dn(x,i)}</b> <span class="mu">${fmt(x.d)}</span></div><div class="mu">${WXL[k]}${x.mm>=.5?" · "+nm(x.mm)+" mm":""}${x.pp!=null?" · "+x.pp+"%":""}</div></div><div style="text-align:right"><div><b>${Math.round(x.tx)}°</b> <span class="mu">${Math.round(x.tn)}°</span></div><div class="mu">${moonSvg(x.d,15)}</div></div></div>`}).join("")}</div>`:""}
+ m.innerHTML=`<div class="cel-heading"><div><h1>Cel</h1><p class="mu">Previsió i finestres de reg per al teu hort.</p></div><span class="cel-place">${S.loc?esc(S.loc.name):"Sense ubicació"}</span></div>
+ <section class="cel-hero">
+  <div class="cel-hero-top"><div><div class="cel-greeting">${S.loc?"Condicions a "+esc(S.loc.name):"El temps del teu hort"}</div><div class="cel-condition">${k0?WXL[k0]:"Sense dades del temps"}</div></div>${k0?wxi(k0,58):""}</div>
+  <div class="cel-temperature">${cur&&cur.tp!=null?Math.round(cur.tp)+"°":f0?Math.round((f0.tx+f0.tn)/2)+"°":"—"}</div>
+  <div class="cel-range">${f0?"Màx. "+Math.round(f0.tx)+"° · Mín. "+Math.round(f0.tn)+"°":"Previsió no disponible"}</div>
+  <div class="cel-metrics">
+   <div><span>Pluja prevista</span><strong>${f0?nm(f0.mm)+" mm":"—"}</strong></div>
+   <div><span>Probabilitat</span><strong>${f0&&f0.pp!=null?Math.round(f0.pp)+"%":"—"}</strong></div>
+   <div><span>Vent</span><strong>${cur&&cur.wd!=null?Math.round(cur.wd)+" km/h":"—"}</strong></div>
+   <div><span>Temperatura mínima</span><strong>${f0?Math.round(f0.tn)+"°":"—"}</strong></div>
+  </div>
+  <div class="cel-hero-foot">${S.loc?"":'<span>Tria la ubicació a Configuració per consultar la previsió local.</span>'}
+   ${S.demo?'<span>Hort demo · dades d’exemple</span>':wxMsg?`<span>${esc(wxMsg)}</span>`:S.wx?`<span>${esc(S.wx.source||"Open-Meteo")} · actualitzat a les ${new Date(S.wx.t).toTimeString().slice(0,5)}</span>`:""}
+   ${S.wx?.xema?.station?`<span>Estació XEMA: ${esc(S.wx.xema.station.name)} · ${S.wx.xema.station.distance_km} km</span>`:""}
+  </div>
+  <div class="cel-hero-actions"><button class="b p" id="wx">Actualitza la previsió</button></div>
+ </section>
+ <div class="cel-rain-note">${rainLine()}<span>${since}</span></div>
+ ${fc.length?`<section class="card cel-week"><div class="cel-section-title"><b>Previsió de 7 dies</b><span class="mu">Mín. / Màx.</span></div>${fc.slice(0,7).map((x,i)=>{const k=wxKey(x.wc,x.mm,false);return `<div class="fr">${wxi(k,38)}<div class="g1"><div><b>${dn(x,i)}</b> <span class="mu">${fmt(x.d)}</span></div><div class="mu">${WXL[k]}${x.mm>=.5?" · "+nm(x.mm)+" mm":""}${x.pp!=null?" · "+x.pp+"%":""}</div></div><div style="text-align:right"><div><b>${Math.round(x.tx)}°</b> <span class="mu">${Math.round(x.tn)}°</span></div><div class="mu">${moonSvg(x.d,15)}</div></div></div>`}).join("")}</section>`:""}
  ${moonCard(t)}
  ${radarCard()}
  ${incCard()}
