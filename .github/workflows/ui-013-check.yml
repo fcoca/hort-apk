@@ -86,7 +86,11 @@ jobs:
             const tabs=await page.locator('nav button[data-t]').count();
             if(tabs!==6)throw Error('Navigation count: '+tabs);
             const css=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-            if(css.toLowerCase()!=='#faecd7')throw Error('Design CSS not loaded: '+css);
+            const expected={'--bg':'#FFF8F2','--card':'#FFFFFF','--ac':'#144226','--te':'#B8522E','--bd':'#C1C9BF','--tx':'#211B0E'};
+          for(const [key,value] of Object.entries(expected)){
+            const actual=await page.evaluate(k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),key);
+            if(actual.toUpperCase()!==value)throw Error('Design token '+key+': '+actual+' expected '+value);
+          }
             await page.screenshot({path:'ui-013-mobile.png',fullPage:true});
             if(errors.length)throw Error(errors.join('\n'));
             await browser.close();
