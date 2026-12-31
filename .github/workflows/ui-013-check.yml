@@ -40,13 +40,17 @@ jobs:
           }
           const cfgA='function rCfg(){',cfgB='/* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */';
           const rainA='function rRain(){',rainB='/* ---- Clima, GDD, alertes, agenda i calendari de plantació ---- */';
+          const catA='function rCat(){',catB='/* ---- Interacció del croquis ---- */';
           const bc=section(base,cfgA,cfgB), cc=section(current,cfgA,cfgB);
           const br=section(base,rainA,rainB), cr=section(current,rainA,rainB);
+          const bcat=section(base,catA,catB), ccat=section(current,catA,catB);
           function mask(s){
             let x=section(s,cfgA,cfgB);
             s=x.before+cfgA+'[settings renderer]'+cfgB+x.after;
             x=section(s,rainA,rainB);
-            return x.before+rainA+'[weather renderer]'+rainB+x.after;
+            s=x.before+rainA+'[weather renderer]'+rainB+x.after;
+            x=section(s,catA,catB);
+            return x.before+catA+'[catalog renderer]'+catB+x.after;
           }
           if(mask(base)!==mask(current))throw Error('Application code outside approved settings/weather renderers changed');
           const handlers=' const gd=';
@@ -61,7 +65,10 @@ jobs:
           const oldEnd=br.body.indexOf(renderEnd),newEnd=cr.body.indexOf(renderEnd);
           if(oldStart<0||newStart<0||oldEnd<0||newEnd<0)throw Error('Cannot isolate weather presentation');
           if(br.body.slice(0,oldStart)!==cr.body.slice(0,newStart)||br.body.slice(oldEnd)!==cr.body.slice(newEnd))throw Error('Weather logic or event handlers changed');
-          console.log('Only approved settings and Cel presentation changed; application logic and event handlers are preserved');
+          const catHandlers=' m.querySelectorAll("[data-so]")';
+          if(bcat.body.slice(bcat.body.indexOf(catHandlers))!==ccat.body.slice(ccat.body.indexOf(catHandlers)))throw Error('Catalog event handlers changed');
+          if(!ccat.body.includes('plantRow(n,"s")')||!ccat.body.includes('data-fl="${k}"'))throw Error('Catalog planting filter or filter controls missing');
+          console.log('Only approved settings, Cel and catalog presentation changed; existing event handlers are preserved');
           JS
           git diff --exit-code "$base" HEAD -- index.html capacitor.config.json
           git show "$base:package.json" > /tmp/ui-base-package.json
