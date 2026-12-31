@@ -720,3 +720,7 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 #cl>.catalog-item .catalog-item-copy>small{font:400 12px/17px var(--body);color:var(--mu);overflow-wrap:anywhere}
 #cl>.catalog-item-arrow{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;color:var(--ac)}
 @media(max-width:359px){#cl>.catalog-item{min-height:72px;padding:11px 12px}}
+
+/* Ajust dels elements interns de les fitxes del catàleg */
+#cl>.catalog-item .catalog-item-copy{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-width:0}
+#cl>.catalog-item .catalog-item-arrow{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;color:var(--ac)}
