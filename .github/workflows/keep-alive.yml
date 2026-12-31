@@ -11,6 +11,6 @@ jobs:
     steps:
       - name: Ping Supabase API
         run: |
-          curl -f -s -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/" \
+          curl -f -s -S -X GET "${{ secrets.SUPABASE_URL }}/auth/v1/health" \
           -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
-          
+
