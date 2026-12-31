@@ -631,3 +631,11 @@ main:has(#cl) .catalog-heading{margin:0 0 16px}
 .cel-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .cel-section-title>b{font:600 22px/28px var(--ser);color:var(--tx)}
 @media(max-width:359px){.cel-hero{padding:16px 12px 12px}.cel-temperature{font-size:56px}.cel-metrics{gap:6px}.cel-metrics>div{padding:8px}.cel-metrics span{font-size:11px}}
+
+/* Stitch 0.1.3 · Agenda: capçalera i llista sense contenidor redundant */
+.agenda-heading{margin:0 0 14px}
+.agenda-heading h1{margin:0 0 2px}
+.agenda-heading p{margin:0}
+main:has(.agenda-heading) .agenda-day{padding:14px 0 6px}
+main:has(.agenda-heading) .agenda-day:first-child{padding-top:0}
+main:has(.agenda-heading) .agenda-day h3{margin:0 0 8px}
