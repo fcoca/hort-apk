@@ -1551,8 +1551,7 @@ function rCfg(){
   <div class="dimension-field"><label for="gh">Llargada (m)</label><input type="number" id="gh" step="0.5" min="1" max="200" value="${G().h}" inputmode="decimal"></div>
  </div>
  <div class="mu">Els bancals es mesuren en metres dins d’aquest espai. Si l’encongeixes, els bancals que hi sobrin s’ajusten.</div></div>
- <div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p></div>
- <div class="card"><b>Ubicació de l’hort</b><div class="mu">${S.loc?esc(S.loc.name)+" ("+S.loc.lat.toFixed(3)+", "+S.loc.lon.toFixed(3)+")":"Cap ubicació triada"}</div>
+  <div class="card"><b>Ubicació de l’hort</b><div class="mu">${S.loc?esc(S.loc.name)+" ("+S.loc.lat.toFixed(3)+", "+S.loc.lon.toFixed(3)+")":"Cap ubicació triada"}</div>
  <div class="row"><input id="q" class="g1" placeholder="Nom del poble"><button class="b p" id="qs">Cerca</button></div>
  <div class="row"><button class="b" id="gps">Usa la ubicació del mòbil</button></div>
  <div id="gr">${geo.map((x,i)=>`<div class="hist"><span>${esc(x.name)}${x.admin1?", "+esc(x.admin1):""} (${esc(x.country||"")})</span><button class="b" data-gi="${i}">Tria</button></div>`).join("")}</div>
@@ -1563,7 +1562,8 @@ function rCfg(){
  <div class="mu" style="margin:6px 0 10px">Les dades es desen al dispositiu. L’app conserva fins a 8 versions anteriors; també pots exportar tots els horts, registres i fotografies comprimides o sincronitzar-los al núvol sense crear un compte.</div><div class="row"><button class="b" id="uhist">Historial i recuperació</button></div>
  ${IDX.bk?`<div class="mu">Última còpia: ${fmt(IDX.bk)} (${ago(IDX.bk)})</div>`:'<div class="v vw">Encara no has fet cap còpia.</div>'}
  <div class="cr"><b>1. Desa una còpia</b><div class="mu">Es baixa un fitxer JSON amb tots els horts i les fotografies del diari (pot ocupar força espai).</div><div class="row"><button class="b p" id="ex">Desa una còpia al mòbil</button></div></div>
- <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>`;
+ <div class="cr"><b>2. Recupera una còpia</b><div class="mu">Recupera bancals, cultius, registres i fotos. Atenció: substituirà les dades actuals pels continguts de la còpia.</div><div class="row"><button class="b" id="im">Recupera una còpia</button><input type="file" id="fi" accept=".json" hidden></div></div></div>
+ <div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p></div>`;
  const gd=(k,id)=>$(id).onchange=e=>{const v=Math.max(1,Math.min(200,+e.target.value||G()[k]));G()[k]=v;
   S.beds.forEach(b=>{b.w=Math.min(b.w,G().w);b.h=Math.min(b.h,G().h);b.x=sn(Math.max(0,Math.min(b.x,G().w-b.w)));b.y=sn(Math.max(0,Math.min(b.y,G().h-b.h)))});save();render()};
  gd("w","#gw");gd("h","#gh");const uh=$("#uhist");if(uh)uh.onclick=openVersionHistory;syncBind();const wxs=$("#wxsource");if(wxs)wxs.onchange=()=>{setWxPreference(wxs.value);const info=$("#wxsourceinfo");if(info)info.textContent=wxs.value==="openmeteo"?"Open-Meteo actiu, sense clau d’API.":"XEMA activada per a observacions; Open-Meteo manté la previsió.";if(S.loc)fetchWx();};
