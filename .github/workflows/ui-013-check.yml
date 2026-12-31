@@ -12,6 +12,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Extract the original Stitch references for exact screen comparison
+        shell: bash
+        run: |
+          mkdir -p /tmp/stitch-reference
+          unzip -q stitch_ui_ux_design_optimization-1.zip -d /tmp/stitch-reference
+          html_count=$(find /tmp/stitch-reference -type f -name '*.html' | wc -l)
+          test "$html_count" -eq 16
+          find /tmp/stitch-reference -type f -name 'el_meu_hort_design_system.md' | grep -q .
+          echo "Verified $html_count original Stitch HTML screens and design system"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -135,3 +144,9 @@ jobs:
             ui-013-mobile.png
             ui-013-catalog-mobile.png
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stitch-ui-reference-html
+          path: /tmp/stitch-reference/
+          if-no-files-found: error
