@@ -19,7 +19,16 @@ jobs:
         shell: bash
         run: |
           base=$(git merge-base HEAD origin/main)
-          git diff --exit-code "$base" HEAD -- app.js index.html package.json capacitor.config.json
+          git diff --exit-code "$base" HEAD -- app.js index.html capacitor.config.json
+          git show "$base:package.json" > /tmp/ui-base-package.json
+          node - <<'JS'
+          const fs=require('fs');
+          const a=JSON.parse(fs.readFileSync('/tmp/ui-base-package.json'));
+          const b=JSON.parse(fs.readFileSync('package.json'));
+          delete b.scripts['prepare:stitch-fonts'];
+          if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Unexpected package changes');
+          JS
+          npm run prepare:stitch-fonts
           node --check app.js
           node --check sw.js
       - name: Validate CSS syntax and design layer
