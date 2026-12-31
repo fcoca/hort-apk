@@ -484,7 +484,7 @@ function openTour(i){i=i||0;const last=i>=TOUR.length;let h;
  if(q("#tc"))q("#tc").onclick=()=>{endTour();createFirst()}}
 const GUIDE=[["Mira el croquis","A «Hort» veus els bancals dibuixats a escala.",()=>{tab="map";hv="c";render()}],
  ["Obre un bancal","Toca el Bancal A: hi veuràs els cultius, les cures i l’historial.",()=>{tab="map";hv="c";sel=S.beds[0].id;sec="cu";goSheet=true;render()}],
- ["Mira la quadrícula","El bancal des de dalt, amb els cultius repartits per quadres.",()=>{tab="map";hv="g";gsel=S.beds[0].id;gact=null;gdetail=true;gz="t";render()}],
+ ["Mira la quadrícula","El bancal des de dalt, amb els cultius repartits per quadres.",()=>{tab="map";hv="g";gsel=S.beds[0].id;gact=null;gz="t";render()}],
  ["Apunta un reg","Toca «Regat avui» a la fitxa del bancal. Si t’equivoques, toca «Desfés».",()=>{tab="map";hv="c";sel=S.beds[1].id;sec="cu";goSheet=true;render()}],
  ["Consulta el calendari de plantació","Cada cultiu té el seu calendari segons el clima de la zona.",()=>{tab="cat";cq="";copen="Tomàquet";render()}],
  ["Mira el cel i la lluna","Temps, previsió, pluja i fases de la lluna.",()=>{tab="rain";render()}],
