@@ -701,6 +701,7 @@ function wxScene(k){
  else o=cl(70,18,3,"#e9e5d6","a-drift")+[[40,70,150],[20,88,170],[50,106,140]].map((b,i)=>`<g class="a-fogm" style="animation-delay:-${i*2.5}s"><rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="9" rx="4.5" fill="#cfc8b4" opacity=".75"/></g>`).join("");
  return `<svg class="sc" viewBox="0 0 220 140" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">${o}</svg>`}
 function hero(){const t=today(),Hh=new Date().getHours(),gr=Hh<6?"Bona nit":Hh<13?"Bon dia":Hh<20?"Bona tarda":"Bona nit";
+ let dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});dt=dt.charAt(0).toUpperCase()+dt.slice(1);
  const f0=fcDays().find(x=>x.d==t),cur=S.wx&&S.wx.cur;
  if(!S.loc||!S.wx||!f0)return `<div class="hero sky-sol"><div class="hbg"></div><div class="hsc">${wxScene("sol")}</div><div class="hct"><div class="hd">${gr} · ${esc(dt)}</div><div class="ht" style="font-size:36px;margin-top:16px">El teu hort</div><div class="hl">${S.loc?"Carregant el temps…":"Tria la ubicació per veure el temps"}</div>${S.loc?"":'<div class="row"><button class="b" data-go="cfg">Tria la ubicació</button></div>'}</div></div>`;
  const night=!!cur&&cur.day===0,k=cur&&cur.wc!=null?wxKey(cur.wc,f0.mm,night):wxKey(f0.wc,f0.mm,false),tp=cur&&cur.tp!=null?cur.tp:(f0.tx+f0.tn)/2;
