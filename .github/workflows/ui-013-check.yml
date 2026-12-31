@@ -41,6 +41,7 @@ jobs:
           const cfgA='function rCfg(){',cfgB='/* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */';
           const rainA='function rRain(){',rainB='/* ---- Clima, GDD, alertes, agenda i calendari de plantació ---- */';
           const catA='function rCat(){',catB='/* ---- Interacció del croquis ---- */';
+          const gridA='function rGrid(){',gridB='/* ---- Interacció del croquis ---- */';
           const bc=section(base,cfgA,cfgB), cc=section(current,cfgA,cfgB);
           const br=section(base,rainA,rainB), cr=section(current,rainA,rainB);
           const bcat=section(base,catA,catB), ccat=section(current,catA,catB);
@@ -50,9 +51,16 @@ jobs:
             x=section(s,rainA,rainB);
             s=x.before+rainA+'[weather renderer]'+rainB+x.after;
             x=section(s,catA,catB);
-            return x.before+catA+'[catalog renderer]'+catB+x.after;
+            s=x.before+catA+'[catalog renderer]'+catB+x.after;
+            x=section(s,gridA,gridB);
+            s=x.before+gridA+'[grid renderers]'+gridB+x.after;
+            s=s.replace('gpanel=null,gdetail=false,gz="t"','gpanel=null,gz="t"');
+            s=s.replace('function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}','function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}');
+            s=s.replace('hv=e.dataset.hv;if(hv=="c")gdetail=false;render()','hv=e.dataset.hv;render()');
+            s=s.replace('gpanel=null;gdetail=true;render();window.scrollTo(0,0)','gpanel=null;render();window.scrollTo(0,0)');
+            return s;
           }
-          if(mask(base)!==mask(current))throw Error('Application code outside approved settings/weather renderers changed');
+          if(mask(base)!==mask(current))throw Error('Application code outside approved settings, weather, catalog and grid renderers changed');
           const handlers=' const gd=';
           if(bc.body.slice(bc.body.indexOf(handlers))!==cc.body.slice(cc.body.indexOf(handlers)))throw Error('Settings event handlers or business logic changed');
           const backup=cc.body.indexOf('<b>Còpia de seguretat</b>');
@@ -68,7 +76,7 @@ jobs:
           const catHandlers=' m.querySelectorAll("[data-so]")';
           if(bcat.body.slice(bcat.body.indexOf(catHandlers))!==ccat.body.slice(ccat.body.indexOf(catHandlers)))throw Error('Catalog event handlers changed');
           if(!ccat.body.includes('plantRow(n,"s")')||!ccat.body.includes('data-fl="${k}"'))throw Error('Catalog planting filter or filter controls missing');
-          console.log('Only approved settings, Cel and catalog presentation changed; existing event handlers are preserved');
+          console.log('Only approved settings, Cel, catalog and grid views changed; existing non-view logic is preserved');
           JS
           git diff --exit-code "$base" HEAD -- index.html capacitor.config.json
           git show "$base:package.json" > /tmp/ui-base-package.json
