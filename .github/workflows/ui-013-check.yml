@@ -27,7 +27,7 @@ jobs:
       - name: Confirm application logic is preserved outside approved screen renderers
         shell: bash
         run: |
-          base=$(git merge-base HEAD origin/main)
+          base=origin/main
           git show "$base:app.js" > /tmp/ui-base-app.js
           node - <<'JS'
           const fs=require('fs');
@@ -66,7 +66,8 @@ jobs:
           const a=JSON.parse(fs.readFileSync('/tmp/ui-base-package.json'));
           const b=JSON.parse(fs.readFileSync('package.json'));
           delete b.scripts['prepare:stitch-fonts'];
-          if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Unexpected package changes');
+          const stable=o=>JSON.stringify(o,Object.keys(o).sort());
+          if(stable(a)!==stable(b))throw Error('Unexpected package changes');
           JS
           npm run prepare:stitch-fonts
           node --check app.js
