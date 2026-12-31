@@ -119,7 +119,7 @@ jobs:
           npm ci
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-          mkdir -p ui-013-previews
+          mkdir -p ui-013-previews/app ui-013-previews/stitch
           python -m http.server 4173 > /tmp/ui-server.log 2>&1 &
           node - <<'JS'
           const {chromium}=require('playwright');
@@ -143,7 +143,7 @@ jobs:
                 }));
                 if(state.document>state.viewport+1||state.body>state.viewport+1)
                   throw Error('Horizontal overflow on '+tab+' at '+width+'px: '+JSON.stringify(state));
-                if(width===390) await page.screenshot({path:'ui-013-previews/'+tab+'.png',fullPage:true});
+                if(width===390) await page.screenshot({path:'ui-013-previews/app/'+tab+'.png',fullPage:false});
               }
               if(errors.length)throw Error('Browser errors at '+width+'px: '+errors.join(' | '));
               await page.close();
@@ -157,6 +157,20 @@ jobs:
             const layout=await catalog.locator('#cl').evaluate(e=>({display:getComputedStyle(e).display,overflow:e.scrollWidth>e.clientWidth}));
             if(layout.display!=='flex'||layout.overflow)throw Error('Catalog layout: '+JSON.stringify(layout));
             await catalog.close();
+            const fs=require('fs'),path=require('path');
+            const root='/tmp/stitch-reference';
+            const refs=[];
+            function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html'))refs.push(p)}}
+            walk(root);
+            if(refs.length!==16)throw Error('Expected 16 Stitch references, found '+refs.length);
+            for(const file of refs){
+              const refPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              await refPage.goto('file://'+file,{waitUntil:'domcontentloaded'});
+              await refPage.waitForTimeout(150);
+              const name=path.basename(file,'.html').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-');
+              await refPage.screenshot({path:'ui-013-previews/stitch/'+name+'.png',fullPage:false});
+              await refPage.close();
+            }
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
