@@ -442,7 +442,9 @@ nav button span{font-size:12px;line-height:16px}
 #cs{padding:0;background:transparent}
 #cl{display:flex;flex-direction:column;gap:8px;margin:0}
 #cl>.hist{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:0;padding:16px!important;margin:0;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
-#cl>.hist>span{width:auto}
+#cl>.hist>span{width:auto;min-width:0}
+#cl>.hist>span:first-child{flex:1 1 auto}
+#cl>.hist>span:last-child{flex:0 1 auto;max-width:45%;overflow-wrap:anywhere}
 #cl>.hist>span:first-child{display:flex;align-items:center;gap:8px;font:700 16px/22px var(--body)}
 #cl>.hist>span:last-child{text-align:right;font:400 14px/20px var(--body);color:var(--mu)}
 #cl>.filter-count{padding:0;margin:0 0 8px;font:500 12px/14px var(--mono)}
