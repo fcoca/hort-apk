@@ -1307,6 +1307,7 @@ function sheet(b){
  ${hs("cu",cu)}${hs("ce",ce)}${hs("ro",rotBlock(b,rt))}${hs("hi",hi)}${hs("fo",fo)}</div>`}
 function rRain(){
  const t=today(),r=lastRain(),fc=fcDays().filter(x=>x.d>=t),cur=S.wx&&S.wx.cur,f0=fc.find(x=>x.d==t);
+ let dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});dt=dt.charAt(0).toUpperCase()+dt.slice(1);
  const past=[];for(let i=0;i<14;i++){const d=add(t,-i),x=dayRain(d);past.push([d,x])}
  const man=S.rain.slice().sort((a,b)=>a.d<b.d?1:-1);
  let since="";if(r){const n=diff(r.d,t);since=n>0?` · sense pluja des del ${fmt(r.d)} (${n} dies)`:""}
