@@ -76,6 +76,21 @@ jobs:
           console.log('Assignacions verificades:',Object.keys(map).length);
           JS
 
+      - name: Valida les fotografies corregides abans de compilar
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          files=list(Path("assets/crops").glob("*.webp"))
+          assert files, "No hi ha fotografies"
+          for f in files:
+              with Image.open(f) as im:
+                  im.load()
+                  assert im.width==im.height and im.width>0, f"Format incorrecte: {f}"
+          print(f"Fotografies descodificades correctament: {len(files)}")
+          PY
+
       - name: Build web assets
         run: |
           mkdir -p www
