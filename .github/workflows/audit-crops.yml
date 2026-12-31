@@ -1,0 +1,34 @@
+name: Audita fotografies de cultius
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspecciona els nou ZIP
+        run: |
+          python - <<'PY'
+          import zipfile,pathlib,json,re
+          out=[]
+          for p in sorted(pathlib.Path("assets").glob("crops-pack-*.zip")):
+              with zipfile.ZipFile(p) as z:
+                  bad=z.testzip()
+                  files=[n for n in z.namelist() if not n.endswith("/")]
+                  print(p.name, "CRC:",bad,"fitxers:",len(files))
+                  for n in files:
+                      if n.lower().endswith(".json"):
+                          try:
+                              data=json.loads(z.read(n))
+                              print("MANIFEST",n,json.dumps(data,ensure_ascii=False))
+                          except Exception as e: print("ERROR",e)
+                  print("IMATGES:",[n for n in files if n.lower().endswith((".webp",".jpg",".png",".jpeg"))])
+                  out.append({"pack":p.name,"bad":bad,"files":files})
+          pathlib.Path("audit.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-cultius
+          path: audit.json
