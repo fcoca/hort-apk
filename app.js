@@ -703,7 +703,7 @@ function wxScene(k){
 function hero(){const t=today(),Hh=new Date().getHours(),gr=Hh<6?"Bona nit":Hh<13?"Bon dia":Hh<20?"Bona tarda":"Bona nit";
  let dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});dt=dt.charAt(0).toUpperCase()+dt.slice(1);
  const f0=fcDays().find(x=>x.d==t),cur=S.wx&&S.wx.cur;
- if(!S.loc||!S.wx||!f0)return `<div class="hero sky-sol"><div class="hbg"></div><div class="hsc">${wxScene("sol")}</div><div class="hct"><div class="hd">${gr} · ${esc(dt)}</div><div class="ht" style="font-size:36px;margin-top:16px">El teu hort</div><div class="hl">${S.loc?"Carregant el temps…":"Tria la ubicació per veure el temps"}</div>${S.loc?"":'<div class="row"><button class="b" data-go="cfg">Tria la ubicació</button></div>'}</div></div>`;
+ if(!S.loc||!S.wx||!f0)return `<div class="hero sky-sol"><div class="hbg"></div><div class="hsc">${wxScene("sol")}</div><div class="hct"><div class="hd">${gr} · ${esc(new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"}))}</div><div class="ht" style="font-size:36px;margin-top:16px">El teu hort</div><div class="hl">${S.loc?"Carregant el temps…":"Tria la ubicació per veure el temps"}</div>${S.loc?"":'<div class="row"><button class="b" data-go="cfg">Tria la ubicació</button></div>'}</div></div>`;
  const night=!!cur&&cur.day===0,k=cur&&cur.wc!=null?wxKey(cur.wc,f0.mm,night):wxKey(f0.wc,f0.mm,false),tp=cur&&cur.tp!=null?cur.tp:(f0.tx+f0.tn)/2;
  return `<div class="hero sky-${k}"><div class="hbg"></div><div class="hsc">${wxScene(k)}</div><div class="hct"><div class="hd">${gr} · ${esc(dt)}<br>${esc(S.loc.name)}</div><div class="ht">${Math.round(tp)}°</div><div class="hl">${WXL[k]}</div><div class="hm">Màx ${Math.round(f0.tx)}° · Mín ${Math.round(f0.tn)}°${f0.mm>=.5?" · Pluja "+nm(f0.mm)+" mm":""}${cur&&cur.wd!=null?" · Vent "+Math.round(cur.wd)+" km/h":""}</div></div></div>`}
 function strip(){const t=today(),l=fcDays().filter(x=>x.d>=t).slice(0,7);if(!l.length)return"";
@@ -1306,7 +1306,7 @@ function sheet(b){
  <div class="sg" role="tablist">${[["cu","Cultius"],["ce","Cures"],["ro","Rotació"],["hi","Historial"],["fo","Fotos"]].map(([k,l])=>`<button data-sg="${k}" class="${sec==k?"on":""}">${l}</button>`).join("")}</div>
  ${hs("cu",cu)}${hs("ce",ce)}${hs("ro",rotBlock(b,rt))}${hs("hi",hi)}${hs("fo",fo)}</div>`}
 function rRain(){
- const t=today(),r=lastRain(),fc=fcDays().filter(x=>x.d>=t),cur=S.wx&&S.wx.cur,f0=fc.find(x=>x.d==t),dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});
+ const t=today(),r=lastRain(),fc=fcDays().filter(x=>x.d>=t),cur=S.wx&&S.wx.cur,f0=fc.find(x=>x.d==t);
  const past=[];for(let i=0;i<14;i++){const d=add(t,-i),x=dayRain(d);past.push([d,x])}
  const man=S.rain.slice().sort((a,b)=>a.d<b.d?1:-1);
  let since="";if(r){const n=diff(r.d,t);since=n>0?` · sense pluja des del ${fmt(r.d)} (${n} dies)`:""}
@@ -1336,7 +1336,7 @@ function rRain(){
  <details class="card"><summary>Pluja dels últims 14 dies</summary>${past.map(([d,x])=>`<div class="hist"><span>${x?LI[x.lv]:"·"} ${fmt(d)}</span><span>${x?LV[x.lv]+(x.man?" (manual)":" · "+nm(x.mm)+" mm"):"sense dades"} ${moonSvg(d,14)}</span></div>`).join("")}</details>
  <details class="card"><summary>Anota la pluja a mà</summary><div class="mu">Si has mesurat la pluja tu mateix, preval sobre la dada automàtica.</div>
  <div class="row"><input type="date" id="rd" value="${t}"><button class="b" data-rl="0">${wxi("sol",20)} Gens</button><button class="b" data-rl="1">${wxi("plug",20)} Poca</button><button class="b" data-rl="2">${wxi("pluja",20)} Molta</button></div>
- ${man.map(x=>`<div class="hist"><span>${LI[x.lv]} ${LV[x.lv]} · ${fmt(x.d)}</span><button data-rr="${x.k}">${ic("x",14)}</button></div>`).join("")}</details>`
+ ${man.map(x=>`<div class="hist"><span>${LI[x.lv]} ${LV[x.lv]} · ${fmt(x.d)}</span><button data-rr="${x.k}">${ic("x",14)}</button></div>`).join("")}</details>`;
  $("#wx").onclick=fetchWx;radarBindCel();incBind();
  m.querySelectorAll("[data-rl]").forEach(e=>e.onclick=()=>{const d=$("#rd").value||t;S.rain=S.rain.filter(x=>x.d!=d);S.rain.push({k:uid(),d,lv:+e.dataset.rl});save();render()});
  m.querySelectorAll("[data-rr]").forEach(e=>e.onclick=()=>{S.rain=S.rain.filter(x=>x.k!=e.dataset.rr);save();render()})}
