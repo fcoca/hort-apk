@@ -42,8 +42,12 @@ jobs:
           const rainA='function rRain(){',rainB='/* ---- Clima, GDD, alertes, agenda i calendari de plantació ---- */';
           const bc=section(base,cfgA,cfgB), cc=section(current,cfgA,cfgB);
           const br=section(base,rainA,rainB), cr=section(current,rainA,rainB);
-          const mask=s=>s.replace(cfgA+'[\\s\\S]*?'+cfgB,cfgA+'[settings renderer]'+cfgB)
-                         .replace(rainA+'[\\s\\S]*?'+rainB,rainA+'[weather renderer]'+rainB);
+          function mask(s){
+            let x=section(s,cfgA,cfgB);
+            s=x.before+cfgA+'[settings renderer]'+cfgB+x.after;
+            x=section(s,rainA,rainB);
+            return x.before+rainA+'[weather renderer]'+rainB+x.after;
+          }
           if(mask(base)!==mask(current))throw Error('Application code outside approved settings/weather renderers changed');
           const handlers=' const gd=';
           if(bc.body.slice(bc.body.indexOf(handlers))!==cc.body.slice(cc.body.indexOf(handlers)))throw Error('Settings event handlers or business logic changed');
