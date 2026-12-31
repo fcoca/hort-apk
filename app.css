@@ -694,3 +694,7 @@ main:has(.agenda-heading) .agenda-day h3{margin:0 0 8px}
 .agenda-heading-top p{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:18px}
 .agenda-heading-top>.b{display:inline-flex;flex:0 0 auto;width:auto;min-width:max-content;white-space:nowrap;align-items:center;justify-content:center}
 @media(max-width:359px){.agenda-heading-top{gap:6px}.agenda-heading-top>.b{font-size:10px;padding-inline:7px}.agenda-heading-top p{font-size:11px;line-height:15px}}
+
+/* Stitch 0.1.3 · Agenda: accions secundàries discretes com a la maqueta */
+.agenda-task .b{background:var(--card);color:var(--ac);border:1px solid var(--bd)}
+.agenda-task .b:active{background:var(--v1b);color:var(--ac)}
