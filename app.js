@@ -1306,38 +1306,37 @@ function sheet(b){
  <div class="sg" role="tablist">${[["cu","Cultius"],["ce","Cures"],["ro","Rotació"],["hi","Historial"],["fo","Fotos"]].map(([k,l])=>`<button data-sg="${k}" class="${sec==k?"on":""}">${l}</button>`).join("")}</div>
  ${hs("cu",cu)}${hs("ce",ce)}${hs("ro",rotBlock(b,rt))}${hs("hi",hi)}${hs("fo",fo)}</div>`}
 function rRain(){
- const t=today(),r=lastRain(),fc=fcDays().filter(x=>x.d>=t),cur=S.wx&&S.wx.cur,f0=fc.find(x=>x.d==t);
+ const t=today(),r=lastRain(),fc=fcDays().filter(x=>x.d>=t),cur=S.wx&&S.wx.cur,f0=fc.find(x=>x.d==t),dt=new Date().toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});
  const past=[];for(let i=0;i<14;i++){const d=add(t,-i),x=dayRain(d);past.push([d,x])}
  const man=S.rain.slice().sort((a,b)=>a.d<b.d?1:-1);
  let since="";if(r){const n=diff(r.d,t);since=n>0?` · sense pluja des del ${fmt(r.d)} (${n} dies)`:""}
  const k0=cur&&cur.wc!=null?wxKey(cur.wc,f0?f0.mm:0,cur.day===0):f0?wxKey(f0.wc,f0.mm,false):null;
  const dn=(x,i)=>i==0?"Avui":x.d==add(t,1)?"Demà":(w=>w.charAt(0).toUpperCase()+w.slice(1))(new Date(P(x.d)).toLocaleDateString("ca",{weekday:"long"}));
- m.innerHTML=`<div class="cel-heading"><div><h1>Cel</h1><p class="mu">Previsió i finestres de reg per al teu hort.</p></div><span class="cel-place">${S.loc?esc(S.loc.name):"Sense ubicació"}</span></div>
+ m.innerHTML=`<div class="cel-heading"><div><h1>Cel</h1><p class="mu">Previsió i finestres de reg per al teu hort.${S.loc?" · "+esc(S.loc.name):""}</p></div></div>
  <section class="cel-hero">
-  <div class="cel-hero-top"><div><div class="cel-greeting">${S.loc?"Condicions a "+esc(S.loc.name):"El temps del teu hort"}</div><div class="cel-condition">${k0?WXL[k0]:"Sense dades del temps"}</div></div>${k0?wxi(k0,58):""}</div>
-  <div class="cel-temperature">${cur&&cur.tp!=null?Math.round(cur.tp)+"°":f0?Math.round((f0.tx+f0.tn)/2)+"°":"—"}</div>
-  <div class="cel-range">${f0?"Màx. "+Math.round(f0.tx)+"° · Mín. "+Math.round(f0.tn)+"°":"Previsió no disponible"}</div>
+  <div class="cel-greeting">${S.loc?"Condicions a "+esc(S.loc.name):"El temps del teu hort"} · ${esc(dt)}</div>
+  <div class="cel-weather-main"><div><div class="cel-temperature">${cur&&cur.tp!=null?Math.round(cur.tp)+"°":f0?Math.round((f0.tx+f0.tn)/2)+"°":"—"}</div><div class="cel-condition">${k0?WXL[k0]:"Sense dades del temps"}</div></div>${k0?wxi(k0,86):""}</div>
   <div class="cel-metrics">
-   <div><span>Pluja prevista</span><strong>${f0?nm(f0.mm)+" mm":"—"}</strong></div>
-   <div><span>Probabilitat</span><strong>${f0&&f0.pp!=null?Math.round(f0.pp)+"%":"—"}</strong></div>
-   <div><span>Vent</span><strong>${cur&&cur.wd!=null?Math.round(cur.wd)+" km/h":"—"}</strong></div>
-   <div><span>Temperatura mínima</span><strong>${f0?Math.round(f0.tn)+"°":"—"}</strong></div>
+   <div><strong>${f0?nm(f0.mm)+" mm":"—"}</strong><span>Pluja</span></div>
+   <div><strong>${cur&&cur.wd!=null?Math.round(cur.wd)+" km/h":"—"}</strong><span>Vent</span></div>
+   <div><strong>${f0&&f0.pp!=null?Math.round(f0.pp)+"%":"—"}</strong><span>Probabilitat</span></div>
+   <div><strong>${f0?(f0.tn<=3?"Risc":"Sense risc"):"—"}</strong><span>Gelada</span></div>
   </div>
   <div class="cel-hero-foot">${S.loc?"":'<span>Tria la ubicació a Configuració per consultar la previsió local.</span>'}
    ${S.demo?'<span>Hort demo · dades d’exemple</span>':wxMsg?`<span>${esc(wxMsg)}</span>`:S.wx?`<span>${esc(S.wx.source||"Open-Meteo")} · actualitzat a les ${new Date(S.wx.t).toTimeString().slice(0,5)}</span>`:""}
    ${S.wx?.xema?.station?`<span>Estació XEMA: ${esc(S.wx.xema.station.name)} · ${S.wx.xema.station.distance_km} km</span>`:""}
   </div>
-  <div class="cel-hero-actions"><button class="b p" id="wx">Actualitza la previsió</button></div>
+  <div class="cel-hero-actions"><button class="b" id="wx">Actualitza la previsió</button></div>
  </section>
  <div class="cel-rain-note">${rainLine()}<span>${since}</span></div>
- ${fc.length?`<section class="card cel-week"><div class="cel-section-title"><b>Previsió de 7 dies</b><span class="mu">Mín. / Màx.</span></div>${fc.slice(0,7).map((x,i)=>{const k=wxKey(x.wc,x.mm,false);return `<div class="fr">${wxi(k,38)}<div class="g1"><div><b>${dn(x,i)}</b> <span class="mu">${fmt(x.d)}</span></div><div class="mu">${WXL[k]}${x.mm>=.5?" · "+nm(x.mm)+" mm":""}${x.pp!=null?" · "+x.pp+"%":""}</div></div><div style="text-align:right"><div><b>${Math.round(x.tx)}°</b> <span class="mu">${Math.round(x.tn)}°</span></div><div class="mu">${moonSvg(x.d,15)}</div></div></div>`}).join("")}</section>`:""}
+ ${fc.length?`<section class="card cel-week"><div class="cel-section-title"><b>Previsió 7 dies</b><span class="mu">Mín. / Màx.</span></div>${fc.slice(0,7).map((x,i)=>{const k=wxKey(x.wc,x.mm,false);return `<div class="fr">${wxi(k,38)}<div class="g1"><div><b>${dn(x,i)}</b> <span class="mu">${fmt(x.d)}</span></div><div class="mu">${WXL[k]}${x.mm>=.5?" · "+nm(x.mm)+" mm":""}${x.pp!=null?" · "+x.pp+"%":""}</div></div><div style="text-align:right"><div><b>${Math.round(x.tx)}°</b> <span class="mu">${Math.round(x.tn)}°</span></div><div class="mu">${moonSvg(x.d,15)}</div></div></div>`}).join("")}</section>`:""}
  ${moonCard(t)}
  ${radarCard()}
  ${incCard()}
  <details class="card"><summary>Pluja dels últims 14 dies</summary>${past.map(([d,x])=>`<div class="hist"><span>${x?LI[x.lv]:"·"} ${fmt(d)}</span><span>${x?LV[x.lv]+(x.man?" (manual)":" · "+nm(x.mm)+" mm"):"sense dades"} ${moonSvg(d,14)}</span></div>`).join("")}</details>
  <details class="card"><summary>Anota la pluja a mà</summary><div class="mu">Si has mesurat la pluja tu mateix, preval sobre la dada automàtica.</div>
  <div class="row"><input type="date" id="rd" value="${t}"><button class="b" data-rl="0">${wxi("sol",20)} Gens</button><button class="b" data-rl="1">${wxi("plug",20)} Poca</button><button class="b" data-rl="2">${wxi("pluja",20)} Molta</button></div>
- ${man.map(x=>`<div class="hist"><span>${LI[x.lv]} ${LV[x.lv]} · ${fmt(x.d)}</span><button data-rr="${x.k}">${ic("x",14)}</button></div>`).join("")}</details>`;
+ ${man.map(x=>`<div class="hist"><span>${LI[x.lv]} ${LV[x.lv]} · ${fmt(x.d)}</span><button data-rr="${x.k}">${ic("x",14)}</button></div>`).join("")}</details>`
  $("#wx").onclick=fetchWx;radarBindCel();incBind();
  m.querySelectorAll("[data-rl]").forEach(e=>e.onclick=()=>{const d=$("#rd").value||t;S.rain=S.rain.filter(x=>x.d!=d);S.rain.push({k:uid(),d,lv:+e.dataset.rl});save();render()});
  m.querySelectorAll("[data-rr]").forEach(e=>e.onclick=()=>{S.rain=S.rain.filter(x=>x.k!=e.dataset.rr);save();render()})}
