@@ -1,6 +1,9 @@
 name: Audita fotografies de cultius
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/audit-crops.yml
 permissions:
   contents: read
 jobs:
@@ -8,24 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspecciona els nou ZIP
+      - name: Inventari de ZIP i manifestos
         run: |
           python - <<'PY'
-          import zipfile,pathlib,json,re
+          import zipfile,pathlib,json
           out=[]
           for p in sorted(pathlib.Path("assets").glob("crops-pack-*.zip")):
               with zipfile.ZipFile(p) as z:
                   bad=z.testzip()
                   files=[n for n in z.namelist() if not n.endswith("/")]
-                  print(p.name, "CRC:",bad,"fitxers:",len(files))
+                  manifests={}
                   for n in files:
                       if n.lower().endswith(".json"):
-                          try:
-                              data=json.loads(z.read(n))
-                              print("MANIFEST",n,json.dumps(data,ensure_ascii=False))
-                          except Exception as e: print("ERROR",e)
-                  print("IMATGES:",[n for n in files if n.lower().endswith((".webp",".jpg",".png",".jpeg"))])
-                  out.append({"pack":p.name,"bad":bad,"files":files})
+                          try: manifests[n]=json.loads(z.read(n))
+                          except Exception as e: manifests[n]={"error":str(e)}
+                  images=[n for n in files if n.lower().endswith((".webp",".jpg",".png",".jpeg"))]
+                  item={"pack":p.name,"bad":bad,"images":images,"manifests":manifests}
+                  print("INVENTARI",json.dumps(item,ensure_ascii=False))
+                  out.append(item)
+          if not out: raise SystemExit("Cap pack trobat")
           pathlib.Path("audit.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
           PY
       - uses: actions/upload-artifact@v4
