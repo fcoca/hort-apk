@@ -426,7 +426,7 @@ function initStore(){let ix=null;try{ix=JSON.parse(localStorage.getItem("hortidx
   if(old){ix={cur:"g1",list:[{id:"g1",name:"El meu hort"}],seen:true,tut:[]};try{localStorage.setItem(gkey("g1"),old)}catch(e){}}
   else{ix={cur:"demo",list:[{id:"demo",name:"Hort demo",demo:true}],seen:false,tut:[]};try{localStorage.setItem(gkey("demo"),JSON.stringify(makeDemo()))}catch(e){}}}
  IDX=ix;IDX.tut=IDX.tut||[];if(!IDX.list.find(g=>g.id==IDX.cur))IDX.cur=IDX.list[0].id;saveIdx();S=loadG(IDX.cur);mig();if(S.demo)refreshDemo()}
-function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}
+function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}
 function switchTo(id,noSave){if(!IDX.list.find(g=>g.id==id))return;if(!noSave)save();IDX.cur=id;saveIdx();S=loadG(id);mig();if(S.demo)refreshDemo();resetView();closeOv();render();updHead();if(S.loc&&!S.demo&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx()}
 function newGarden(name,copyLoc){save();const id="g"+uid();IDX.list.push({id,name:name||"Hort nou"});const g=blank();if(copyLoc&&S.loc)g.loc=Object.assign({},S.loc);try{localStorage.setItem(gkey(id),JSON.stringify(g))}catch(e){}saveIdx();switchTo(id)}
 function createFirst(){const n=prompt("Com es diu el teu hort?","El meu hort");if(n===null)return;newGarden(n.trim()||"El meu hort",false);toast("Hort creat. Segueix els «Primers passos»")}
@@ -484,7 +484,7 @@ function openTour(i){i=i||0;const last=i>=TOUR.length;let h;
  if(q("#tc"))q("#tc").onclick=()=>{endTour();createFirst()}}
 const GUIDE=[["Mira el croquis","A «Hort» veus els bancals dibuixats a escala.",()=>{tab="map";hv="c";render()}],
  ["Obre un bancal","Toca el Bancal A: hi veuràs els cultius, les cures i l’historial.",()=>{tab="map";hv="c";sel=S.beds[0].id;sec="cu";goSheet=true;render()}],
- ["Mira la quadrícula","El bancal des de dalt, amb els cultius repartits per quadres.",()=>{tab="map";hv="g";gsel=S.beds[0].id;gact=null;gz="t";render()}],
+ ["Mira la quadrícula","El bancal des de dalt, amb els cultius repartits per quadres.",()=>{tab="map";hv="g";gsel=S.beds[0].id;gact=null;gdetail=true;gz="t";render()}],
  ["Apunta un reg","Toca «Regat avui» a la fitxa del bancal. Si t’equivoques, toca «Desfés».",()=>{tab="map";hv="c";sel=S.beds[1].id;sec="cu";goSheet=true;render()}],
  ["Consulta el calendari de plantació","Cada cultiu té el seu calendari segons el clima de la zona.",()=>{tab="cat";cq="";copen="Tomàquet";render()}],
  ["Mira el cel i la lluna","Temps, previsió, pluja i fases de la lluna.",()=>{tab="rain";render()}],
@@ -589,7 +589,7 @@ function needsWater(b){
  const hot=near.some(x=>x.tx>25),lim=hot?3:4,mm=mmSince(ref);
  return n>lim&&mm<5&&!near.some(x=>x.mm>5)?{n,mm,hot,ref:w?"l’últim reg":"la sembra"}:null}
 const ret=b=>(b.log||[]).map((x,i)=>[x,i]).filter(p=>p[0].t=="h").sort((p,q)=>p[0].d<q[0].d?1:p[0].d>q[0].d?-1:q[1]-p[1]).map(p=>p[0]);
-let HALL=null,edit=false,goSheet=false,lastTab=null,hg="d",csort="a",sec="cu",DO={},hv="c",gsel=null,gact=null,gpanel=null,gz="t",gscr=null,gfocus=null,hy=new Date().getFullYear();
+let HALL=null,edit=false,goSheet=false,lastTab=null,hg="d",csort="a",sec="cu",DO={},hv="c",gsel=null,gact=null,gpanel=null,gdetail=false,gz="t",gscr=null,gfocus=null,hy=new Date().getFullYear();
 const ALS={"Menta": "menta hierbabuena mint", "Romaní": "romero rosemary", "Farigola": "tomillo thyme", "Orenga": "oregano", "Marduix": "mejorana marjoram", "Sàlvia": "salvia sage", "Espígol": "lavanda lavender", "Melissa": "toronjil melisa lemon balm", "Hisop": "hisopo hyssop", "Sajolida": "ajedrea savory", "Herba gatera": "menta de gato catnip", "Marialluïsa": "hierbaluisa lemon verbena", "Coriandre": "cilantro coriander", "Anet": "eneldo dill", "Anís": "anis anise", "Cerfull": "perifollo chervil", "Llevístic": "apio de monte lovage", "Angèlica": "angelica", "Camamilla": "manzanilla chamomile", "Calèndula": "caléndula marigold", "Estragó": "estragon tarragon", "Equinàcia": "echinacea", "Estèvia": "stevia", "Milfulles": "milenrama yarrow", "Àloe": "aloe vera sàvila", "Llorer": "laurel bay", "Hipèric": "hipérico herba de sant joan st johns wort", "Valeriana": "valeriana", "Consolda": "consuelda comfrey", "Malva": "malva mallow", "Altea": "malvavisco marshmallow", "Citronella": "hierba limón lemongrass", "Ruda": "ruda rue", "Julivert": "perejil parsley", "Alfàbrega": "albahaca basil", "Cebollí": "cebollino chives", "Fonoll": "hinojo fennel", "Borratja": "borraja borage", "Caputxina": "capuchina nasturtium", "Ortiga": "ortiga nettle", "Dent de lleó": "diente de león dandelion", "Gingebre": "jengibre ginger", "Cúrcuma fresca": "cúrcuma turmeric", "Pak choi": "bok choy"};
 const LVI=["lleu","mitjana","forta"],DL=["Millorant (fixa nitrogen)","Lleuger","Moderat","Molt exigent"];
 /* --- Lluna --- */
@@ -890,8 +890,21 @@ function gSize(b,w,h,gc){const g=G();b.w=Math.max(.2,Math.min(g.w,sn(w||b.w)));b
 function plantsFor(b,c,n){const q=MAR[c.crop],a=n*gDims(b).area;return{area:a,q,pl:q&&q[0]?Math.floor(a*10000/(q[0]*q[1])):null}}
 function cinfo(b,c){if(b.gv!==2||!c.id||!b.cells)return"";let n=0;for(const k in b.cells)if(b.cells[k]==c.id)n++;if(!n)return"";const f=plantsFor(b,c,n);
  return `<div class="mu">Quadrícula: ${n} quadres · ${nm(f.area)} m²${f.pl!=null?" · ≈ "+f.pl+" plantes":""}</div>`}
-function rGrid(){const g=G(),t=today(),seg=hvSeg();
- const wh=()=>m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;render()});
+function rGrid(){
+ if(gdetail){rGridDetail();return}
+ const seg=hvSeg(),npl=S.beds.reduce((a,b)=>a+(b.crops||[]).length,0),nwater=S.beds.filter(b=>needsWater(b)).length,nready=S.beds.filter(b=>status(b)=="ready").length,ngrow=S.beds.filter(b=>status(b)=="grow").length,nempty=S.beds.filter(b=>status(b)=="empty").length;
+ const stats=`<div class="statline"><div class="statbox"><strong>${S.beds.length}</strong><span>BANCALS</span></div><div class="statbox"><strong>${npl}</strong><span>CULTIUS</span></div><div class="statbox"><strong>${nwater}</strong><span>NECESSITEN AIGUA</span></div></div><div class="bed-status"><span class="tag"><i class="sw" style="background:var(--rdy);border:0"></i> ${nready} en collita</span><span class="tag"><i class="sw" style="background:var(--grow);border:0"></i> ${ngrow} en creixement</span><span class="tag"><i class="sw" style="background:var(--soil)"></i> ${nempty} lliures</span></div>`;
+ const cards=S.beds.map(b=>{
+  const crops=b.crops||[],st=status(b),nw=needsWater(b),label=st=="ready"?"En collita":st=="grow"?"Creixement":"Lliure";
+  const names=crops.slice(0,3).map(c=>ico(c.crop,16)+" "+esc(c.crop)).join(" · ")+(crops.length>3?" · +"+(crops.length-3):"");
+  return `<button type="button" class="bed-overview-card" data-gbed="${esc(b.id)}"><span class="bed-overview-top"><b>${esc(b.name)}</b><span class="bed-overview-size">${nm(b.w)} × ${nm(b.h)} m</span></span><span class="bed-overview-crops">${names||"Sense cultius assignats"}</span><span class="bed-overview-bottom"><span class="bed-overview-state ${st}">${label}</span><span class="bed-overview-count">${crops.length} ${crops.length==1?"cultiu":"cultius"}</span></span>${nw?`<span class="bed-overview-water">${ic("gota",14)} Reg pendent · ${nw.n} dies</span>`:""}<span class="bed-overview-open">Obrir bancal ${ic("chevron",14)}</span></button>`
+ }).join("");
+ m.innerHTML=stats+seg+`<div class="bed-overview-grid">${cards||'<div class="card"><b>Encara no tens bancals</b><div class="mu">Afegeix el primer bancal des del croquis.</div></div>'}</div>`;
+ m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;if(hv=="c")gdetail=false;render()});
+ m.querySelectorAll("[data-gbed]").forEach(e=>e.onclick=()=>{gsel=e.dataset.gbed;gdetail=true;gact=null;gpanel=null;gz="t";render();window.scrollTo(0,0)});
+}
+function rGridDetail(){const g=G(),t=today(),seg=hvSeg();
+ const wh=()=>m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;if(hv=="c")gdetail=false;render()});
  if(!S.beds.length){m.innerHTML=seg+`<div class="card"><b>Encara no tens bancals</b><div class="mu">Afegeix el primer bancal des del croquis i després hi distribuiràs els cultius quadre a quadre.</div><div class="row"><button class="b p" data-hv="c">Ves al croquis</button></div></div>`;wh();return}
  const b=S.beds.find(x=>x.id==gsel)||S.beds[0];gsel=b.id;gEnsure(b);b.crops.forEach(c=>{c.id=c.id||uid()});
  const d=gDims(b),cols=d.cols,rows=d.rows,ids={};b.crops.forEach((c,i)=>ids[c.id]=i);
@@ -1689,7 +1702,7 @@ function wireMap(){
  const fin=x=>{const f=x.files&&x.files[0];x.value="";if(f)fotoDialog(b,f)};
  const ffc=$("#ffc");if(ffc){ffc.onchange=()=>fin(ffc);$("#ffg").onchange=()=>fin($("#ffg"));$("#fcam").onclick=()=>ffc.click();$("#fgal").onclick=()=>$("#ffg").click();loadFotos(b)}
  const dgb=$("#dg");if(dgb)dgb.onclick=()=>openDiag(b);
- $("#gv").onclick=()=>{hv="g";gsel=b.id;gact=null;gpanel=null;render();window.scrollTo(0,0)};
+ $("#gv").onclick=()=>{hv="g";gsel=b.id;gact=null;gpanel=null;gdetail=true;render();window.scrollTo(0,0)};
  $("#up").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
  const ia=$("#ia");if(ia)ia.onclick=()=>{b.crops.forEach(c=>{delete c.fx;delete c.fy});save();render()};
  const pp=$("#pp");if(pp){const upd=()=>{$("#pr").innerHTML=pestRec(pp.value,+$("#pi").value)};pp.onchange=upd;$("#pi").onchange=upd}
