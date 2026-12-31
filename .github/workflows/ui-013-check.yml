@@ -41,7 +41,7 @@ jobs:
           const cfgA='function rCfg(){',cfgB='/* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */';
           const rainA='function rRain(){',rainB='/* ---- Clima, GDD, alertes, agenda i calendari de plantació ---- */';
           const catA='function rCat(){',catB='/* ---- Interacció del croquis ---- */';
-          const gridA='function rGrid(){',gridB='/* ---- Interacció del croquis ---- */';
+          const gridA='function rGrid(){',gridB='/* ---- Diari fotogràfic (IndexedDB, només en aquest mòbil) ---- */';
           const bc=section(base,cfgA,cfgB), cc=section(current,cfgA,cfgB);
           const br=section(base,rainA,rainB), cr=section(current,rainA,rainB);
           const bcat=section(base,catA,catB), ccat=section(current,catA,catB);
