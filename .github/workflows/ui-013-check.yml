@@ -92,6 +92,11 @@ jobs:
             if(actual.toUpperCase()!==value)throw Error('Design token '+key+': '+actual+' expected '+value);
           }
             await page.screenshot({path:'ui-013-mobile.png',fullPage:true});
+            await page.locator('nav button[data-t="cat"]').click();
+            await page.locator('#cl').waitFor({state:'visible'});
+            const catalog=await page.locator('#cl').evaluate(e=>({display:getComputedStyle(e).display,overflow:e.scrollWidth>e.clientWidth}));
+            if(catalog.display!=='flex'||catalog.overflow)throw Error('Catalog layout: '+JSON.stringify(catalog));
+            await page.screenshot({path:'ui-013-catalog-mobile.png',fullPage:true});
             if(errors.length)throw Error(errors.join('\n'));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
@@ -100,5 +105,7 @@ jobs:
         if: always()
         with:
           name: ui-013-mobile-preview
-          path: ui-013-mobile.png
+          path: |
+            ui-013-mobile.png
+            ui-013-catalog-mobile.png
           if-no-files-found: ignore
