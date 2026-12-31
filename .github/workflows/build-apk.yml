@@ -36,15 +36,45 @@ jobs:
       - name: Instal·la el paquet de fotos locals si és present
         shell: bash
         run: |
-          if [ -f assets/crops-pack-01.zip ]; then
-            unzip -tq assets/crops-pack-01.zip
-            unzip -oq assets/crops-pack-01.zip -d assets
-            for f in all ceba carabassa carbasso tomaquet bleda alberginia enciam romani pastanaga patata; do
-              test -s "assets/crops/$f.webp" || exit 1
-            done
-          else
-            echo 'Paquet de fotografies encara no incorporat; s’utilitzaran les icones de reserva.'
-          fi
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path("assets")
+          dest=root/"crops"
+          dest.mkdir(exist_ok=True)
+          packs=sorted(root.glob("crops-pack-*.zip"))
+          if not packs:
+              raise SystemExit("No s'han trobat packs de fotografies")
+          seen=set()
+          for pack in packs:
+              with zipfile.ZipFile(pack) as z:
+                  if z.testzip() is not None:
+                      raise SystemExit(f"ZIP corrupte: {pack}")
+                  for member in z.infolist():
+                      name=Path(member.filename).name
+                      if member.is_dir() or not name.lower().endswith(".webp"):
+                          continue
+                      if name in seen:
+                          raise SystemExit(f"Fotografia duplicada: {name}")
+                      seen.add(name)
+                      data=z.read(member)
+                      if not data:
+                          raise SystemExit(f"Fotografia buida: {name}")
+                      (dest/name).write_bytes(data)
+          if not seen:
+              raise SystemExit("No s'han trobat fotografies WebP")
+          print(f"Fotografies locals instal·lades: {len(seen)}")
+          PY
+          node - <<'JS'
+          const fs=require('fs');
+          const source=fs.readFileSync('app.js','utf8');
+          const match=source.match(/const CROP_PHOTOS=(\{[^;]+\});/);
+          if(!match) throw Error('Mapa de fotografies absent');
+          const map=JSON.parse(match[1]);
+          const missing=Object.entries(map).filter(([,f])=>!fs.existsSync('assets/crops/'+f+'.webp'));
+          if(missing.length) throw Error('Fotografies assignades absents: '+JSON.stringify(missing));
+          console.log('Assignacions verificades:',Object.keys(map).length);
+          JS
 
       - name: Build web assets
         run: |
