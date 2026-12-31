@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Confirm functional files are unchanged
+      - name: Confirm application logic is preserved outside approved screen renderers
         shell: bash
         run: |
           base=$(git merge-base HEAD origin/main)
@@ -33,24 +33,31 @@ jobs:
           const fs=require('fs');
           const base=fs.readFileSync('/tmp/ui-base-app.js','utf8');
           const current=fs.readFileSync('app.js','utf8');
-          const start='function rCfg(){';
-          const end='/* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */';
-          function parts(source){
-            const i=source.indexOf(start), j=source.indexOf(end,i);
-            if(i<0||j<0)throw Error('Cannot isolate settings renderer');
-            return {before:source.slice(0,i),settings:source.slice(i,j),after:source.slice(j)};
+          function section(s,a,b){
+            const i=s.indexOf(a),j=s.indexOf(b,i);
+            if(i<0||j<0)throw Error('Cannot isolate '+a);
+            return {before:s.slice(0,i),body:s.slice(i,j),after:s.slice(j)};
           }
-          const old=parts(base), now=parts(current);
-          if(old.before!==now.before||old.after!==now.after)throw Error('Application code outside settings renderer changed');
+          const cfgA='function rCfg(){',cfgB='/* ---- Catàleg de cultius i fotos (Viquipèdia) ---- */';
+          const rainA='function rRain(){',rainB='/* ---- Clima, GDD, alertes, agenda i calendari de plantació ---- */';
+          const bc=section(base,cfgA,cfgB), cc=section(current,cfgA,cfgB);
+          const br=section(base,rainA,rainB), cr=section(current,rainA,rainB);
+          const mask=s=>s.replace(cfgA+'[\\s\\S]*?'+cfgB,cfgA+'[settings renderer]'+cfgB)
+                         .replace(rainA+'[\\s\\S]*?'+rainB,rainA+'[weather renderer]'+rainB);
+          if(mask(base)!==mask(current))throw Error('Application code outside approved settings/weather renderers changed');
           const handlers=' const gd=';
-          const oldLogic=old.settings.slice(old.settings.indexOf(handlers));
-          const newLogic=now.settings.slice(now.settings.indexOf(handlers));
-          if(!oldLogic||oldLogic!==newLogic)throw Error('Settings event handlers or business logic changed');
-          const backup=now.settings.indexOf('<b>Còpia de seguretat</b>');
-          const author=now.settings.indexOf('<b>Autoria i drets d’ús</b>');
+          if(bc.body.slice(bc.body.indexOf(handlers))!==cc.body.slice(cc.body.indexOf(handlers)))throw Error('Settings event handlers or business logic changed');
+          const backup=cc.body.indexOf('<b>Còpia de seguretat</b>');
+          const author=cc.body.indexOf('<b>Autoria i drets d’ús</b>');
           if(backup<0||author<0||backup>author)throw Error('Authorship section must follow backup');
-          if(!now.settings.includes('mailto:fcoca.verdaguer@gmail.com'))throw Error('Creator email link missing');
-          console.log('Only settings presentation changed; application logic and handlers are unchanged');
+          if(!cc.body.includes('mailto:fcoca.verdaguer@gmail.com'))throw Error('Creator email link missing');
+          const renderStart=' m.innerHTML=';
+          const renderEnd=' $("#wx").onclick=fetchWx;';
+          const oldStart=br.body.indexOf(renderStart),newStart=cr.body.indexOf(renderStart);
+          const oldEnd=br.body.indexOf(renderEnd),newEnd=cr.body.indexOf(renderEnd);
+          if(oldStart<0||newStart<0||oldEnd<0||newEnd<0)throw Error('Cannot isolate weather presentation');
+          if(br.body.slice(0,oldStart)!==cr.body.slice(0,newStart)||br.body.slice(oldEnd)!==cr.body.slice(newEnd))throw Error('Weather logic or event handlers changed');
+          console.log('Only approved settings and Cel presentation changed; application logic and event handlers are preserved');
           JS
           git diff --exit-code "$base" HEAD -- index.html capacitor.config.json
           git show "$base:package.json" > /tmp/ui-base-package.json
