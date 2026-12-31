@@ -174,7 +174,7 @@ jobs:
               const refPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
               await refPage.goto('file://'+file,{waitUntil:'commit',timeout:10000});
               await refPage.waitForTimeout(900);
-              const name=path.basename(file,'.html').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-');
+              const name=path.basename(file,'.html').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-');
               await refPage.screenshot({path:'ui-013-previews/stitch/'+name+'.png',fullPage:false});
               await refPage.close();
             }
