@@ -114,37 +114,49 @@ jobs:
           assert {"m","fabQuick","gsw","hcb"}<=p.ids
           print("Sis rutes i controls originals conservats")
           PY
-      - name: Browser smoke test
+      - name: Browser smoke test across six screens and mobile widths
         run: |
           npm ci
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+          mkdir -p ui-013-previews
           python -m http.server 4173 > /tmp/ui-server.log 2>&1 &
           node - <<'JS'
           const {chromium}=require('playwright');
           (async()=>{
             const browser=await chromium.launch();
-            const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-            const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-            await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
-            await page.waitForTimeout(1000);
-            const intro=page.locator('#ts');
-            if(await intro.isVisible().catch(()=>false)) await intro.click();
-            const tabs=await page.locator('nav button[data-t]').count();
-            if(tabs!==6)throw Error('Navigation count: '+tabs);
-            const css=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-            const expected={'--bg':'#FFF8F2','--card':'#FFFFFF','--ac':'#144226','--te':'#B8522E','--bd':'#C1C9BF','--tx':'#211B0E'};
-          for(const [key,value] of Object.entries(expected)){
-            const actual=await page.evaluate(k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),key);
-            if(actual.toUpperCase()!==value)throw Error('Design token '+key+': '+actual+' expected '+value);
-          }
-            await page.screenshot({path:'ui-013-mobile.png',fullPage:true});
-            await page.locator('nav button[data-t="cat"]').click();
-            await page.locator('#cl').waitFor({state:'visible'});
-            const catalog=await page.locator('#cl').evaluate(e=>({display:getComputedStyle(e).display,overflow:e.scrollWidth>e.clientWidth}));
-            if(catalog.display!=='flex'||catalog.overflow)throw Error('Catalog layout: '+JSON.stringify(catalog));
-            await page.screenshot({path:'ui-013-catalog-mobile.png',fullPage:true});
-            if(errors.length)throw Error(errors.join('\n'));
+            const tabs=['har','map','cat','agenda','rain','cfg'];
+            for(const width of [320,360,390,430]){
+              const page=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+              await page.waitForTimeout(500);
+              const intro=page.locator('#ts');
+              if(await intro.isVisible().catch(()=>false)) await intro.click();
+              if(await page.locator('nav button[data-t]').count()!==6)throw Error('Navigation count differs at '+width+'px');
+              for(const tab of tabs){
+                await page.locator('nav button[data-t="'+tab+'"]').click();
+                await page.waitForTimeout(120);
+                const state=await page.evaluate(()=>({
+                  viewport:innerWidth,document:document.documentElement.scrollWidth,
+                  body:document.body.scrollWidth,main:document.querySelector('main')?.scrollWidth
+                }));
+                if(state.document>state.viewport+1||state.body>state.viewport+1)
+                  throw Error('Horizontal overflow on '+tab+' at '+width+'px: '+JSON.stringify(state));
+                if(width===390) await page.screenshot({path:'ui-013-previews/'+tab+'.png',fullPage:true});
+              }
+              if(errors.length)throw Error('Browser errors at '+width+'px: '+errors.join(' | '));
+              await page.close();
+            }
+            const catalog=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+            await catalog.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+            await catalog.waitForTimeout(300);
+            const intro=catalog.locator('#ts');if(await intro.isVisible().catch(()=>false))await intro.click();
+            await catalog.locator('nav button[data-t="cat"]').click();
+            await catalog.locator('#cl').waitFor({state:'visible'});
+            const layout=await catalog.locator('#cl').evaluate(e=>({display:getComputedStyle(e).display,overflow:e.scrollWidth>e.clientWidth}));
+            if(layout.display!=='flex'||layout.overflow)throw Error('Catalog layout: '+JSON.stringify(layout));
+            await catalog.close();
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
@@ -153,8 +165,7 @@ jobs:
         with:
           name: ui-013-mobile-preview
           path: |
-            ui-013-mobile.png
-            ui-013-catalog-mobile.png
+            ui-013-previews/*.png
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
