@@ -4,7 +4,8 @@
   "description": "El meu hort: aplicació web i Android per planificar bancals, gestionar cultius, tasques, collites i informació meteorològica.",
   "main": "sw.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare:stitch-fonts": "node scripts/prepare-stitch-fonts.cjs"
   },
   "keywords": [],
   "type": "commonjs",
