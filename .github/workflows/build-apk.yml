@@ -91,6 +91,9 @@ jobs:
           print(f"Fotografies descodificades correctament: {len(files)}")
           PY
 
+      - name: Prepara les tipografies Stitch locals
+        run: npm run prepare:stitch-fonts
+
       - name: Build web assets
         run: |
           mkdir -p www
