@@ -178,8 +178,7 @@ jobs:
         if: always()
         with:
           name: ui-013-mobile-preview
-          path: |
-            ui-013-previews/*.png
+          path: ui-013-previews/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
