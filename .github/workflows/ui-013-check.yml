@@ -43,6 +43,7 @@ jobs:
           const catA='function rCat(){',catB='/* ---- Interacció del croquis ---- */';
           const gridA='function rGrid(){',gridB='/* ---- Diari fotogràfic (IndexedDB, només en aquest mòbil) ---- */';
           const agendaA='function rAgenda(){',agendaB='/* ---- Sincronització anònima i recuperació amb codi ---- */';
+          const harA='function rHar(){',harB='function rAgenda(){';
           const bc=section(base,cfgA,cfgB), cc=section(current,cfgA,cfgB);
           const br=section(base,rainA,rainB), cr=section(current,rainA,rainB);
           const bcat=section(base,catA,catB), ccat=section(current,catA,catB);
@@ -57,6 +58,8 @@ jobs:
             s=x.before+gridA+'[grid renderers]'+gridB+x.after;
             x=section(s,agendaA,agendaB);
             s=x.before+agendaA+'[agenda renderer]'+agendaB+x.after;
+            x=section(s,harA,harB);
+            s=x.before+harA+'[today renderer]'+harB+x.after;
             s=s.replace('gpanel=null,gdetail=false,gz="t"','gpanel=null,gz="t"');
             s=s.replace('function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}','function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}');
             s=s.replace('hv=e.dataset.hv;if(hv=="c")gdetail=false;render()','hv=e.dataset.hv;render()');
@@ -77,6 +80,9 @@ jobs:
           if(oldStart<0||newStart<0||oldEnd<0||newEnd<0)throw Error('Cannot isolate weather presentation');
           if(br.body.slice(0,oldStart)!==cr.body.slice(0,newStart)||br.body.slice(oldEnd)!==cr.body.slice(newEnd))throw Error('Weather logic or event handlers changed');
           const agendaBase=section(base,agendaA,agendaB),agendaCurrent=section(current,agendaA,agendaB);
+          const harBase=section(base,harA,harB),harCurrent=section(current,harA,harB);
+          const todayHandlerStart=' m.querySelectorAll("details[data-dk]")';
+          if(harBase.body.slice(harBase.body.indexOf(todayHandlerStart))!==harCurrent.body.slice(harCurrent.body.indexOf(todayHandlerStart)))throw Error('Today event handlers or business logic changed');
           const agendaHandlerStart=' m.querySelectorAll("[data-agmode]")';
           if(agendaBase.body.slice(agendaBase.body.indexOf(agendaHandlerStart))!==agendaCurrent.body.slice(agendaCurrent.body.indexOf(agendaHandlerStart)))throw Error('Agenda event handlers or business logic changed');
           const catHandlers=' m.querySelectorAll("[data-so]")';
