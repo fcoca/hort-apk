@@ -19,7 +19,22 @@ jobs:
         shell: bash
         run: |
           base=$(git merge-base HEAD origin/main)
-          git diff --exit-code "$base" HEAD -- app.js index.html capacitor.config.json
+          git show "$base:app.js" > /tmp/ui-base-app.js
+          node - <<'JS'
+          const fs=require('fs');
+          const oldCard='<div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p></div>';
+          const newCard='<div class="card"><b>Autoria i drets d’ús</b><div class="mu" style="margin-top:8px">El meu hort és una creació de Ferran Coca Verdaguer.</div><p style="font-size:14px;line-height:1.5;margin:8px 0 0">Tots els drets reservats. No es permet reproduir, copiar, modificar, distribuir ni reutilitzar aquesta aplicació, totalment o parcialment, sense autorització prèvia i expressa de l’autor.</p><p class="author-email" style="font-size:14px;line-height:1.5;margin:8px 0 0"><a href="mailto:fcoca.verdaguer@gmail.com">fcoca.verdaguer@gmail.com</a></p></div>';
+          const base=fs.readFileSync('/tmp/ui-base-app.js','utf8');
+          const current=fs.readFileSync('app.js','utf8');
+          if(base.split(oldCard).length!==2||current.split(newCard).length!==2)throw Error('Authorship section changed unexpectedly');
+          const normalizedBase=base.replace(oldCard,'');
+          const normalizedCurrent=current.replace(newCard,'');
+          if(normalizedBase!==normalizedCurrent)throw Error('Unexpected app.js changes outside the authorship section');
+          const cfg=current.slice(current.indexOf('function rCfg(){'),current.indexOf('\\nfunction ',current.indexOf('function rCfg(){')+10));
+          if(!(cfg.indexOf('<b>Còpia de seguretat</b>')<cfg.indexOf('<b>Autoria i drets d’ús</b>')))throw Error('Authorship section must follow backup');
+          console.log('Only the approved authorship section changed; app logic is unchanged');
+          JS
+          git diff --exit-code "$base" HEAD -- index.html capacitor.config.json
           git show "$base:package.json" > /tmp/ui-base-package.json
           node - <<'JS'
           const fs=require('fs');
