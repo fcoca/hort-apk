@@ -1518,14 +1518,13 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
 function rAgenda(){
  const t=today(),all=plan(),end=agendaMode=="d"?t:agendaMode=="w"?add(t,6):add(t,13),items=all.filter(x=>x.d>=t&&x.d<=end),groups={};
  items.forEach(x=>(groups[x.d]=groups[x.d]||[]).push(x));
- const label=d=>d==t?"Avui":d==add(t,1)?"Demà":new Date(P(d)).toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"});
+ const label=d=>{const wd=new Date(P(d)).toLocaleDateString("ca",{weekday:"long"});return d==t?"Avui · "+wd:d==add(t,1)?"Demà · "+wd:new Date(P(d)).toLocaleDateString("ca",{weekday:"long",day:"numeric",month:"long"})};
  const task=o=>`<div class="agenda-task"><span class="task-label">${ic(o.t=="w"?"reg":o.t=="f"?"fert":"collita",18)} <b>${esc(o.b.name)}</b><span class="mu"> · ${esc(o.x)}</span></span>${o.t=="h"?`<button class="b p" data-ag-h="${o.b.id}" data-ag-c="${o.ci}">Collit</button>`:`<button class="b" data-ag-t="${o.t}" data-ag-b="${o.b.id}">Fet</button>`}</div>`;
  const dayHtml=Object.keys(groups).sort().map(d=>`<section class="agenda-day"><h3>${label(d)}</h3>${groups[d].map(task).join("")}</section>`).join("");
  const todayN=all.filter(x=>x.d<=t).length,planting=plantNow();
- m.innerHTML=`<div class="section-kicker">Planificació de l’hort</div><div class="row" style="align-items:flex-end"><div class="g1"><h2 style="font:500 27px var(--ser);margin:0">Agenda</h2><div class="mu">Tasques estimades a partir dels cultius, regs, adobs i clima guardat.</div></div><span class="tag">${items.length} tasques</span></div>
- <div class="statline"><div class="statbox"><strong>${todayN}</strong><span>AVUI</span></div><div class="statbox"><strong>${all.filter(x=>x.d>t&&x.d<=add(t,6)).length}</strong><span>7 DIES</span></div><div class="statbox"><strong>${all.length}</strong><span>14 DIES</span></div></div>
+ m.innerHTML=`<div class="agenda-heading"><h1>Agenda</h1><p class="mu">Tasques estimades a partir dels cultius, regs, adobs i clima guardat.</p></div>
  <div class="agenda-switch" role="group" aria-label="Període de l’agenda"><button data-agmode="d" aria-pressed="${agendaMode=="d"}" class="${agendaMode=="d"?"on":""}">Avui</button><button data-agmode="w" aria-pressed="${agendaMode=="w"}" class="${agendaMode=="w"?"on":""}">7 dies</button><button data-agmode="14" aria-pressed="${agendaMode=="14"}" class="${agendaMode=="14"?"on":""}">14 dies</button></div>
- <div class="card">${dayHtml||`<div class="mu">No hi ha tasques previstes en aquest període. Quan registris sembres, regs i actuacions, l’agenda s’anirà actualitzant.</div>`}</div>
+ ${dayHtml||`<div class="card"><div class="mu">No hi ha tasques previstes en aquest període. Quan registris sembres, regs i actuacions, l’agenda s’anirà actualitzant.</div></div>`}
  <div class="row"><button class="b p g1" id="agExport">${ic("agenda",16)} Exporta al calendari (.ics)</button></div>
  ${planting||""}`;
  m.querySelectorAll("[data-agmode]").forEach(e=>e.onclick=()=>{agendaMode=e.dataset.agmode;render()});
