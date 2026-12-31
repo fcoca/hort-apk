@@ -107,6 +107,8 @@ jobs:
             const errors=[];page.on('pageerror',e=>errors.push(String(e)));
             await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
             await page.waitForTimeout(1000);
+            const intro=page.locator('#ts');
+            if(await intro.isVisible().catch(()=>false)) await intro.click();
             const tabs=await page.locator('nav button[data-t]').count();
             if(tabs!==6)throw Error('Navigation count: '+tabs);
             const css=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
