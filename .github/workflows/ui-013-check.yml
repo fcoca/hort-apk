@@ -161,6 +161,20 @@ jobs:
                 if(width===390) await page.screenshot({path:'ui-013-previews/app/'+tab+'.png',fullPage:false});
               }
               if(errors.length)throw Error('Browser errors at '+width+'px: '+errors.join(' | '));
+              if(width===390){
+                await page.locator('nav button[data-t="cat"]').click();
+                if(await page.locator('.catalog-heading h1').innerText()!=='Catàleg de cultius')throw Error('Catalog Stitch heading missing');
+                if(await page.locator('[data-fl="n"]').count()!==1)throw Error('Planting-now filter missing');
+                await page.locator('nav button[data-t="map"]').click();
+                await page.locator('[data-hv="g"]').click();
+                await page.locator('.bed-overview-grid').waitFor({state:'visible'});
+                if(await page.locator('[data-gbed]').count()<1)throw Error('All-beds grid overview missing');
+                await page.screenshot({path:'ui-013-previews/app/hort-grid.png',fullPage:false});
+                await page.locator('[data-gbed]').first().click();
+                await page.locator('#gsv').waitFor({state:'visible'});
+                if(await page.locator('#gback').count()!==1)throw Error('Bed grid detail return action missing');
+                await page.screenshot({path:'ui-013-previews/app/bed-grid.png',fullPage:false});
+              }
               await page.close();
             }
             const catalog=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
