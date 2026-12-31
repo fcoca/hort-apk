@@ -30,7 +30,7 @@ jobs:
           const normalizedBase=base.replace(oldCard,'');
           const normalizedCurrent=current.replace(newCard,'');
           if(normalizedBase!==normalizedCurrent)throw Error('Unexpected app.js changes outside the authorship section');
-          const cfg=current.slice(current.indexOf('function rCfg(){'),current.indexOf('\\nfunction ',current.indexOf('function rCfg(){')+10));
+          const cfg=current.slice(current.indexOf('function rCfg(){'),current.indexOf(String.fromCharCode(10)+'function ',current.indexOf('function rCfg(){')+10));
           if(!(cfg.indexOf('<b>Còpia de seguretat</b>')<cfg.indexOf('<b>Autoria i drets d’ús</b>')))throw Error('Authorship section must follow backup');
           console.log('Only the approved authorship section changed; app logic is unchanged');
           JS
