@@ -563,3 +563,28 @@ main:has(#gw) .cr{padding:14px;margin:12px 0;border:1px solid var(--bd);border-r
 .author-email{margin-top:8px}
 .author-email a{color:var(--ac);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
 .author-email a:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:3px}
+
+
+/* Stitch 0.1.3 · Cel: jerarquia de previsió i resum meteorològic */
+.cel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.cel-heading h1{margin:0 0 2px}
+.cel-heading p{margin:0}
+.cel-place{max-width:42%;padding:5px 9px;border:1px solid var(--bd);border-radius:8px;color:var(--mu);font:500 11px/16px var(--mono);text-align:right;overflow-wrap:anywhere}
+.cel-hero{position:relative;overflow:hidden;padding:20px 16px 14px;margin:0 0 10px;border:1px solid var(--bd);border-radius:16px;background:var(--st-surface-container);color:var(--tx)}
+.cel-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cel-greeting{font:500 12px/18px var(--mono);color:var(--mu)}
+.cel-condition{font:600 20px/26px var(--ser);margin-top:2px}
+.cel-temperature{font:600 64px/.98 var(--ser);letter-spacing:-2px;color:var(--ac);margin:14px 0 4px}
+.cel-range{font:400 13px/20px var(--body);color:var(--mu)}
+.cel-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.cel-metrics>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--st-surface)}
+.cel-metrics span{font:400 12px/17px var(--body);color:var(--mu)}
+.cel-metrics strong{font:600 15px/20px var(--mono);white-space:nowrap;color:var(--tx)}
+.cel-hero-foot{display:flex;flex-direction:column;gap:3px;color:var(--mu);font:400 11px/16px var(--body)}
+.cel-hero-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.cel-hero-actions .b{min-height:44px}
+.cel-rain-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:0 2px 14px;color:var(--mu);font:400 12px/18px var(--body)}
+.cel-week{padding:16px!important}
+.cel-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cel-section-title>b{font:600 22px/28px var(--ser);color:var(--tx)}
+@media(max-width:359px){.cel-hero{padding:16px 12px 12px}.cel-temperature{font-size:56px}.cel-metrics{gap:6px}.cel-metrics>div{padding:8px}.cel-metrics span{font-size:11px}}
