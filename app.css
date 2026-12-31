@@ -454,3 +454,10 @@ nav button span{font-size:12px;line-height:16px}
 @media(max-width:359px){main{padding:16px}#cl>.hist{min-height:0}nav button span{font-size:10px}}
 @media(min-width:560px){#cl{display:flex;flex-direction:column}#cl>.hist{min-height:0}}
 @media(min-width:760px){main{padding:16px;max-width:448px}.card{padding:16px}}
+
+
+/* Tipografies originals Stitch, servides localment dins de l'APK. */
+@font-face{font-family:Lato;src:url("assets/fonts/lato-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("assets/fonts/lato-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Crimson Pro";src:url("assets/fonts/crimson-pro.ttf") format("truetype");font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url("assets/fonts/source-code-pro.ttf") format("truetype");font-style:normal;font-weight:200 900;font-display:swap}
