@@ -5,12 +5,53 @@ on:
     paths:
       - .github/workflows/audit-crops.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Instal·la Pillow
+        run: python -m pip install Pillow
+      - name: Elimina marges clars de les fotografies
+        run: |
+          python - <<'PY'
+          from PIL import Image,ImageStat
+          import pathlib,zipfile,io,json
+          for p in sorted(pathlib.Path("assets").glob("crops-pack-*.zip")):
+              with zipfile.ZipFile(p) as z:
+                  entries=[(i,z.read(i.filename)) for i in z.infolist()]
+              changed=[]
+              for idx,(info,data) in enumerate(entries):
+                  if not info.filename.lower().endswith((".webp",".jpg",".jpeg",".png")): continue
+                  im=Image.open(io.BytesIO(data)).convert("RGB")
+                  w,h=im.size
+                  def light(box):
+                      s=ImageStat.Stat(im.crop(box))
+                      return min(s.mean)>235 and max(s.stddev)<25
+                  l=t=0;r=w;b=h
+                  limit=min(24,w//20,h//20)
+                  while l<limit and light((l,0,l+1,h)): l+=1
+                  while w-r<limit and light((r-1,0,r,h)): r-=1
+                  while t<limit and light((l,t,r,t+1)): t+=1
+                  while h-b<limit and light((l,b-1,r,b)): b-=1
+                  if not (l or t or r<w or b<h): continue
+                  if l==limit or t==limit or w-r==limit or h-b==limit: continue
+                  side=min(r-l,b-t)
+                  if side<min(w,h)*.85: continue
+                  x=l+(r-l-side)//2;y=t+(b-t-side)//2
+                  im=im.crop((x,y,x+side,y+side)).resize((w,h),Image.Resampling.LANCZOS)
+                  buf=io.BytesIO();im.save(buf,format="WEBP",quality=95,method=6)
+                  entries[idx]=(info,buf.getvalue());changed.append(info.filename)
+              if changed:
+                  tmp=p.with_suffix(".tmp")
+                  with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED) as z:
+                      for info,data in entries:z.writestr(info,data)
+                  with zipfile.ZipFile(tmp) as z:
+                      assert z.testzip() is None
+                  tmp.replace(p)
+              print("MARGES",p.name,json.dumps(changed,ensure_ascii=False))
+          PY
       - name: Inventari de ZIP i manifestos
         run: |
           python - <<'PY'
@@ -36,3 +77,13 @@ jobs:
         with:
           name: auditoria-cultius
           path: audit.json
+
+      - name: Desa els retalls verificats al repositori
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/crops-pack-*.zip
+          if git diff --cached --quiet; then echo "Sense canvis"; else
+            git commit -m "Remove detected light borders from crop photographs"
+            git push
+          fi
