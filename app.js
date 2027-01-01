@@ -896,7 +896,7 @@ function marc(n){const q=MAR[n];if(!q)return"";
  return `<div class="mu">Marc de plantació: <b>${q[0]} × ${q[1]} cm</b> (entre plantes × entre fileres)${f?" · ≈ "+String(f).replace(".",",")+" plantes/m²":" · una planta cada "+(q[0]*q[1]/10000).toString().replace(".",",")+" m²"}</div>`}
 /* ---- Planificador per quadres (vista des de dalt): màxim 3 quadres d'amplada ---- */
 const PAL=["#a7b663","#e3b341","#d98a6a","#8fb8a0","#c9a0b8","#9fb0d4","#e0c08a","#b8c48a"];
-const hvSeg=()=>`<div class="sg" style="margin-top:0"><button data-hv="c" class="${hv=="c"?"on":""}">Croquis</button><button data-hv="g" class="${hv=="g"?"on":""}">Quadrícula</button></div>`;
+const hvSeg=()=>`<div class="sg" style="margin-top:0"><button id="gback" data-hv="c" class="${hv=="c"?"on":""}">Croquis</button><button data-hv="g" class="${hv=="g"?"on":""}">Quadrícula</button></div>`;
 function gEnsure(b){if(b.gv!==2){b.cells={};b.gv=2;delete b.cs}b.cells=b.cells||{};b.crops=b.crops||[]}
 function gDims(b){const sh=Math.min(b.w,b.h),lg=Math.max(b.w,b.h),cols=b.gc?Math.max(1,Math.min(3,+b.gc)):Math.max(1,Math.min(3,Math.round(sh/.3))),cm=sh/cols,rows=Math.max(1,Math.round(lg/cm));return{cols,rows,cm:Math.round(cm*100),area:b.w*b.h/(cols*rows),sh,lg}}
 function allocate(b,c,n){gEnsure(b);const d=gDims(b);let k=0;for(let r=0;r<d.rows&&k<n;r++)for(let q=0;q<d.cols&&k<n;q++){const key=r+","+q;if(!b.cells[key]){b.cells[key]=c.id;k++}}return k}
@@ -953,7 +953,7 @@ function rGridDetail(){const g=G(),t=today(),seg=hvSeg();
  const hint=fit?(cell<22?'<div class="mu" style="text-align:center;margin-top:6px">Vista general: toca «Detall» per veure els quadres més grans.</div>':""):'<div class="mu" style="text-align:center;margin-top:6px">Desplaça el bancal amb el dit per veure’n la resta.</div>';
  m.innerHTML=seg+`<div class="chips grid-bed-select">${chips}</div><div class="card grid-detail-shell"><div class="grid-detail-title"><div><h1>${esc(b.name)} · ${nm(b.w)} × ${nm(b.h)} m</h1><p>${cols} × ${rows} quadres de ${d.cm} cm</p></div><div class="grid-detail-actions">${zs}</div></div><div class="grid-workspace"><div class="card grid-diagram-card"><div class="${fit?"":"gscroll"}">${sv}</div>${hint}</div><div class="card grid-crops-card"><b>En aquest bancal</b><div class="mu grid-crops-sub">${cols} ${cols==1?"quadre":"quadres"} d’amplada · ${d.cm} × ${d.cm} cm</div><div class="lgd">${lgd}</div>${det}<button class="b grid-open-bed" id="gopenmap">Obrir fitxa del bancal ›</button></div></div></div><div class="row"><button class="b p g1" id="gad" style="justify-content:center">Afegir planta</button><button class="b g1" id="gsz" style="justify-content:center">Canviar mida</button></div>${pa}`;
  wh();
- const gback=$("#gback");if(gback)gback.onclick=()=>{gdetail=false;gpanel=null;render()};const gopenmap=$("#gopenmap");if(gopenmap)gopenmap.onclick=()=>{hv="c";gdetail=false;sel=b.id;goSheet=true;render()};
+ const gopenmap=$("#gopenmap");if(gopenmap)gopenmap.onclick=()=>{hv="c";gdetail=false;sel=b.id;goSheet=true;render()};
  const gsc=document.querySelector(".gscroll");if(gsc){if(gfocus!=null){gsc.scrollTop=Math.max(0,gfocus*cell-gsc.clientHeight/3);gfocus=null}else if(gscr&&gscr.id==b.id){gsc.scrollTop=gscr.t;gsc.scrollLeft=gscr.l}gsc.onscroll=()=>{gscr={id:b.id,t:gsc.scrollTop,l:gsc.scrollLeft}}}
  m.querySelectorAll("[data-gz]").forEach(e=>e.onclick=()=>{gz=e.dataset.gz;render()});
  m.querySelectorAll("[data-gb]").forEach(e=>e.onclick=()=>{gsel=e.dataset.gb;gact=null;gpanel=null;gscr=null;render()});
