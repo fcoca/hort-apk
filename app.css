@@ -916,3 +916,13 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .weather-chip .wi{width:15px;height:15px;flex:0 0 15px}
 .weather-chip.active{background:var(--ac);border-color:var(--ac);color:var(--on)}
 @media(max-width:359px){.hero-weather-chips{gap:4px}.weather-chip{min-height:32px;padding:4px 8px;font-size:10px}}
+
+
+/* Stitch fidelity · garden wizard location and single primary footer action */
+.garden-wizard-location{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px;margin:8px 0 12px}
+.garden-wizard-location>b{display:block;font:600 15px/21px var(--body);color:var(--tx)}
+.garden-wizard-location>small{display:block;margin-top:3px;color:var(--mu);font:400 12px/17px var(--mono)}
+.garden-wizard-location>p{margin:8px 0 0;color:var(--mu);font:400 12px/17px var(--body)}
+.garden-wizard-actions>#gwizback,.garden-wizard-actions>#gwizcancel{display:none!important}
+.garden-wizard-actions>#gwiznext{width:100%;min-height:48px}
+#gwizgps{min-height:40px;padding-inline:12px}
