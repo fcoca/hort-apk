@@ -67,6 +67,7 @@ jobs:
             s=s.replace('function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}','function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}');
             s=s.replace('hv=e.dataset.hv;if(hv=="c")gdetail=false;render()','hv=e.dataset.hv;render()');
             s=s.replace('gpanel=null;gdetail=true;render();window.scrollTo(0,0)','gpanel=null;render();window.scrollTo(0,0)');
+            s=s.replace('document.querySelectorAll("nav button").forEach','document.querySelectorAll("nav button,[data-t]").forEach');
             const quick='/* ---- Botó Acció arrossegable';
             s=s.includes(quick)?s.slice(0,s.indexOf(quick))+'[fixed quick action]\\n':s+'[fixed quick action]\\n';
             return s;
