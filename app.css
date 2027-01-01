@@ -787,3 +787,26 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .garden-wizard-note{padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--st-surface-low)}
 .garden-wizard-actions{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
 .garden-wizard-actions>.b{min-height:48px}
+
+/* Stitch 0.1.3 · Opcions i previsualització de l’assistent de creació */
+.garden-wizard-label{display:block;margin:4px 0 7px;font:600 13px/18px var(--body);color:var(--tx)}
+.garden-wizard-section{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.garden-picks{display:grid;gap:7px;min-width:0}
+.garden-picks.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.garden-picks.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.garden-picks.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.garden-pick{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:8px 7px;border:1px solid var(--bd);border-radius:11px;background:var(--st-surface-low);color:var(--tx);font:600 11px/15px var(--body);text-align:center;overflow-wrap:anywhere}
+.garden-pick.selected{border:2px solid var(--ac);padding:7px 6px;background:var(--v1b);color:var(--tx)}
+.garden-mode{margin:0 0 2px}
+.garden-wizard-subgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.garden-preview{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--st-surface-low)}
+.garden-preview-beds{display:flex;gap:5px;min-height:100px;padding:8px;border:1px solid var(--bd);border-radius:12px;background:var(--st-surface);overflow:hidden}
+.garden-preview-beds>span:not(.garden-preview-manual){display:grid;place-items:center;flex:1;min-width:0;border:1px dashed var(--st-outline);border-radius:7px;background:var(--soil);color:var(--tx);font:500 11px var(--mono)}
+.garden-preview-manual{display:grid;place-items:center;width:100%;color:var(--mu);font:500 12px var(--body);text-align:center}
+.garden-preview p{margin:0;color:var(--mu);font:400 12px/17px var(--body)}
+.garden-summary{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--st-surface-low)}
+.garden-summary-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--ac);color:var(--on)}
+.garden-summary>div:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.garden-summary b{font:600 16px/20px var(--ser);color:var(--tx)}
+.garden-summary small{color:var(--mu);font:400 11px/15px var(--body)}
+@media(max-width:359px){.garden-wizard{gap:9px}.garden-wizard-section{padding:10px}.garden-pick{font-size:10px;padding-inline:4px}.garden-picks{gap:5px}.garden-preview-beds{min-height:84px}}
