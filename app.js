@@ -1728,3 +1728,4 @@ document.querySelectorAll("nav button").forEach(e=>e.onclick=()=>{tab=e.dataset.
 $("#fabQuick").onclick=openQuick;
 load();render();$("#gsw").onclick=openGardens;$("#hcb").onclick=toggleHc;applyHc();updHead();if(!IDX.seen&&IDX.cur=="demo")setTimeout(()=>openTour(0),500);
 if(S.loc&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx();setTimeout(notify,1500);
+
