@@ -908,3 +908,11 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 
 /* Stitch fidelity · preserve the garden's measured SVG ratio at every viewport */
 #sv{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;flex:none}
+
+
+/* Stitch fidelity · dashboard weather condition chips */
+.hero-weather-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1}
+.weather-chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx);font:600 11px/16px var(--body)}
+.weather-chip .wi{width:15px;height:15px;flex:0 0 15px}
+.weather-chip.active{background:var(--ac);border-color:var(--ac);color:var(--on)}
+@media(max-width:359px){.hero-weather-chips{gap:4px}.weather-chip{min-height:32px;padding:4px 8px;font-size:10px}}
