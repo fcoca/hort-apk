@@ -60,7 +60,7 @@ jobs:
             s=x.before+gridA+'[grid renderers]'+gridB+x.after;
             x=section(s,mapA,mapB);
             s=x.before+mapA+'[croquis renderer]'+mapB+x.after;
-            if(s.includes(wizA)){x=section(s,wizA,wizB);s=x.before+'[garden wizard]'+wizB+x.after}else s=s.replace(wizB,'[garden wizard]'+wizB);
+            if(s.includes(wizA)){x=section(s,wizA,wizB);s=x.before+'[garden wizard]'+x.after}else s=s.replace(wizB,'[garden wizard]'+wizB);
             const firstA="function createFirst(){",firstB="function renameG(";
             x=section(s,firstA,firstB);
             s=x.before+firstA+"[garden wizard]"+firstB+x.after;
