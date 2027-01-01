@@ -940,3 +940,10 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .cfg-garden-help{align-self:center;max-width:92px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:600 11px/15px var(--body)}
 .cfg-section-title{margin:20px 0 9px!important}
 @media(max-width:359px){.cfg-garden-card{padding:9px;gap:5px}.cfg-garden-icon{flex-basis:40px;width:40px;height:40px}.cfg-garden-help{max-width:78px;font-size:10px}}
+
+
+/* Stitch fidelity · keep the five weather chips on one line on compact phones */
+.hero-weather-chips{flex-wrap:nowrap;gap:4px}
+.weather-chip{gap:4px;min-height:32px;padding:4px 7px;font-size:10px;white-space:nowrap}
+.weather-chip .wi{width:13px;height:13px;flex-basis:13px}
+@media(max-width:359px){.hero-weather-chips{gap:3px}.weather-chip{padding:3px 5px;font-size:9px;gap:3px}.weather-chip .wi{width:12px;height:12px;flex-basis:12px}}
