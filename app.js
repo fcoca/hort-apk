@@ -1483,7 +1483,7 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
  const dtl=(k,title,body)=>`<details class="card" data-dk="${k}"${DO[k]?" open":""}><summary>${title}</summary>${body}</details>`;
  const todayCount=pl.filter(o=>o.d<=t).length,alertCount=al.filter(a=>a.k!="i").length;
  let h=hero()+`<div class="statline"><button class="statbox" data-scr="cd-td"><strong>${todayCount}</strong><span>AVUI</span></button><button class="statbox" data-scr="cd-al"><strong>${alertCount}</strong><span>ALERTES</span></button><button class="statbox" data-go="map"><strong>${nb}</strong><span>BANCALS</span></button></div>`;
- if(S.demo)h+=guideCard();
+ const guide=S.demo?guideCard():"";
  const steps=[[!!S.loc,"Tria la ubicació de l’hort","cfg","Configuració"],[nb>0,"Afegeix el primer bancal","map","Hort"],[ncr>0,"Sembra o planta el primer cultiu","map","Hort"]].filter(x=>!x[0]);
  if(steps.length)h+=`<div class="card"><b>Primers passos</b>${steps.map(x=>`<div class="hist"><span>${x[1]}</span><button class="b" data-go="${x[2]}">${x[3]}</button></div>`).join("")}</div>`;
  /* Primer el que toca fer avui, agrupat i amb «Fet a tots»; després les alertes més urgents. */
@@ -1493,7 +1493,7 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
  h+=`<div class="card" id="cd-td"><div class="row" style="margin-top:0"><b class="g1">Per fer avui</b><span class="tag">${td.length} ${td.length==1?"tasca":"tasques"}</span></div>${td.length?grp("w")+grp("f")+grp("h"):`<div class="mu">${S.beds.some(b=>(b.crops||[]).some(c=>c.sown))?"Res pendent per avui. Pots revisar els bancals o consultar les alertes.":"Quan sembris o plantis alguna cosa, aquí veuràs què toca fer cada dia."}</div>`}<div class="row"><button class="b g1" data-go="agenda" style="justify-content:center">Obre l’agenda completa ${ic("agenda",16)}</button></div></div>`;
  const alr=a=>`<div class="${AC[a.k]}" style="display:block"><div>${esc(a.t)}</div>${a.act?`<div class="row"><button class="b" data-ak="snz" data-ab="${a.act.b}" data-ac="${a.act.c}">Posposa 3 dies</button><button class="b p" data-ak="done" data-ab="${a.act.b}" data-ac="${a.act.c}">Collit</button></div>`:""}</div>`;
  h+=`<div class="card" id="cd-al"><div class="row" style="margin:0"><b class="g1">Alertes</b><span class="tag">${alertCount}</span></div>${al.length?al.slice(0,3).map(alr).join("")+(al.length>3?`<details data-dk="al"${DO.al?" open":""}><summary class="more">Mostra ${al.length-3} ${al.length-3==1?"alerta":"alertes"} més</summary>${al.slice(3).map(alr).join("")}</details>`:""):`<div class="mu">No hi ha alertes actives. Tot tranquil, però continua revisant els bancals.</div>`}</div>`;
- h+=strip()+adviceCard();
+ h+=strip()+adviceCard();if(guide)h+=guide;
  const pn=plantNow();if(pn)h+=dtl("n","Plantar aquest mes",pn.replace('<div class="card"><b>Plantar aquest mes</b>','').replace(/<\/div>$/,''));
  const l=[];S.beds.forEach(b=>(b.crops||[]).forEach((c,ci)=>{const s=span(c);if(s){const st=stageOf(c);let d=(st&&st.harv)||s[0];if(c.snz&&d<c.snz)d=c.snz;l.push({b,c,ci,s,st,d})}}));l.sort((a,c)=>a.d<c.d?-1:1);
  const wk=d=>add(d,-((P(d).getDay()+6)%7)),key=d=>d<=t?t:hg=="w"?wk(d):d,gr={};l.forEach(o=>(gr[key(o.d)]=gr[key(o.d)]||[]).push(o));
