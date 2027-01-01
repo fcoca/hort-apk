@@ -382,7 +382,7 @@ const FR=[["S","B",-1],["A","L",-1],["A","A",-1],["U","A",1],["U","S",1],["K","B
 const ic=(n,z=18)=>`<svg class="ic" width="${z}" height="${z}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const RT={2:[`<b class="dt d2">●●</b>`,"Molt bona"],1:[`<b class="dt d1">●</b>`,"Bona"],0:[`<b class="dt d0">○</b>`,"Neutra"],"-1":[`<b class="dt dx">✕</b>`,"Convé evitar"]};
 const LV=["Gens","Poca","Molta"],LI=[wxi("sol",22),wxi("plug",22),wxi("pluja",22)];
-let S={beds:[],rain:[],mm:{},loc:null,wx:null,garden:null,tm:{},clim:null},sel=null,tab="har",tm=null,wxMsg="",geo=[],agendaMode="14";
+let S={beds:[],rain:[],mm:{},loc:null,wx:null,garden:null,tm:{},clim:null},sel=null,tab="har",tm=null,wxMsg="",geo=[],agendaMode="d";
 const WX_PREF_KEY="hort_weather_source_v1";
 function wxPreference(){const v=localStorage.getItem(WX_PREF_KEY);return ["openmeteo","combined","xema"].includes(v)?v:"openmeteo";}
 function setWxPreference(v){if(["openmeteo","combined","xema"].includes(v))localStorage.setItem(WX_PREF_KEY,v);}
