@@ -245,6 +245,7 @@ jobs:
             await manual.locator('#gwizname').fill('Hort manual');await manual.locator('#gwizw').fill('8');await manual.locator('#gwizh').fill('10');
             await manual.locator('#gwiznext').click();await manual.locator('[data-gwiz-mode="manual"]').click();
             await manual.locator('.manual-canvas').waitFor({state:'visible'});
+            await manual.locator('#ov .sheet').screenshot({path:'ui-013-previews/app/new-garden-manual.png'});
             const beforeManual=await manual.locator('.manual-bed').count();
             if(beforeManual<1)throw Error('Manual garden editor did not seed any beds');
             await manual.locator('[data-gwiz-madd]').click();
