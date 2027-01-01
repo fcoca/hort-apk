@@ -896,7 +896,7 @@ function marc(n){const q=MAR[n];if(!q)return"";
  return `<div class="mu">Marc de plantació: <b>${q[0]} × ${q[1]} cm</b> (entre plantes × entre fileres)${f?" · ≈ "+String(f).replace(".",",")+" plantes/m²":" · una planta cada "+(q[0]*q[1]/10000).toString().replace(".",",")+" m²"}</div>`}
 /* ---- Planificador per quadres (vista des de dalt): màxim 3 quadres d'amplada ---- */
 const PAL=["#a7b663","#e3b341","#d98a6a","#8fb8a0","#c9a0b8","#9fb0d4","#e0c08a","#b8c48a"];
-const hvSeg=()=>`<div class="sg" style="margin-top:0"><button id="gback" data-hv="c" class="${hv=="c"?"on":""}">Croquis</button><button data-hv="g" class="${hv=="g"?"on":""}">Quadrícula</button></div>`;
+const hvSeg=()=>`<div class="sg" style="margin-top:0"><button data-hv="c" class="${hv=="c"?"on":""}">Croquis</button><button data-hv="g" class="${hv=="g"?"on":""}">Quadrícula</button></div>`;
 function gEnsure(b){if(b.gv!==2){b.cells={};b.gv=2;delete b.cs}b.cells=b.cells||{};b.crops=b.crops||[]}
 function gDims(b){const sh=Math.min(b.w,b.h),lg=Math.max(b.w,b.h),cols=b.gc?Math.max(1,Math.min(3,+b.gc)):Math.max(1,Math.min(3,Math.round(sh/.3))),cm=sh/cols,rows=Math.max(1,Math.round(lg/cm));return{cols,rows,cm:Math.round(cm*100),area:b.w*b.h/(cols*rows),sh,lg}}
 function allocate(b,c,n){gEnsure(b);const d=gDims(b);let k=0;for(let r=0;r<d.rows&&k<n;r++)for(let q=0;q<d.cols&&k<n;q++){const key=r+","+q;if(!b.cells[key]){b.cells[key]=c.id;k++}}return k}
@@ -929,7 +929,7 @@ function rGrid(){
  m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;if(hv=="c")gdetail=false;render()});
  m.querySelectorAll("[data-gbed]").forEach(e=>e.onclick=()=>{gsel=e.dataset.gbed;gdetail=true;gact=null;gpanel=null;gz="t";render();window.scrollTo(0,0)});
 }
-function rGridDetail(){const g=G(),t=today(),seg=hvSeg();
+function rGridDetail(){const g=G(),t=today(),seg=hvSeg().replace('data-hv="c"','id="gback" data-hv="c"');
  const wh=()=>m.querySelectorAll("[data-hv]").forEach(e=>e.onclick=()=>{hv=e.dataset.hv;if(hv=="c")gdetail=false;render()});
  if(!S.beds.length){m.innerHTML=seg+`<div class="card"><b>Encara no tens bancals</b><div class="mu">Afegeix el primer bancal des del croquis i després hi distribuiràs els cultius quadre a quadre.</div><div class="row"><button class="b p" data-hv="c">Ves al croquis</button></div></div>`;wh();return}
  const b=S.beds.find(x=>x.id==gsel)||S.beds[0];gsel=b.id;gEnsure(b);b.crops.forEach(c=>{c.id=c.id||uid()});
