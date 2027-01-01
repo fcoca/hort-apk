@@ -252,6 +252,7 @@ jobs:
             await manual.locator('[data-gwiz-mundo]').click();
             if(await manual.locator('.manual-bed').count()!==beforeManual)throw Error('Manual editor undo did not restore the layout');
             await manual.locator('#gwiznext').click();
+            await manual.locator('#gwiznext').click();
             await manual.waitForFunction(()=>document.querySelector('#gname')?.textContent==='Hort manual');
             await manual.locator('nav button[data-t="map"]').click();
             if(await manual.locator('[data-bid]').count()<1 && await manual.locator('[data-bed]').count()<1) {
