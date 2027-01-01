@@ -849,3 +849,12 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 /* Stitch 0.1.3 · Cel: targeta meteorològica en verd suau */
 .cel-hero{background:color-mix(in srgb,var(--v1b) 32%,var(--st-surface))}
 @media(prefers-color-scheme:dark){.cel-hero{background:color-mix(in srgb,var(--v1b) 34%,var(--st-surface))}}
+
+/* Stitch 0.1.3 · Quadrícula general: fitxes de bancal més compactes */
+.bed-overview-card{min-height:126px;padding:12px;gap:7px;border-radius:14px}
+.bed-overview-card.selected{border:2px solid var(--ac);padding:11px}
+.bed-overview-card.needs-water{border-color:var(--te)}
+.bed-overview-crops{min-height:32px;line-height:18px}
+.bed-overview-bottom{padding-top:7px;border-top:1px solid var(--bd)}
+.bed-overview-open{display:none}
+@media(max-width:359px){.bed-overview-card{min-height:116px;padding:11px}.bed-overview-card.selected{padding:10px}}
