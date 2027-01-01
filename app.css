@@ -676,15 +676,15 @@ main:has(.agenda-heading) .agenda-day h3{margin:0 0 8px}
 /* Stitch 0.1.3 · Agenda: exportació a la capçalera i tasques en targetes */
 .agenda-heading-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .agenda-heading-top>div{min-width:0}
-.agenda-heading-top .b{flex:none;min-height:40px;padding:8px 10px;border-radius:9px;font-size:12px}
+.agenda-heading-top .b{flex:none;height:44px;min-height:44px;padding:8px 10px;border-radius:9px;font-size:12px}
 .agenda-day{padding:14px 0 8px}
 .agenda-day h3{margin-bottom:10px}
-.agenda-task{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;min-height:68px;padding:10px;margin:7px 0;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.agenda-task{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;min-height:72px;padding:10px;margin:7px 0;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
 .agenda-task .agenda-task-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--v1b);color:var(--ac)}
 .agenda-task .task-label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 .agenda-task .task-label>b{font:700 14px/19px var(--body);color:var(--tx)}
 .agenda-task .task-label>small{font:400 12px/17px var(--body);color:var(--mu);overflow-wrap:anywhere}
-.agenda-task .b{min-width:46px;min-height:40px;padding:7px 10px;border-radius:9px;background:var(--ac);color:var(--on);border-color:var(--ac);font:700 12px/16px var(--body)}
+.agenda-task .b{min-width:48px;min-height:44px;padding:7px 10px;border-radius:9px;background:var(--ac);color:var(--on);border-color:var(--ac);font:700 12px/16px var(--body)}
 @media(max-width:359px){.agenda-heading-top{align-items:flex-start}.agenda-heading-top .b{padding:7px 8px;font-size:11px}.agenda-task{grid-template-columns:26px minmax(0,1fr) auto;gap:7px;padding:9px}.agenda-task .agenda-task-icon{width:26px;height:26px}.agenda-task .b{min-width:42px;padding-inline:8px}}
 
 /* Stitch 0.1.3 · Agenda: capçalera horitzontal sense col·lapse del subtítol */
