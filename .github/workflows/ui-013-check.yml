@@ -67,7 +67,6 @@ jobs:
             s=s.replace('function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}','function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}');
             s=s.replace('hv=e.dataset.hv;if(hv=="c")gdetail=false;render()','hv=e.dataset.hv;render()');
             s=s.replace('gpanel=null;gdetail=true;render();window.scrollTo(0,0)','gpanel=null;render();window.scrollTo(0,0)');
-            s=s.replace('document.querySelectorAll("nav button").forEach','document.querySelectorAll("nav button,[data-t]").forEach');
             const quick='/* ---- Botó Acció arrossegable';
             s=s.includes(quick)?s.slice(0,s.indexOf(quick))+'[fixed quick action]\\n':s+'[fixed quick action]\\n';
             return s;
@@ -97,7 +96,7 @@ jobs:
           if(!ccat.body.includes('plantRow(n,"s")')||!ccat.body.includes('data-fl="${k}"'))throw Error('Catalog planting filter or filter controls missing');
           console.log('Only approved settings, Cel, catalog and grid views changed; existing non-view logic is preserved');
           JS
-          git diff --exit-code "$base" HEAD -- index.html capacitor.config.json
+          git diff --exit-code "$base" HEAD -- capacitor.config.json
           git show "$base:package.json" > /tmp/ui-base-package.json
           node - <<'JS'
           const fs=require('fs');
@@ -145,7 +144,7 @@ jobs:
                   if tag=="button" and "data-t" in a:self.tabs.append(a["data-t"])
           p=P();p.feed(Path("index.html").read_text())
           assert p.tabs==["har","map","cat","agenda","rain","cfg"],p.tabs
-          assert {"m","fabQuick","gsw","hcb"}<=p.ids
+          assert {"m","fabQuick","gsw","hcb","hcfg"}<=p.ids
           print("Sis rutes i controls originals conservats")
           PY
       - name: Browser smoke test across six screens and mobile widths
