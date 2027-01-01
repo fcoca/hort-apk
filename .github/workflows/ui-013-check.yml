@@ -62,8 +62,10 @@ jobs:
             s=x.before+mapA+'[croquis renderer]'+mapB+x.after;
             x=section(s,wizA,wizB);
             s=x.before+wizA+'[garden wizard]'+wizB+x.after;
-            s=s.replace('function createFirst(){const n=prompt("Com es diu el teu hort?","El meu hort");if(n===null)return;newGarden(n.trim()||"El meu hort",false);toast("Hort creat. Segueix els «Primers passos»")}','function createFirst(){[garden wizard]}');
-            s=s.replace('o.querySelector("#gnew").onclick=()=>{const n=prompt("Com es diu el nou hort?","Hort "+(IDX.list.length+1));if(n===null)return;let cp=false;if(S.loc&&!S.demo)cp=confirm("Vols fer servir la mateixa ubicació ("+S.loc.name+")?\\nAccepta per copiar-la; cancel·la per triar-ne una altra més tard.");newGarden(n.trim()||"Hort nou",cp);toast("Hort creat. Segueix els «Primers passos»")};','o.querySelector("#gnew").onclick=()=>{[garden wizard]};');
+            const firstA="function createFirst(){",firstB="function renameG(";
+            x=section(s,firstA,firstB);
+            s=x.before+firstA+"[garden wizard]"+firstB+x.after;
+            s=s.replace(/o\\.querySelector\\("#gnew"\\)\\.onclick=\\(\\)=>\\{[\\s\\S]*?\\};/,"[new garden wizard action]");
             x=section(s,agendaA,agendaB);
             s=x.before+agendaA+'[agenda renderer]'+agendaB+x.after;
             x=section(s,harA,harB);
