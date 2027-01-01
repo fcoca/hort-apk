@@ -237,6 +237,28 @@ jobs:
             await wizard.locator('nav button[data-t="map"]').click();await wizard.locator('[data-hv="g"]').click();
             if(await wizard.locator('[data-gbed]').count()!==5)throw Error('Automatic bed layout did not create the selected five beds');
             await wizard.close();
+            const manual=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+            await manual.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+            await manual.waitForTimeout(500);
+            const manualIntro=manual.locator('#ts');if(await manualIntro.isVisible().catch(()=>false))await manualIntro.click();
+            await manual.locator('#gsw').click({force:true});await manual.locator('#ov').waitFor({state:'visible'});await manual.locator('#gnew').click({force:true});
+            await manual.locator('#gwizname').fill('Hort manual');await manual.locator('#gwizw').fill('8');await manual.locator('#gwizh').fill('10');
+            await manual.locator('#gwiznext').click();await manual.locator('[data-gwiz-mode="manual"]').click();
+            await manual.locator('.manual-canvas').waitFor({state:'visible'});
+            const beforeManual=await manual.locator('.manual-bed').count();
+            if(beforeManual<1)throw Error('Manual garden editor did not seed any beds');
+            await manual.locator('[data-gwiz-madd]').click();
+            if(await manual.locator('.manual-bed').count()!==beforeManual+1)throw Error('Manual editor did not add a bed');
+            await manual.locator('[data-gwiz-mundo]').click();
+            if(await manual.locator('.manual-bed').count()!==beforeManual)throw Error('Manual editor undo did not restore the layout');
+            await manual.locator('#gwiznext').click();
+            await manual.waitForFunction(()=>document.querySelector('#gname')?.textContent==='Hort manual');
+            await manual.locator('nav button[data-t="map"]').click();
+            if(await manual.locator('[data-bid]').count()<1 && await manual.locator('[data-bed]').count()<1) {
+              const bedLabels=await manual.locator('#m').innerText();
+              if(!bedLabels.includes('Bancal 1'))throw Error('Manual garden beds were not saved');
+            }
+            await manual.close();
             const fs=require('fs'),path=require('path');
             const root='/tmp/stitch-reference';
             const refs=[];
