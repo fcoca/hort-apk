@@ -917,6 +917,7 @@ function cinfo(b,c){if(b.gv!==2||!c.id||!b.cells)return"";let n=0;for(const k in
  return `<div class="mu">Quadrícula: ${n} quadres · ${nm(f.area)} m²${f.pl!=null?" · ≈ "+f.pl+" plantes":""}</div>`}
 function rGrid(){
  if(gdetail){rGridDetail();return}
+ if(!gsel||!S.beds.some(x=>x.id==gsel))gsel=S.beds[0]?.id||null;
  const seg=hvSeg(),npl=S.beds.reduce((a,b)=>a+(b.crops||[]).length,0),nwater=S.beds.filter(b=>needsWater(b)).length,nready=S.beds.filter(b=>status(b)=="ready").length,ngrow=S.beds.filter(b=>status(b)=="grow").length,nempty=S.beds.filter(b=>status(b)=="empty").length;
  const stats=`<div class="statline"><div class="statbox"><strong>${S.beds.length}</strong><span>BANCALS</span></div><div class="statbox"><strong>${npl}</strong><span>CULTIUS</span></div><div class="statbox"><strong>${nwater}</strong><span>REG PENDENT</span></div></div><div class="bed-status"><span class="tag"><i class="sw" style="background:var(--rdy);border:0"></i> ${nready} en collita</span><span class="tag"><i class="sw" style="background:var(--grow);border:0"></i> ${ngrow} en creixement</span><span class="tag"><i class="sw" style="background:var(--soil)"></i> ${nempty} lliures</span></div>`;
  const cards=S.beds.map(b=>{
@@ -1287,7 +1288,7 @@ function rMap(){if(hv=="g"){rGrid();return}
   const cfs=Math.max(9,Math.min(22,Math.min(W,Hh)*.4));
   let t=x.name+(w?" · reg "+Math.max(0,diff(w,today()))+"d":"")+(L.hid?" +"+L.hid:"");const mx=Math.max(3,Math.floor((W-6-ind.length*(IS+1))/5));if(t.length>mx)t=t.slice(0,mx-1)+"…";
   const bx=X+3,by=lab?Y+Hh-13:Y+2;
-  svg+=`<g data-id="${x.id}" data-bad="${bad?1:0}" clip-path="url(#c${x.id})" style="cursor:${edit?"grab":"pointer"}"><clipPath id="c${x.id}"><rect x="${X}" y="${Y}" width="${W}" height="${Hh}" rx="7"/></clipPath><rect x="${X}" y="${Y}" width="${W}" height="${Hh}" rx="7" fill="${f}" stroke="${bad?"var(--er)":x.id==sel?"var(--ac)":"var(--mu)"}" stroke-width="${bad||x.id==sel?2.4:1}"/>`+(W>=22&&Hh>=24?`<text x="${X+W-5}" y="${Y+11}" text-anchor="end" font-size="9" font-weight="700" fill="var(--tx)">${bi+1}</text>`:"")
+  svg+=`<g data-id="${x.id}" data-bad="${bad?1:0}" clip-path="url(#c${x.id})" style="cursor:${edit?"grab":"pointer"}"><clipPath id="c${x.id}"><rect x="${X}" y="${Y}" width="${W}" height="${Hh}" rx="7"/></clipPath><rect x="${X}" y="${Y}" width="${W}" height="${Hh}" rx="7" fill="${f}" stroke="${x.id==sel||(!sel&&bi==0)?"var(--ac)":bad?"var(--er)":"var(--mu)"}" stroke-width="${bad||x.id==sel||(!sel&&bi==0)?2.4:1}"/>`+(W>=22&&Hh>=24?`<text x="${X+W-5}" y="${Y+11}" text-anchor="end" font-size="9" font-weight="700" fill="var(--tx)">${bi+1}</text>`:"")
   +(!items.length?[.25,.5,.75].map(r=>`<path d="M${X+5} ${Y+Hh*r}H${X+W-5}" stroke="var(--mu)" stroke-width=".6" stroke-dasharray="2 3" opacity=".5"/>`).join(""):"")
   +L.p.map(q=>glyph(q[2],q[0],q[1],L.fs)).join("")+cust.map(o=>glyph(o,o.fx*W,o.fy*Hh,cfs)).join("")
   +ind.map((n,i)=>`<use class="iu" href="#i-${n}" x="${bx+i*(IS+1)}" y="${by}" width="${IS}" height="${IS}" style="color:${n=="av"?"var(--te)":"var(--ac)"}"/>`).join("")
