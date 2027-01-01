@@ -219,7 +219,7 @@ jobs:
             await wizard.locator('.garden-wizard').waitFor({state:'visible'});await wizard.waitForTimeout(300);
             console.log('Garden wizard modal:',await wizard.locator('#ov .sheet').innerText());
             await wizard.locator('#ov .sheet').screenshot({path:'ui-013-previews/app/new-garden-modal.png'});
-            await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-1.png',fullPage:false});
+            await wizard.waitForTimeout(300);await wizard.locator('#ov .sheet').screenshot({path:'ui-013-previews/app/new-garden-step-1.png'});
             await wizard.locator('#gwizname').fill('Hort de prova');
             await wizard.locator('#gwizw').fill('6');await wizard.locator('#gwizh').fill('8');
             await wizard.locator('[data-gwiz-type="raised"]').click();await wizard.locator('[data-gwiz-scale="100"]').click();
@@ -228,10 +228,10 @@ jobs:
             await wizard.locator('#gwiznext').click();await wizard.locator('.garden-preview').waitFor({state:'visible'});await wizard.waitForTimeout(300);
             await wizard.locator('[data-gwiz-bedw="0.8"]').click();
             if(!(await wizard.locator('.garden-preview').innerText()).includes('5 bancals'))throw Error('Automatic bed preview did not update');
-            await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-2.png',fullPage:false});
+            await wizard.waitForTimeout(300);await wizard.locator('#ov .sheet').screenshot({path:'ui-013-previews/app/new-garden-step-2.png'});
             await wizard.locator('#gwiznext').click();
             await wizard.locator('[data-gwiz-irrigation="manual"]').click();await wizard.locator('[data-gwiz-soil="argilos"]').click();await wizard.waitForTimeout(300);
-            await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-3.png',fullPage:false});
+            await wizard.waitForTimeout(300);await wizard.locator('#ov .sheet').screenshot({path:'ui-013-previews/app/new-garden-step-3.png'});
             await wizard.locator('#gwiznext').click();
             await wizard.waitForFunction(()=>document.querySelector('#gname')?.textContent==='Hort de prova');
             await wizard.locator('nav button[data-t="map"]').click();await wizard.locator('[data-hv="g"]').click();
