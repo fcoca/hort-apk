@@ -1541,7 +1541,6 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
  const lp=$("#lpm");if(lp)lp.onchange=()=>{S.lpm2=Math.max(1,Math.min(60,+lp.value||8));save();render()};
 }
 function rAgenda(){
- if(!rAgenda._modeInitialized){agendaMode="d";rAgenda._modeInitialized=true}
  const t=today(),all=plan(),end=agendaMode=="d"?t:agendaMode=="w"?add(t,6):add(t,13),items=all.filter(x=>x.d>=t&&x.d<=end),groups={};
  items.forEach(x=>(groups[x.d]=groups[x.d]||[]).push(x));
  const label=d=>{const wd=new Date(P(d)).toLocaleDateString("ca",{weekday:"long"}),day=wd.charAt(0).toUpperCase()+wd.slice(1);return d==t?"Avui · "+day:d==add(t,1)?"Demà · "+day:day+" · en "+diff(t,d)+" dies"};
@@ -1552,7 +1551,7 @@ function rAgenda(){
  <div class="agenda-switch" role="group" aria-label="Període de l’agenda"><button data-agmode="d" aria-pressed="${agendaMode=="d"}" class="${agendaMode=="d"?"on":""}">Avui</button><button data-agmode="w" aria-pressed="${agendaMode=="w"}" class="${agendaMode=="w"?"on":""}">7 dies</button><button data-agmode="14" aria-pressed="${agendaMode=="14"}" class="${agendaMode=="14"?"on":""}">14 dies</button></div>
  ${dayHtml||`<div class="card"><div class="mu">No hi ha tasques previstes en aquest període. Quan registris sembres, regs i actuacions, l’agenda s’anirà actualitzant.</div></div>`}
  ${planting||""}`;
- m.querySelectorAll("[data-agmode]").forEach(e=>e.onclick=()=>{agendaMode=e.dataset.agmode;rAgenda._modeInitialized=true;render()});
+ m.querySelectorAll("[data-agmode]").forEach(e=>e.onclick=()=>{agendaMode=e.dataset.agmode;render()});
  m.querySelectorAll("[data-ag-t]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.agB);if(b)qlog(b,e.dataset.agT,e.dataset.agT=="w"?"Reg apuntat":"Adob apuntat")});
  m.querySelectorAll("[data-ag-h]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.agH);if(b)harvestDone(b,+e.dataset.agC)});
  const ex=$("#agExport");if(ex)ex.onclick=()=>exportAgenda(all);
