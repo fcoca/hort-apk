@@ -985,3 +985,7 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .manual-selected-card b,.manual-selected-card small{display:block}.manual-selected-card b{font:600 14px/19px var(--body)}.manual-selected-card small{margin-top:3px;color:var(--mu);font:400 11px/15px var(--mono)}
 .manual-footnote{margin:8px 0 0;text-align:center;color:var(--mu);font:400 11px/16px var(--mono)}
 @media(max-width:359px){.manual-canvas{grid-template-rows:118px 58px;gap:4px;padding:6px}.manual-bed{font-size:10px}.manual-bed small{font-size:9px}}
+
+/* La configuració només s'obre des de la roda dentada de la capçalera. */
+nav button[data-t="cfg"]{display:none!important}
+header .app-brand{display:block;flex:0 0 44px;width:44px;height:44px;object-fit:contain;border-radius:12px}
