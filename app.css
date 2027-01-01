@@ -947,3 +947,11 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .weather-chip{gap:4px;min-height:32px;padding:4px 7px;font-size:10px;white-space:nowrap}
 .weather-chip .wi{width:13px;height:13px;flex-basis:13px}
 @media(max-width:359px){.hero-weather-chips{gap:3px}.weather-chip{padding:3px 5px;font-size:9px;gap:3px}.weather-chip .wi{width:12px;height:12px;flex-basis:12px}}
+
+
+/* Stitch fidelity · illustrated garden type choices */
+.garden-types{gap:7px!important;margin:8px 0 12px}
+.garden-types .garden-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:88px;padding:8px 4px;background:var(--card);border-radius:16px}
+.garden-types .garden-pick>span{display:grid;place-items:center;color:var(--ac)}
+.garden-types .garden-pick>b{font:600 11px/15px var(--body);text-align:center}
+.garden-types .garden-pick.selected{background:var(--v1b);border:2px solid var(--ac);padding:7px 3px}
