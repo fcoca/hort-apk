@@ -64,8 +64,11 @@ jobs:
             s=s.replace('function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}','function resetView(){sel=null;gsel=null;gact=null;gpanel=null;hv="c";tab="har"}');
             s=s.replace('hv=e.dataset.hv;if(hv=="c")gdetail=false;render()','hv=e.dataset.hv;render()');
             s=s.replace('gpanel=null;gdetail=true;render();window.scrollTo(0,0)','gpanel=null;render();window.scrollTo(0,0)');
+            const quick='/* ---- Botó Acció arrossegable';
+            s=s.includes(quick)?s.slice(0,s.indexOf(quick))+'[fixed quick action]\\n':s+'[fixed quick action]\\n';
             return s;
           }
+          if(current.includes('Botó Acció arrossegable')||current.includes('localStorage.setItem(K'))throw Error('Quick action must remain fixed and non-draggable');
           if(mask(base)!==mask(current))throw Error('Application code outside approved settings, weather, catalog and grid renderers changed');
           const handlers=' const gd=';
           if(bc.body.slice(bc.body.indexOf(handlers))!==cc.body.slice(cc.body.indexOf(handlers)))throw Error('Settings event handlers or business logic changed');
