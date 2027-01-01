@@ -968,3 +968,20 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .cfg-switch i{display:block;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:transform .15s ease}
 .cfg-switch.on{justify-content:flex-end;background:var(--ac);border-color:var(--ac)}
 .cfg-switch.on i{background:var(--on)}
+
+
+/* Stitch fidelity · manual parcel editor in the garden wizard */
+.manual-toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+.manual-toolbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:5px 2px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:600 10px/13px var(--body)}
+.manual-toolbar button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.manual-canvas-card{padding:10px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.manual-canvas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:132px 64px;gap:6px;margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--st-surface,var(--bg))}
+.manual-bed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:5px 2px;border:1px solid var(--ol);border-radius:7px;background:var(--grow);color:var(--tx);font:600 11px/15px var(--body)}
+.manual-bed.selected{outline:2px solid var(--ac);outline-offset:1px;background:var(--v1b)}
+.manual-bed small,.manual-bed-add small{font:600 10px/13px var(--mono)}
+.manual-bed-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;border:1px dashed var(--bd);border-radius:7px;background:var(--card);color:var(--mu);font:600 24px/24px var(--body)}
+.manual-path{grid-column:1/-1;display:grid;place-items:center;border:1px dashed var(--bd);border-radius:7px;background:var(--st-surface-low,var(--card));color:var(--mu);font:600 11px/15px var(--body)}
+.manual-selected-card{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--st-surface-low,var(--card))}
+.manual-selected-card b,.manual-selected-card small{display:block}.manual-selected-card b{font:600 14px/19px var(--body)}.manual-selected-card small{margin-top:3px;color:var(--mu);font:400 11px/15px var(--mono)}
+.manual-footnote{margin:8px 0 0;text-align:center;color:var(--mu);font:400 11px/16px var(--mono)}
+@media(max-width:359px){.manual-canvas{grid-template-rows:118px 58px;gap:4px;padding:6px}.manual-bed{font-size:10px}.manual-bed small{font-size:9px}}
