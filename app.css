@@ -825,3 +825,15 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 #ov:has(.garden-wizard) .garden-wizard-actions>.b.p{min-height:52px;border-radius:12px}
 #ov:has(.garden-wizard) .garden-wizard-progress{margin:0 0 2px}
 @media(max-width:359px){#ov:has(.garden-wizard)>.sheet{padding-inline:12px}#ov:has(.garden-wizard) .garden-wizard-actions{margin-inline:-12px;padding-inline:12px}}
+
+/* Stitch 0.1.3 · Avui: tasques individuals i icones per tipus */
+#cd-td .today-task{background:var(--card);border-radius:14px;min-height:70px;padding:10px 12px;margin:8px 0}
+#cd-td .today-task-icon{width:36px;height:36px;border-radius:11px}
+#cd-td .today-task-icon.type-w{background:var(--v1b);color:var(--ac)}
+#cd-td .today-task-icon.type-f{background:var(--vxb);color:var(--vxc)}
+#cd-td .today-task-icon.type-h{background:var(--vwb);color:var(--vwc)}
+#cd-td .tgh>b{font:600 14px/19px var(--body);color:var(--tx)}
+#cd-td>.tgrp{padding:8px 0}
+#cd-td .today-task>.b{background:var(--card);color:var(--ac);border:1px solid var(--bd);font-weight:700}
+#cd-td .today-task>.b:active{background:var(--v1b)}
+@media(max-width:359px){#cd-td .today-task{min-height:66px;padding:9px}#cd-td .today-task-icon{width:32px;height:32px}}
