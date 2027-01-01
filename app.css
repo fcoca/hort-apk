@@ -896,3 +896,11 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .cel-week .fr .g1>div:last-child{font:400 11px/15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cel-week .fr>div:last-child{font:600 13px/18px var(--mono)}
 @media(max-width:359px){.cel-week .fr{grid-template-columns:26px minmax(0,1fr) auto;gap:6px}.cel-week .fr .g1>div:last-child{font-size:10px}}
+
+
+/* Stitch fidelity · keep the bed overview compact; reveal crop controls in detail mode */
+.grid-crops-card>.cr{display:none}
+.grid-workspace.show-crop-detail .grid-crops-card>.cr{display:block}
+.grid-workspace:not(.show-crop-detail) .grid-crops-card{align-self:start}
+.grid-workspace:not(.show-crop-detail) .grid-open-bed{margin-top:8px}
+@media(max-width:379px){.grid-workspace{grid-template-columns:minmax(84px,.72fr) minmax(0,1.7fr);gap:7px}.grid-crops-card{padding:9px!important}}
