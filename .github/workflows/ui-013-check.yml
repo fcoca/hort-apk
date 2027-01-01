@@ -222,13 +222,16 @@ jobs:
             await wizard.locator('#gwizw').fill('6');await wizard.locator('#gwizh').fill('8');
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-1.png',fullPage:false});
             await wizard.locator('#gwiznext').click();await wizard.locator('.garden-preview').waitFor({state:'visible'});
+            await wizard.locator('[data-gwiz-bedw="0.8"]').click();
+            if(!(await wizard.locator('.garden-preview').innerText()).includes('5 bancals'))throw Error('Automatic bed preview did not update');
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-2.png',fullPage:false});
             await wizard.locator('#gwiznext').click();
+            await wizard.locator('[data-gwiz-irrigation="manual"]').click();await wizard.locator('[data-gwiz-soil="argilos"]').click();
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-3.png',fullPage:false});
             await wizard.locator('#gwiznext').click();
             await wizard.waitForFunction(()=>document.querySelector('#gname')?.textContent==='Hort de prova');
             await wizard.locator('nav button[data-t="map"]').click();await wizard.locator('[data-hv="g"]').click();
-            if(await wizard.locator('[data-gbed]').count()<1)throw Error('Automatic bed layout did not create beds');
+            if(await wizard.locator('[data-gbed]').count()!==5)throw Error('Automatic bed layout did not create the selected five beds');
             await wizard.close();
             const fs=require('fs'),path=require('path');
             const root='/tmp/stitch-reference';
