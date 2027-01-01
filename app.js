@@ -429,7 +429,7 @@ function initStore(){let ix=null;try{ix=JSON.parse(localStorage.getItem("hortidx
 function resetView(){sel=null;gsel=null;gact=null;gpanel=null;gdetail=false;hv="c";tab="har"}
 function switchTo(id,noSave){if(!IDX.list.find(g=>g.id==id))return;if(!noSave)save();IDX.cur=id;saveIdx();S=loadG(id);mig();if(S.demo)refreshDemo();resetView();closeOv();render();updHead();if(S.loc&&!S.demo&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx()}
 function newGarden(name,copyLoc){save();const id="g"+uid();IDX.list.push({id,name:name||"Hort nou"});const g=blank();if(copyLoc&&S.loc)g.loc=Object.assign({},S.loc);try{localStorage.setItem(gkey(id),JSON.stringify(g))}catch(e){}saveIdx();switchTo(id)}
-function createFirst(){const n=prompt("Com es diu el teu hort?","El meu hort");if(n===null)return;newGarden(n.trim()||"El meu hort",false);toast("Hort creat. Segueix els «Primers passos»")}
+function createFirst(){openGardenWizard()}
 function renameG(id,name){const g=IDX.list.find(x=>x.id==id);if(g&&name){g.name=name;saveIdx();updHead()}}
 function deleteG(id){fPurge(x=>x.g==id);IDX.list=IDX.list.filter(x=>x.id!=id);try{localStorage.removeItem(gkey(id));localStorage.removeItem("hortundo:"+id);delete HAT[id]}catch(e){}
  if(!IDX.list.length){const nid="g"+uid();IDX.list.push({id:nid,name:"El meu hort"});try{localStorage.setItem(gkey(nid),JSON.stringify(blank()))}catch(e){}}
@@ -454,6 +454,25 @@ function updHead(){const g=IDX.list.find(x=>x.id==IDX.cur),e=document.getElement
 /* ---- Finestres (selector d'horts, guia inicial) ---- */
 function closeOv(){const o=document.getElementById("ov");if(o){if(o._cleanup)o._cleanup();o.remove()}}
 function ov(html){closeOv();const o=document.createElement("div");o.id="ov";o.className="ov";o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Diàleg de l’aplicació" tabindex="-1">${html}</div>`;o.onclick=e=>{if(e.target===o)closeOv()};o.addEventListener("keydown",e=>{if(e.key==="Escape")closeOv()});document.body.appendChild(o);return o}
+function openGardenWizard(){
+ let step=0,data={name:"Hort nou",w:G().w||9,h:G().h||10,copy:!!(S.loc&&!S.demo)},o;
+ const draw=()=>{
+  const progress=[1,2,3].map((n,i)=>`<i class="${i<=step?"on":""}"></i>`).join("");
+  const content=step===0?`<div class="garden-wizard-icon">${ic("logo",42)}</div><h2>Com serà el teu hort?</h2><p class="mu">Comencem posant-li nom. El podràs canviar sempre que vulguis.</p><label for="gwizname">Nom de l’hort</label><input id="gwizname" maxlength="48" value="${esc(data.name)}" placeholder="Ex. Hort de casa">`:
+  step===1?`<div class="garden-wizard-icon">${ic("grid",42)}</div><h2>Defineix l’espai</h2><p class="mu">Indica les dimensions aproximades de la superfície on distribuiràs els bancals.</p><div class="dimension-grid"><div class="dimension-field"><label for="gwizw">Amplada (m)</label><input type="number" id="gwizw" min="1" max="200" step="0.5" value="${data.w}" inputmode="decimal"></div><div class="dimension-field"><label for="gwizh">Llargada (m)</label><input type="number" id="gwizh" min="1" max="200" step="0.5" value="${data.h}" inputmode="decimal"></div></div><div class="mu">Més endavant podràs afegir, moure i dimensionar cada bancal.</div>`:
+  `<div class="garden-wizard-icon">${ic("pluja",42)}</div><h2>Clima i ubicació</h2><p class="mu">La ubicació ajuda a calcular la previsió, els regs i el calendari de sembra.</p>${S.loc&&!S.demo?`<label class="garden-wizard-choice"><input type="checkbox" id="gwizcopy" ${data.copy?"checked":""}> <span><b>Fes servir la ubicació actual</b><small>${esc(S.loc.name)}</small></span></label>`:`<div class="garden-wizard-note">Encara no tens cap ubicació desada. La podràs triar a Configuració després de crear l’hort.</div>`}`;
+  o=ov(`<div class="garden-wizard"><div class="row" style="margin-top:0"><span class="g1 mu">CREA EL TEU HORT · ${step+1} DE 3</span><button class="b" id="gwizclose" aria-label="Tanca">${ic("x",16)}</button></div><div class="garden-wizard-progress">${progress}</div>${content}<div class="row garden-wizard-actions">${step?'<button class="b" id="gwizback">Enrere</button>':'<button class="b" id="gwizcancel">Cancel·la</button>'}<button class="b p g1" id="gwiznext" style="justify-content:center">${step===2?"Crea l’hort":"Continua"}</button></div></div>`);
+  o.querySelector("#gwizclose").onclick=closeOv;
+  const cancel=o.querySelector("#gwizcancel");if(cancel)cancel.onclick=closeOv;
+  const back=o.querySelector("#gwizback");if(back)back.onclick=()=>{if(step===1){const w=+o.querySelector("#gwizw").value,h=+o.querySelector("#gwizh").value;if(w>=1&&w<=200)data.w=w;if(h>=1&&h<=200)data.h=h}if(step===2&&o.querySelector("#gwizcopy"))data.copy=o.querySelector("#gwizcopy").checked;step--;draw()};
+  o.querySelector("#gwiznext").onclick=()=>{
+   if(step===0){data.name=(o.querySelector("#gwizname").value||"").trim();if(!data.name){o.querySelector("#gwizname").focus();toast("Posa un nom al teu hort");return}step++;draw();return}
+   if(step===1){const w=+o.querySelector("#gwizw").value,h=+o.querySelector("#gwizh").value;if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1||w>200||h>200){toast("Les dimensions han de ser entre 1 i 200 metres");return}data.w=Math.round(w*10)/10;data.h=Math.round(h*10)/10;step++;draw();return}
+   const cp=o.querySelector("#gwizcopy");if(cp)data.copy=cp.checked;closeOv();newGarden(data.name,data.copy);S.garden={w:data.w,h:data.h};save();render();toast("Hort creat. Ja pots dibuixar els bancals.")
+  };
+ };
+ draw();
+}
 function openGardens(){const cur=IDX.list.find(g=>g.id==IDX.cur),info=g=>{const d=g.id==IDX.cur?S:loadG(g.id);return(d.beds||[]).length+" bancals"+(d.loc?" · "+d.loc.name:"")};
  const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Els meus horts</b><button class="b" id="ovx" aria-label="Tanca">${ic("x",16)}</button></div><div class="mu" style="margin-bottom:6px">Toca un hort per canviar-hi.</div>
  ${IDX.list.map(g=>`<button class="gi${g.id==IDX.cur?" on":""}" data-gid="${g.id}"><span class="g1"><b>${esc(g.name)}</b>${g.demo?' <span class="dmb">demo</span>':""}<div class="mu">${esc(info(g))}</div></span>${g.id==IDX.cur?ic("check",20):""}</button>`).join("")}
@@ -462,7 +481,7 @@ function openGardens(){const cur=IDX.list.find(g=>g.id==IDX.cur),info=g=>{const 
  <div class="row"><button class="b g1" id="gdemo" style="justify-content:center">${IDX.list.find(g=>g.id=="demo")?"Reinicia l’hort demo":"Veure l’hort demo"}</button><button class="b g1" id="gtour" style="justify-content:center">Com funciona</button></div>`);
  o.querySelector("#ovx").onclick=closeOv;
  o.querySelectorAll("[data-gid]").forEach(e=>e.onclick=()=>{if(e.dataset.gid==IDX.cur)closeOv();else switchTo(e.dataset.gid)});
- o.querySelector("#gnew").onclick=()=>{const n=prompt("Com es diu el nou hort?","Hort "+(IDX.list.length+1));if(n===null)return;let cp=false;if(S.loc&&!S.demo)cp=confirm("Vols fer servir la mateixa ubicació ("+S.loc.name+")?\nAccepta per copiar-la; cancel·la per triar-ne una altra més tard.");newGarden(n.trim()||"Hort nou",cp);toast("Hort creat. Segueix els «Primers passos»")};
+ o.querySelector("#gnew").onclick=()=>{closeOv();openGardenWizard()};
  o.querySelector("#gren").onclick=()=>{const n=prompt("Nou nom de l’hort",cur.name);if(n&&n.trim()){renameG(cur.id,n.trim());openGardens()}};
  o.querySelector("#gdel").onclick=()=>{if(!confirm("Eliminar «"+cur.name+"»? Es perdran tots els seus bancals i cultius. Això no es pot desfer."))return;deleteG(cur.id)};
  o.querySelector("#gdemo").onclick=()=>{addDemo()};
