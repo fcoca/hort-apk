@@ -216,7 +216,7 @@ jobs:
             await wizard.waitForTimeout(650);
             const introWizard=wizard.locator('#ts');if(await introWizard.isVisible().catch(()=>false))await introWizard.click();
             await wizard.locator('#gsw').click({force:true});await wizard.locator('#ov').waitFor({state:'visible'});await wizard.locator('#gnew').waitFor({state:'visible'});await wizard.locator('#gnew').click({force:true});
-            await wizard.locator('.garden-wizard').waitFor({state:'visible'});
+            await wizard.locator('.garden-wizard').waitFor({state:'visible'});await wizard.waitForTimeout(300);
             console.log('Garden wizard modal:',await wizard.locator('#ov .sheet').innerText());
             await wizard.locator('#ov .sheet').screenshot({path:'ui-013-previews/app/new-garden-modal.png'});
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-1.png',fullPage:false});
