@@ -904,3 +904,7 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .grid-workspace:not(.show-crop-detail) .grid-crops-card{align-self:start}
 .grid-workspace:not(.show-crop-detail) .grid-open-bed{margin-top:8px}
 @media(max-width:379px){.grid-workspace{grid-template-columns:minmax(84px,.72fr) minmax(0,1.7fr);gap:7px}.grid-crops-card{padding:9px!important}}
+
+
+/* Stitch fidelity · preserve the garden's measured SVG ratio at every viewport */
+#sv{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;flex:none}
