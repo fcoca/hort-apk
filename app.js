@@ -1594,7 +1594,7 @@ function syncBind(){const msg=t=>{const e=$("#smsg");if(e)e.textContent=t};const
 
 function rCfg(){
  m.innerHTML=`<div class="cfg-heading"><h1>Configuració</h1></div><div class="cfg-garden-card"><button type="button" class="cfg-garden-main" id="mg"><span class="cfg-garden-icon">${ic("logo",26)}</span><span class="g1"><b>${esc((IDX.list.find(g=>g.id===IDX.cur)||{}).name||"El meu hort")}</b><small>${S.loc?esc(S.loc.name)+" · ":""}${(S.beds||[]).length} bancals</small></span><span class="cfg-garden-arrow">›</span></button><button type="button" class="cfg-garden-help" id="mt">Com funciona l’app</button></div>
- <div class="cfg-section-title">Aspecte i lectura al sol</div><div class="card"><b>Visibilitat</b><div class="mu" style="margin:4px 0 8px">Pensat per usar el mòbil al sol de ple dia: més contrast i lletra més gran. També el trobes al botó de dalt a la dreta.</div><div class="row"><button class="b${IDX.hc?" p":""}" id="hc2">${IDX.hc?"Alt contrast: activat":"Activa l’alt contrast"}</button></div></div>
+ <div class="cfg-section-title">Aspecte i lectura al sol</div><div class="card cfg-setting-card"><button type="button" class="cfg-setting-row" id="hc2"><span class="cfg-setting-icon">${ic("contrast",20)}</span><span class="g1"><b>Mode d’alt contrast</b><small>Reforça els contorns a ple sol</small></span><span class="cfg-switch${IDX.hc?" on":""}" aria-hidden="true"><i></i></span></button></div>
  <div class="cfg-section-title">Comunitat i sincronització</div>
  ${radarCfgHtml()}
  ${syncCard()}
