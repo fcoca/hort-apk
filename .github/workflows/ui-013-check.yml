@@ -184,6 +184,7 @@ jobs:
                   throw Error('Horizontal overflow on '+tab+' at '+width+'px: '+JSON.stringify(state));
                 if(width===390) await page.screenshot({path:'ui-013-previews/app/'+tab+'.png',fullPage:false});
               }
+              if(width===390){await page.locator('#hcfg').click();await page.locator('.cfg-heading h1').waitFor({state:'visible'})}
               if(errors.length)throw Error('Browser errors at '+width+'px: '+errors.join(' | '));
               if(width===390){
                 await page.locator('nav button[data-t="cat"]').click();
