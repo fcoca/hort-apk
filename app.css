@@ -218,3 +218,79 @@ details[open]>summary.more{display:none}
 .dimension-field label{display:block;white-space:normal;line-height:1.35}
 .dimension-field input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
 @media(max-width:360px){.dimension-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* Fase 1 · Design System "El Meu Hort" — tokens de stitch_ui_ux_design_optimization */
+:root{
+  /* Colors light (disseny) */
+  --background:#C8B094;--on-background:#211B0E;
+  --surface:#C8B094;--on-surface:#211B0E;--surface-variant:#CEBA9F;--on-surface-variant:#3B3328;
+  --outline:#5E5245;--outline-variant:#9F8B74;
+  --primary:#144226;--on-primary:#FFFFFF;--primary-container:#2D5A3C;--on-primary-container:#9ED0AA;
+  --secondary:#4D6623;--on-secondary:#FFFFFF;--secondary-container:#CCEA97;--on-secondary-container:#516B26;
+  --tertiary:#6D1E00;--on-tertiary:#FFFFFF;--tertiary-container:#8E3311;--on-tertiary-container:#FFB197;
+  --error:#BA1A1A;--on-error:#FFFFFF;--error-container:#FFDAD6;--on-error-container:#93000A;
+  --surface-container-lowest:#FFFDF9;--surface-container-low:#DFCBB3;--surface-container:#D3BCA1;
+  --surface-container-high:#C2A98C;--surface-container-highest:#B4997A;
+  --inverse-surface:#372F22;--inverse-on-surface:#FDEFDA;--inverse-primary:#A1D2AC;
+  --terracotta:#B8522E;
+  /* Tipografia del disseny */
+  --ser:"Crimson Pro",Crimson Pro,"Iowan Old Style",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Lato",Lato,"Iowan Old Style",Palatino,Georgia,sans-serif;
+  --mono:"Source Code Pro",Source Code Pro,ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  /* Espaiat (ritme 8px) */
+  --gutter-xs:4px;--gutter-sm:8px;--gutter-md:12px;--gutter-lg:16px;--gutter-xl:24px;--section:24px;--page-margin:16px;
+  /* Morfologia (prefix ds per no conflitar amb --radius-card / --radius-control existents) */
+  --ds-radius-sm:6px;--ds-radius:12px;--ds-radius-md:16px;--ds-radius-lg:20px;--ds-radius-xl:24px;--ds-radius-full:9999px;
+  /* Moviment (només transform/opacity/color, respecteix prefers-reduced-motion) */
+  --ds-tc-state:120ms ease-out;--ds-tc-enter:240ms cubic-bezier(0.2,0,0,1);--ds-tc-exit:150ms cubic-bezier(0.3,0,1,1);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    /* Colors foscs (disseny) */
+    --background:#181307;--on-background:#EEE1CC;
+    --surface:#181307;--on-surface:#EEE1CC;--surface-variant:#414942;--on-surface-variant:#C1C9BF;
+    --outline:#8B938A;--outline-variant:#414942;
+    --primary:#A1D2AC;--on-primary:#07381D;--primary-container:#2D5A3C;--on-primary-container:#9ED0AA;
+    --secondary:#B3D180;--on-secondary:#233600;--secondary-container:#364E0B;--on-secondary-container:#A2BF71;
+    --tertiary:#FFB59D;--on-tertiary:#5D1800;--tertiary-container:#8E3311;--on-tertiary-container:#FFB197;
+    --error:#FFB4AB;--on-error:#690005;--error-container:#93000A;--on-error-container:#FFDAD6;
+    --surface-container-lowest:#130D04;--surface-container-low:#211B0E;--surface-container:#251F12;
+    --surface-container-high:#30291C;--surface-container-highest:#3B3426;
+    --inverse-surface:#EEE1CC;--inverse-on-surface:#372F22;--inverse-primary:#3B6849;
+    --terracotta:#FFB59D;
+  }
+}
+
+/* Fase 2 · Design System "El Meu Hort" — components base (stitch_ui_ux_design_optimization) */
+.ds-card{background:var(--surface);border:1px solid var(--outline);border-radius:var(--ds-radius-md);padding:16px}
+.ds-card-elevated{box-shadow:0 5px 18px var(--shd)}
+.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--ds-radius);background:var(--primary);color:var(--on-primary);font-family:var(--body);font-weight:600;font-size:15px;min-height:46px;padding:0 18px;cursor:pointer}
+.ds-btn-primary:hover:not(:disabled){background:var(--secondary)}
+.ds-btn-primary:active{transform:translateY(1px)}
+.ds-btn-icon{position:relative;background:none;border:1px solid var(--outline);border-radius:var(--ds-radius);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--on-surface)}
+.ds-btn-icon svg{width:22px;height:22px;color:inherit;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ds-btn-icon:active{transform:scale(.95)}
+.ds-btn-with-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--outline);border-radius:var(--ds-radius);background:var(--surface);color:var(--on-surface);font-family:var(--body);font-weight:600;font-size:15px;min-height:46px;padding:0 14px;cursor:pointer}
+.ds-btn-with-icon:active{transform:translateY(1px)}
+.ds-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--outline);background:var(--surface-variant);color:var(--on-surface-variant);border-radius:var(--ds-radius-full);padding:4px 12px;font-family:var(--body);font-size:13px;font-weight:600;cursor:pointer}
+.ds-chip.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.ds-label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.45px;text-transform:uppercase;color:var(--mu);font-weight:650;margin-bottom:6px}
+.ds-input,.ds-select{width:100%;min-height:46px;border-radius:var(--ds-radius);border:1px solid var(--outline);background:var(--surface);color:var(--on-surface);font-family:var(--body);font-size:15px;padding:10px 12px}
+.ds-input::placeholder,.ds-select::placeholder{color:var(--on-surface-variant);opacity:.6}
+
+/* Fase 2 · Design System "El Meu Hort" — navegació i layout base (stitch_ui_ux_design_optimization) */
+.ds-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:env(safe-area-inset-top,0) 16px 13px;background:var(--surface);border-bottom:1px solid var(--outline);color:var(--on-surface)}
+.ds-logo{width:36px;height:36px;flex:none;color:var(--on-surface);stroke-width:1.5;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ds-actions{display:flex;gap:8px}
+.ds-switch{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--on-surface);padding:4px;min-height:44px;font:inherit;cursor:pointer;min-width:0}
+.ds-switch span{font:500 25px/1.1 var(--ser);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.ds-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--outline);padding:6px 12px calc(6px + env(safe-area-inset-bottom,0));z-index:5;box-shadow:0 -4px 16px var(--shd)}
+.ds-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:10px;background:none;color:var(--on-surface-variant);padding:7px 4px 6px;font-family:var(--body);font-size:10px;font-weight:650;letter-spacing:0;cursor:pointer;position:relative}
+.ds-tab .ds-tab-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ds-tab .ds-tab-label{font-size:10.5px;line-height:1.15}
+.ds-tab.on,.ds-tab--active{color:var(--primary);background:var(--surface-container-low);border-top:2px solid var(--tertiary)}
+.ds-tab.on .ds-tab-icon,.ds-tab--active .ds-tab-icon{stroke-width:1.8}
+#bdg{top:0;left:calc(50% + 8px);background:var(--tertiary);color:var(--on-tertiary)}
+.fab-quick.ds-fab{right:max(16px,calc((100vw - 760px)/2 + 18px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;border:1px solid var(--tertiary);border-radius:var(--ds-radius-full);background:var(--tertiary);color:#fffdf4;box-shadow:0 5px 18px rgba(36,26,16,.22);min-height:50px;padding:0 18px;font:600 14px var(--mono);display:flex;align-items:center;gap:7px;cursor:pointer}
+.fab-quick.ds-fab:first-letter{font-size:20px}
+@media(max-width:390px){.fab-quick.ds-fab{right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));min-height:46px;padding:0 14px}}
