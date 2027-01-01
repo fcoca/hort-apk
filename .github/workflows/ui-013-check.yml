@@ -65,7 +65,7 @@ jobs:
             const firstA="function createFirst(){",firstB="function renameG(";
             x=section(s,firstA,firstB);
             s=x.before+firstA+"[garden wizard]"+firstB+x.after;
-            s=s.replace(/o\\.querySelector\\("#gnew"\\)\\.onclick=\\(\\)=>\\{[\\s\\S]*?\\};/,"[new garden wizard action]");
+            s=s.replace(/o\.querySelector\("#gnew"\)\.onclick=\(\)=>\{[\s\S]*?\};/,"[new garden wizard action]");
             x=section(s,agendaA,agendaB);
             s=x.before+agendaA+'[agenda renderer]'+agendaB+x.after;
             x=section(s,harA,harB);
