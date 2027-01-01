@@ -878,8 +878,8 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 @media(max-width:379px){.grid-detail-shell>.grid-detail-title{align-items:flex-start;flex-direction:column}.grid-detail-actions{width:100%;justify-content:space-between}.grid-detail-actions>.sg{flex:1 1 126px}}
 
 
-/* Stitch fidelity pass · compact croquis and bed-grid header */
-#sv{max-height:260px}
+/* Stitch fidelity pass · responsive croquis uses the complete garden aspect ratio */
+#sv{max-height:none;height:auto;max-width:100%;object-fit:contain}
 .grid-detail-actions>.sg{width:92px;flex:0 0 92px}
 .grid-detail-title{align-items:center}
 @media(max-width:379px){.grid-detail-title{align-items:flex-start}.grid-detail-actions>.sg{width:92px;flex:0 0 92px}}
