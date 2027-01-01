@@ -864,3 +864,15 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .map-actions>.b{display:flex;justify-content:center;align-items:center;min-width:0;min-height:44px;padding:8px 6px;white-space:nowrap;font-size:12px}
 .map-actions>.b svg{flex:none}
 @media(max-width:359px){.map-actions{gap:5px}.map-actions>.b{font-size:11px;padding:7px 3px}}
+
+/* Stitch 0.1.3 · Fitxa de quadrícula del bancal */
+.grid-bed-select{margin:10px 0 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.grid-bed-select::-webkit-scrollbar{display:none}
+.grid-detail-shell{padding:12px;margin:0 0 12px;border-radius:16px}
+.grid-detail-shell>.grid-detail-title{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--bd)}
+.grid-detail-title h1{font-size:21px;line-height:26px}
+.grid-detail-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+.grid-detail-actions>.sg{width:126px;flex:0 0 126px;margin:0}
+.grid-detail-actions>.b{min-height:40px;padding:7px 9px;font-size:11px;white-space:nowrap}
+.grid-detail-shell>.grid-workspace{margin:0 0 10px}
+@media(max-width:379px){.grid-detail-shell>.grid-detail-title{align-items:flex-start;flex-direction:column}.grid-detail-actions{width:100%;justify-content:space-between}.grid-detail-actions>.sg{flex:1 1 126px}}
