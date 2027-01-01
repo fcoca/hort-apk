@@ -253,12 +253,10 @@ jobs:
             if(await manual.locator('.manual-bed').count()!==beforeManual)throw Error('Manual editor undo did not restore the layout');
             await manual.locator('#gwiznext').click();
             await manual.locator('#gwiznext').click();
-            await manual.waitForFunction(()=>document.querySelector('#gname')?.textContent==='Hort manual');
+            await manual.locator('.garden-wizard').waitFor({state:'detached'});
             await manual.locator('nav button[data-t="map"]').click();
-            if(await manual.locator('[data-bid]').count()<1 && await manual.locator('[data-bed]').count()<1) {
-              const bedLabels=await manual.locator('#m').innerText();
-              if(!bedLabels.includes('Bancal 1'))throw Error('Manual garden beds were not saved');
-            }
+            const bedLabels=await manual.locator('#m').innerText();
+            if(!bedLabels.includes('Bancal 1'))throw Error('Manual garden beds were not saved');
             await manual.close();
             const fs=require('fs'),path=require('path');
             const root='/tmp/stitch-reference';
