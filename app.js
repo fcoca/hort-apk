@@ -1279,7 +1279,7 @@ function iconLayout(l,W,H){const aw=W-6,ah=H-4;if(!l.length||aw<8||ah<8)return{p
 function rMap(){if(hv=="g"){rGrid();return}
  const b=S.beds.find(x=>x.id==sel),displayB=b||S.beds[0],g=G(),s=Math.min(SC(),360/g.w),H=g.h*s,VW=g.w*s,st=g.w>40?5:1,q=s*st;
  const npl=S.beds.reduce((a,x)=>a+(x.crops||[]).length,0),nwater=S.beds.filter(x=>needsWater(x)).length,nready=S.beds.filter(x=>status(x)=="ready").length,ngrow=S.beds.filter(x=>status(x)=="grow").length,nempty=S.beds.filter(x=>status(x)=="empty").length;
- let svg=`<svg id="sv" class="${edit?"ed":""}" width="${VW}" viewBox="0 0 ${VW} ${H}"><defs><pattern id="g" width="${q}" height="${q}" patternUnits="userSpaceOnUse"><path d="M${q} 0H0V${q}" fill="none" stroke="var(--bd)" stroke-width=".6"/></pattern></defs><rect width="${VW}" height="${H}" fill="url(#g)"/>`;
+ let svg=`<svg id="sv" class="${edit?"ed":""}" width="${VW}" height="${H}" viewBox="0 0 ${VW} ${H}" preserveAspectRatio="xMinYMin meet"><defs><pattern id="g" width="${q}" height="${q}" patternUnits="userSpaceOnUse"><path d="M${q} 0H0V${q}" fill="none" stroke="var(--bd)" stroke-width=".6"/></pattern></defs><rect width="${VW}" height="${H}" fill="url(#g)"/>`;
  S.beds.forEach((x,bi)=>{const stt=status(x),f=stt=="ready"?"var(--rdy)":stt=="grow"?"var(--grow)":"var(--soil)",w=last(x,"w");
   const bad=verdict(pairs((x.crops||[]).map(c=>c.crop)))==-1,nw=needsWater(x),X=x.x*s,Y=x.y*s,W=x.w*s,Hh=x.h*s;
   const ind=[nw?"gota":"",bad?"av":""].filter(Boolean),lab=Hh>=26,IS=11;
