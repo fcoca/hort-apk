@@ -225,12 +225,12 @@ jobs:
             await wizard.locator('[data-gwiz-type="raised"]').click();await wizard.locator('[data-gwiz-scale="100"]').click();
             if(await wizard.locator('#gwizname').inputValue()!=='Hort de prova'||await wizard.locator('#gwizw').inputValue()!=='6')throw Error('Wizard lost first-step values after selecting options');
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-1.png',fullPage:false});
-            await wizard.locator('#gwiznext').click();await wizard.locator('.garden-preview').waitFor({state:'visible'});
+            await wizard.locator('#gwiznext').click();await wizard.locator('.garden-preview').waitFor({state:'visible'});await wizard.waitForTimeout(300);
             await wizard.locator('[data-gwiz-bedw="0.8"]').click();
             if(!(await wizard.locator('.garden-preview').innerText()).includes('5 bancals'))throw Error('Automatic bed preview did not update');
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-2.png',fullPage:false});
             await wizard.locator('#gwiznext').click();
-            await wizard.locator('[data-gwiz-irrigation="manual"]').click();await wizard.locator('[data-gwiz-soil="argilos"]').click();
+            await wizard.locator('[data-gwiz-irrigation="manual"]').click();await wizard.locator('[data-gwiz-soil="argilos"]').click();await wizard.waitForTimeout(300);
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-3.png',fullPage:false});
             await wizard.locator('#gwiznext').click();
             await wizard.waitForFunction(()=>document.querySelector('#gname')?.textContent==='Hort de prova');
