@@ -215,7 +215,7 @@ jobs:
             await wizard.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
             await wizard.waitForTimeout(300);
             const introWizard=wizard.locator('#ts');if(await introWizard.isVisible().catch(()=>false))await introWizard.click();
-            await wizard.locator('#gsw').click();await wizard.locator('#gnew').waitFor({state:'visible'});await wizard.waitForTimeout(350);await wizard.locator('#gnew').click({force:true});
+            await wizard.locator('#gsw').click({force:true});await wizard.locator('#ov').waitFor({state:'visible'});await wizard.locator('#gnew').waitFor({state:'visible'});await wizard.locator('#gnew').click({force:true});
             await wizard.locator('.garden-wizard').waitFor({state:'visible'});
             await wizard.screenshot({path:'ui-013-previews/app/new-garden-step-1.png',fullPage:false});
             await wizard.locator('#gwizname').fill('Hort de prova');
