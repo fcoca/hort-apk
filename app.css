@@ -926,3 +926,17 @@ main:has(.cfg-section-title)>.card .mu{line-height:1.45}
 .garden-wizard-actions>#gwizback,.garden-wizard-actions>#gwizcancel{display:none!important}
 .garden-wizard-actions>#gwiznext{width:100%;min-height:48px}
 #gwizgps{min-height:40px;padding-inline:12px}
+
+
+/* Stitch fidelity · compact configuration identity card */
+.cfg-heading{margin:0 0 12px!important}
+.cfg-heading h1{margin:0!important}
+.cfg-garden-card{display:flex;align-items:stretch;gap:8px;padding:10px 12px;margin:0 0 22px;background:var(--st-surface-low,var(--card));border:1px solid var(--bd);border-radius:16px}
+.cfg-garden-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:4px 0;background:none;border:0;text-align:left;color:var(--tx)}
+.cfg-garden-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--ac);color:var(--on)}
+.cfg-garden-main .g1{min-width:0}.cfg-garden-main b{display:block;font:600 16px/22px var(--ser)}
+.cfg-garden-main small{display:block;margin-top:3px;color:var(--mu);font:400 11px/16px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfg-garden-arrow{font:400 26px/32px var(--body);color:var(--mu)}
+.cfg-garden-help{align-self:center;max-width:92px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:600 11px/15px var(--body)}
+.cfg-section-title{margin:20px 0 9px!important}
+@media(max-width:359px){.cfg-garden-card{padding:9px;gap:5px}.cfg-garden-icon{flex-basis:40px;width:40px;height:40px}.cfg-garden-help{max-width:78px;font-size:10px}}
