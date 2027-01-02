@@ -1620,7 +1620,7 @@ function rCfg(){
  <div id="gr">${geo.map((x,i)=>`<div class="hist"><span>${esc(x.name)}${x.admin1?", "+esc(x.admin1):""} (${esc(x.country||"")})</span><button class="b" data-gi="${i}">Tria</button></div>`).join("")}</div>
  <div class="mu">La pluja ve d’Open-Meteo (gratuït, sense clau d’API).</div></div>
  <div class="card"><b>Avisos i clima</b><div class="mu">Clima de la zona: ${S.clim?"carregat ("+S.clim.y[0]+"–"+S.clim.y[1]+")":S.loc?"pendent (cal connexió)":"tria primer la ubicació"}. Serveix per a les etapes (GDD), l’agenda i el calendari de plantació.</div><div class="row"><button class="b" id="nt">Activa els avisos</button><button class="b" id="cl">Actualitza el clima</button></div><div class="mu">Els avisos es mostren quan obres l’app; no hi ha servidor per enviar-los en segon pla.</div></div>
- <div class="cfg-section-title">Dades i còpia</div><div class="card"><b>Fotos dels cultius</b><div class="mu">Les fotos vénen de la Viquipèdia. Descarrega-les un cop amb connexió i després es veuran també sense internet.</div><div class="row"><button class="b" id="ph">Descarrega les fotos</button></div><div class="mu" id="pg"></div></div>
+ <div class="cfg-section-title">Dades i còpia</div>
  <div class="card"><b>Còpia de seguretat</b>
  <div class="mu" style="margin:6px 0 10px">Les dades es desen al dispositiu. L’app conserva fins a 8 versions anteriors; també pots exportar tots els horts, registres i fotografies comprimides o sincronitzar-los al núvol sense crear un compte.</div><div class="row"><button class="b" id="uhist">Historial i recuperació</button></div>
  ${IDX.bk?`<div class="mu">Última còpia: ${fmt(IDX.bk)} (${ago(IDX.bk)})</div>`:'<div class="v vw">Encara no has fet cap còpia.</div>'}
@@ -1639,13 +1639,7 @@ function rCfg(){
  $("#ex").onclick=doBackup;
  $("#nt").onclick=async()=>{if(typeof Notification=="undefined"){alert("Aquest navegador no admet notificacions.");return}const r=await Notification.requestPermission();toast(r=="granted"?"Avisos activats":"Avisos no activats");if(r=="granted"){S.nd="";notify()}};
  $("#cl").onclick=async()=>{S.clim=null;await fetchWx()};
- $("#ph").onclick=async()=>{const bt=$("#ph"),say=t=>{const x=$("#pg");if(x)x.textContent=t};bt.disabled=true;let n=0,ok=0,offl=false;const todo=CN.filter(k=>k!="Altre"),tot=todo.length;
-  const work=async()=>{while(todo.length&&!offl){const k=todo.shift();if(INFO[k]&&INFO[k].no)delete INFO[k];const i=await getInfo(k);
-   if(i===null){offl=true;return}n++;say("Descarregant "+n+"/"+tot+"…");
-   if(i.img){ok++;try{await fetch(i.img,{mode:"cors"})}catch(e){}}}};
-  await Promise.all([1,2,3,4,5,6].map(work));
-  if(offl){say("Sense connexió. Torna-ho a provar més tard.");bt.disabled=false;return}
-  bt.disabled=false;say("Fet: "+ok+" fotos desades per a ús sense connexió.")};
+
  $("#im").onclick=()=>$("#fi").click();
  $("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();
   r.onload=async()=>{let j;try{j=JSON.parse(r.result)}catch(x){}
@@ -1763,7 +1757,19 @@ function wireMap(){
  const hm=$("#hmore");if(hm)hm.onclick=()=>{HALL=b.id;render()};
  $("#del").onclick=()=>{if(confirm("Eliminar "+b.name+"?")){fPurge(x=>x.g==IDX.cur&&x.b==b.id);S.beds=S.beds.filter(x=>x!=b);sel=null;save();render()}}}
 document.querySelectorAll("nav button").forEach(e=>e.onclick=()=>{tab=e.dataset.t;if(tab=="cat")copen=null;render()});
-$("#fabQuick").onclick=openQuick;
+const fabQuick=$("#fabQuick");
+fabQuick.onclick=openQuick;
+(function enableFabDrag(){
+ const el=fabQuick,key="hort-fab-position-v1";let start=null,moved=false,suppress=false;
+ try{const p=JSON.parse(localStorage.getItem(key)||"null");if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,p.x))+"px";el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,p.y))+"px";el.style.right="auto";el.style.bottom="auto"}}catch(e){}
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ el.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;const r=el.getBoundingClientRect();start={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};moved=false;el.setPointerCapture(e.pointerId);});
+ el.addEventListener("pointermove",e=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&Math.hypot(dx,dy)<7)return;moved=true;const x=clamp(start.left+dx,4,innerWidth-el.offsetWidth-4),y=clamp(start.top+dy,4,innerHeight-el.offsetHeight-80);el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto";});
+ const end=e=>{if(!start||e.pointerId!==start.id)return;if(moved){const r=el.getBoundingClientRect();try{localStorage.setItem(key,JSON.stringify({x:r.left,y:r.top}))}catch(err){}suppress=true;setTimeout(()=>suppress=false,250)}start=null};
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+ el.addEventListener("click",e=>{if(suppress){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
+ addEventListener("resize",()=>{if(el.style.left){const r=el.getBoundingClientRect();el.style.left=clamp(r.left,4,innerWidth-el.offsetWidth-4)+"px";el.style.top=clamp(r.top,4,innerHeight-el.offsetHeight-80)+"px";try{localStorage.setItem(key,JSON.stringify({x:parseFloat(el.style.left),y:parseFloat(el.style.top)}))}catch(e){}}});
+})(); 
 load();render();$("#gsw").onclick=openGardens;$("#hcb").onclick=toggleHc;applyHc();updHead();if(!IDX.seen&&IDX.cur=="demo")setTimeout(()=>openTour(0),500);
 if(S.loc&&(!S.wx||!S.clim||Date.now()-S.wx.t>36e5))fetchWx();setTimeout(notify,1500);
 
