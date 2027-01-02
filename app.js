@@ -1045,7 +1045,14 @@ function diagScore(sel,crop){if(!sel.length)return[];const out=[];
 function openDiag(b){const cs=[...new Set((b.crops||[]).map(c=>c.crop))];
  const o=ov(`<div class="row" style="margin-top:0"><b class="g1" style="font:600 22px var(--ser)">Diagnòstic guiat</b><button class="b" id="dx0" aria-label="Tanca">${ic("x",16)}</button></div>
  <div class="mu">Marca el que veus a la planta i l’app et suggerirà les causes més probables. És una ajuda orientativa, no un diagnòstic professional.</div>
- <div class="row"><select id="dcr" class="g1"><option value="">Quin cultiu està afectat?</option>${cs.map(n=>`<option>${esc(n)}</option>`).join("")}</select></div>
+ <div class="diag-crop-field">
+  <label for="dcr">Cultiu afectat <span>(opcional)</span></label>
+  <div class="diag-crop-select-wrap"><select id="dcr" aria-describedby="dcr-help">
+   <option value="">${cs.length?"Selecciona el cultiu del bancal":"No hi ha cap cultiu assignat al bancal"}</option>
+   ${cs.slice().sort((x,y)=>x.localeCompare(y,"ca")).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")}
+  </select><span class="diag-crop-chevron" aria-hidden="true"></span></div>
+  <p id="dcr-help">Si no el saps o no surt a la llista, deixa aquesta opció en blanc.</p>
+ </div>
  ${DSIGN.map(x=>`<label class="row" style="gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-ds="${x[0]}" style="min-height:0;width:22px;height:22px;flex:none;margin-top:2px"><span>${x[1]}</span></label>`).join("")}
  <div class="row"><button class="b p g1" id="dgo" style="justify-content:center">Veure possibles causes</button></div>`);
  o.querySelector("#dx0").onclick=closeOv;
