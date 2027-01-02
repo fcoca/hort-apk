@@ -525,8 +525,23 @@ const GUIDE=[["Mira el croquis","A «Hort» veus els bancals dibuixats a escala.
  ["Mira el cel i la lluna","Temps, previsió, pluja i fases de la lluna.",()=>{tab="rain";render()}],
  ["Fes una còpia de seguretat","Així no perdràs mai les dades.",()=>{tab="cfg";render()}],
  ["Crea el teu propi hort","Quan estiguis a punt, afegeix el teu hort.",()=>{createFirst()}]];
-function guideCard(){const done=IDX.tut||[],n=done.length;
- return `<div class="card"><div class="row" style="margin:0"><b class="g1">Guia pas a pas</b><span class="dmb">demo</span></div><div class="mu" style="margin:4px 0 8px">Aquest és un hort d’exemple. Segueix els passos per aprendre com funciona (${n} de ${GUIDE.length}).</div><div class="bar"><i style="width:${Math.round(n/GUIDE.length*100)}%"></i></div>${GUIDE.map((g,i)=>`<div class="hist" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0"><span class="num${done.includes(i)?" ok":""}">${done.includes(i)?ic("check",14):i+1}</span><span><b style="font-size:15px">${g[0]}</b><div class="mu">${g[1]}</div></span></span><button class="b${i==GUIDE.length-1?" p":""}" data-gs="${i}">${i==GUIDE.length-1?"Crea’l":"Fes-ho"}</button></div>`).join("")}</div>`}
+function guideCard(){
+ const done=IDX.tut||[],n=done.length,next=GUIDE.findIndex((g,i)=>!done.includes(i)),pct=Math.round(n/GUIDE.length*100);
+ return `<section class="card demo-guide" aria-label="Guia interactiva de la demo">
+  <div class="demo-guide-head"><div><span class="demo-eyebrow">CONEIX L’APLICACIÓ</span><h2>Explora l’hort fent proves</h2></div><span class="dmb">DEMO</span></div>
+  <p class="demo-guide-intro">No és només una mostra: entra a cada apartat, toca els controls i descobreix què pots fer. Les proves es queden dins d’aquest hort de demostració.</p>
+  <div class="demo-progress-meta"><b>${n} de ${GUIDE.length} passos explorats</b><span>${pct}%</span></div>
+  <div class="bar demo-progress"><i style="width:${pct}%"></i></div>
+  ${next>=0?`<div class="demo-next"><div class="demo-next-label">ET RECOMANEM COMENÇAR PER</div><div class="demo-next-title"><span class="num">${next+1}</span><b>${GUIDE[next][0]}</b></div><p>${GUIDE[next][1]}</p><button class="b p demo-primary" data-gs="${next}">Comença aquesta prova ${ic("arrow-right",16)}</button></div>`:`<div class="demo-finished"><b>Ja has explorat tots els passos!</b><p>Pots tornar a provar qualsevol apartat o reiniciar el progrés de la guia.</p></div>`}
+  <div class="demo-guide-list"><div class="demo-list-title">TOTES LES ACTIVITATS</div>
+  ${GUIDE.map((g,i)=>`<details class="demo-step${done.includes(i)?" is-done":""}" ${i===next?"open":""}>
+   <summary><span class="num${done.includes(i)?" ok":""}">${done.includes(i)?ic("check",14):i+1}</span><span class="demo-step-copy"><b>${g[0]}</b><small>${done.includes(i)?"Ja has obert aquesta funció":i===next?"Següent pas recomanat":"Pots explorar-ho quan vulguis"}</small></span><span class="demo-step-chevron">${ic("chevron-down",17)}</span></summary>
+   <div class="demo-step-body"><p>${g[1]}</p><button class="b${i===next?" p":""}" data-gs="${i}">${done.includes(i)?"Torna-ho a provar":"Explora aquesta funció"} ${ic("arrow-right",15)}</button></div>
+  </details>`).join("")}
+  </div>
+  <button class="lk demo-reset" id="demoGuideReset">Reinicia el progrés de la guia</button>
+ </section>`
+}
 function applyHc(){document.documentElement.classList.toggle("hc",!!IDX.hc)}
 function toggleHc(){IDX.hc=!IDX.hc;saveIdx();applyHc();toast(IDX.hc?"Alt contrast activat":"Alt contrast desactivat")}
 function bkDue(){const t=today();if(S.demo||!(S.beds.length||IDX.list.length>1))return false;if(IDX.bkSnz&&IDX.bkSnz>t)return false;return!IDX.bk||diff(IDX.bk,t)>=30}
@@ -1549,6 +1564,7 @@ function rHar(){const t=today(),al=alerts(),pl=plan(),AC={e:"v v-1",w:"v vw",g:"
  m.querySelectorAll("details[data-dk]").forEach(e=>e.ontoggle=()=>{DO[e.dataset.dk]=e.open});
  m.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>{tab=e.dataset.go;render()});
  m.querySelectorAll("[data-gs]").forEach(e=>e.onclick=()=>{const i=+e.dataset.gs;if(!IDX.tut.includes(i)){IDX.tut.push(i);saveIdx()}GUIDE[i][2]()});
+ m.querySelector("#demoGuideReset")?.addEventListener("click",()=>{IDX.tut=[];saveIdx();render();toast("Guia reiniciada")});
  m.querySelectorAll("[data-scr]").forEach(e=>e.onclick=()=>{const x=document.getElementById(e.dataset.scr);if(x)x.scrollIntoView({behavior:"smooth",block:"start"})});
  m.querySelectorAll("[data-tk]").forEach(e=>e.onclick=()=>{const b=S.beds.find(x=>x.id==e.dataset.bd);if(b)qlog(b,e.dataset.tk,e.dataset.tk=="w"?"Reg apuntat":"Adob apuntat")});
  m.querySelectorAll("[data-tall]").forEach(e=>e.onclick=()=>{const k=e.dataset.tall,ids=[...new Set(plan().filter(o=>o.t==k&&o.d<=today()).map(o=>o.b.id))];logMany(ids,k)});
